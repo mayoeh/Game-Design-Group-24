@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://d25o4urf1r8n3"]
+
+[sub_resource type="Animation" id="Animation_e0sfr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("text:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_njptv"]
+resource_name = "type_writer"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("text:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2x5cq"]
+_data = {
+&"RESET": SubResource("Animation_e0sfr"),
+&"type_writer": SubResource("Animation_njptv")
+}
+
+[node name="dialogue_ui" type="Control" unique_id=1511963734]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="canvas" type="CanvasLayer" parent="." unique_id=2127261929]
+
+[node name="background" type="ColorRect" parent="canvas" unique_id=741063150]
+anchors_preset = -1
+anchor_right = 0.017
+anchor_bottom = 0.90400004
+offset_top = 423.0
+offset_right = 1132.416
+offset_bottom = 61.207947
+color = Color(0, 0, 0, 1)
+
+[node name="speaker_name" type="RichTextLabel" parent="canvas" unique_id=1389133736]
+offset_left = 28.0
+offset_top = 448.0
+offset_right = 264.0
+offset_bottom = 492.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Speaker Name"
+
+[node name="text" type="RichTextLabel" parent="canvas" unique_id=1576771457]
+offset_left = 29.0
+offset_top = 506.0
+offset_right = 914.0
+offset_bottom = 609.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Text goes here...."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="next_button" type="Button" parent="canvas" unique_id=1457242688]
+offset_left = 1063.0
+offset_top = 593.0
+offset_right = 1133.0
+offset_bottom = 636.0
+theme_override_font_sizes/font_size = 20
+text = "Next"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="canvas" unique_id=835419418]
+libraries/ = SubResource("AnimationLibrary_2x5cq")
