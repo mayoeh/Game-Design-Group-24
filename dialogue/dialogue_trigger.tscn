@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cjonihq11nfrd"]
 
-[ext_resource type="Script" uid="uid://cxse7gow36gaq" path="res://dialogue_trigger.gd" id="1_mui1w"]
+[ext_resource type="Script" uid="uid://cxse7gow36gaq" path="res://dialogue/dialogue_trigger.gd" id="1_mui1w"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2jry6"]
 
 [node name="dialogue_trigger" type="Node3D" unique_id=502593962]
 script = ExtResource("1_mui1w")
+dialogue_data_path = "res://dialogue/farmer_hugh.json"
 
 [node name="trigger" type="Area3D" parent="." unique_id=398008856]
 

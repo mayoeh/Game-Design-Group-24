@@ -1,0 +1,187 @@
+extends Node3D
+
+## A simple trigger that can play either the original linear dialogue arrays or
+## a branching dialogue graph loaded from JSON.
+
+@export_file("*.json") var dialogue_data_path: String
+@export var player: CharacterBody3D
+@export var dialogues: Array[String] = []
+@export var speaker_names: Array[String] = []
+@export var speaker: Node3D
+@export var character_flag: int = 0
+@export var first_conversation_complete: bool = false
+
+var _dialogue_ui
+var _nodes: Dictionary = {}
+var _first_entry: String = "greeting"
+var _repeat_entry: String = "repeat_check"
+var _current_node_id: String = ""
+var _current_node: Dictionary = {}
+var _dialogue_active: bool = false
+var _playing_first_conversation: bool = false
+var _legacy_index: int = -1
+var _using_legacy: bool = false
+var _player_was_physics_processing: bool = true
+var _previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_CAPTURED
+
+
+func _ready() -> void:
+	_dialogue_ui = get_tree().current_scene.get_node_or_null("dialogue_ui")
+	if player == null:
+		player = get_tree().current_scene.get_node_or_null("player") as CharacterBody3D
+		if player == null:
+			player = get_tree().current_scene.get_node_or_null("Player") as CharacterBody3D
+	if _dialogue_ui:
+		_dialogue_ui.advance_requested.connect(_on_advance_requested)
+		_dialogue_ui.choice_selected.connect(_on_choice_selected)
+		_dialogue_ui.visible = false
+	if dialogue_data_path != "":
+		_load_dialogue_graph()
+
+
+func start_dialogue(body: Node3D) -> void:
+	if _dialogue_active or body != player:
+		return
+	if _dialogue_ui == null:
+		push_warning("No dialogue_ui node was found in the current scene.")
+		return
+
+	_dialogue_active = true
+	_playing_first_conversation = not first_conversation_complete
+	_previous_mouse_mode = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if is_instance_valid(player):
+		_player_was_physics_processing = player.is_physics_processing()
+		player.set_physics_process(false)
+
+	if not _nodes.is_empty():
+		_using_legacy = false
+		_current_node_id = _first_entry if _playing_first_conversation else _repeat_entry
+		_show_graph_node(_current_node_id)
+	else:
+		_using_legacy = true
+		_legacy_index = -1
+		_advance_legacy()
+
+
+func end_dialogue() -> void:
+	if _playing_first_conversation:
+		first_conversation_complete = true
+	_dialogue_active = false
+	if _dialogue_ui:
+		_dialogue_ui.visible = false
+	if is_instance_valid(player):
+		player.set_physics_process(_player_was_physics_processing)
+	Input.set_mouse_mode(_previous_mouse_mode)
+
+
+func _load_dialogue_graph() -> void:
+	if not FileAccess.file_exists(dialogue_data_path):
+		push_warning("Dialogue file not found: %s" % dialogue_data_path)
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(dialogue_data_path))
+	if not parsed is Dictionary or not parsed.get("nodes", {}) is Dictionary:
+		push_warning("Dialogue file must contain a 'nodes' dictionary.")
+		return
+	_nodes = parsed["nodes"]
+	_first_entry = str(parsed.get("first_entry", "greeting"))
+	_repeat_entry = str(parsed.get("repeat_entry", "repeat_check"))
+
+
+func _show_graph_node(node_id: String) -> void:
+	var safety_count := 0
+	while safety_count < 32:
+		safety_count += 1
+		if not _nodes.has(node_id):
+			push_warning("Dialogue graph has no node named '%s'." % node_id)
+			end_dialogue()
+			return
+		_current_node_id = node_id
+		_current_node = _nodes[node_id]
+
+		if _current_node.has("branches"):
+			var branch_target := _resolve_branch(_current_node["branches"])
+			if branch_target == "":
+				push_warning("No matching branch from dialogue node '%s'." % node_id)
+				end_dialogue()
+				return
+			node_id = branch_target
+			continue
+
+		if _current_node.get("complete_first_conversation", false):
+			first_conversation_complete = true
+		if _current_node.get("end", false) and not _current_node.has("text"):
+			end_dialogue()
+			return
+
+		_dialogue_ui.visible = true
+		_dialogue_ui.show_line(
+			str(_current_node.get("speaker", "")),
+			str(_current_node.get("text", "")),
+			_current_node.get("choices", []),
+			bool(_current_node.get("end", false)),
+			str(_current_node.get("style", ""))
+		)
+		return
+
+	push_warning("Dialogue graph followed too many automatic branches.")
+	end_dialogue()
+
+
+func _resolve_branch(branches: Array) -> String:
+	for branch in branches:
+		if _condition_matches(str(branch.get("when", ""))):
+			return str(branch.get("next", ""))
+	return ""
+
+
+func _condition_matches(condition: String) -> bool:
+	var normalized := condition.replace(" ", "")
+	if normalized == "character_flag>0":
+		return character_flag > 0
+	if normalized == "character_flag>=0":
+		return character_flag >= 0
+	if normalized == "character_flag<0":
+		return character_flag < 0
+	if normalized == "character_flag<=0":
+		return character_flag <= 0
+	return false
+
+
+func _on_choice_selected(choice: Dictionary) -> void:
+	if not _dialogue_active:
+		return
+	character_flag += int(choice.get("flag_delta", 0))
+	var next_id := str(choice.get("next", ""))
+	if next_id == "":
+		end_dialogue()
+	else:
+		_show_graph_node(next_id)
+
+
+func _on_advance_requested() -> void:
+	if not _dialogue_active:
+		return
+	if _using_legacy:
+		_advance_legacy()
+		return
+	if _current_node.get("end", false):
+		end_dialogue()
+		return
+	var next_id := str(_current_node.get("next", ""))
+	if next_id == "":
+		end_dialogue()
+	else:
+		_show_graph_node(next_id)
+
+
+func _advance_legacy() -> void:
+	_legacy_index += 1
+	if _legacy_index >= dialogues.size():
+		end_dialogue()
+		return
+	var current_speaker := ""
+	if _legacy_index < speaker_names.size():
+		current_speaker = speaker_names[_legacy_index]
+	_dialogue_ui.visible = true
+	_dialogue_ui.show_line(current_speaker, dialogues[_legacy_index], [], false)

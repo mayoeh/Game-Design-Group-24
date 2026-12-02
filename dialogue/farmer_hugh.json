@@ -1,0 +1,94 @@
+{
+  "character": "Farmer Hugh",
+  "first_entry": "greeting",
+  "repeat_entry": "repeat_check",
+  "nodes": {
+	"greeting": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Hi! Good to see you!",
+	  "choices": [
+		{
+		  "text": "You too! What are you up to?",
+		  "next": "maze_problem"
+		},
+		{
+		  "text": "Can't say the same to you.",
+		  "flag_delta": -1,
+		  "next": "rude_reply"
+		}
+	  ]
+	},
+	"rude_reply": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Well that's a little rude.",
+	  "next": "maze_problem"
+	},
+	"maze_problem": {
+	  "speaker": "Farmer Hugh",
+	  "text": "I've built this here maze for the festival. But I've got a bit of a problem!",
+	  "choices": [
+		{
+		  "text": "Can I help?",
+		  "flag_delta": 1,
+		  "next": "ask_for_help"
+		},
+		{
+		  "text": "Sucks to be you.",
+		  "next": "first_conversation_end"
+		}
+	  ]
+	},
+	"ask_for_help": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Oh, that'd be real appreciated! You see, Madam Mayor has gotten lost somewhere in the maze. Could you help me find her?",
+	  "next": "agree_to_help"
+	},
+	"agree_to_help": {
+	  "speaker": "Player",
+	  "text": "Of course!",
+	  "next": "first_conversation_end"
+	},
+	"first_conversation_end": {
+	  "complete_first_conversation": true,
+	  "end": true
+	},
+	"repeat_check": {
+	  "branches": [
+		{
+		  "when": "character_flag <= 0",
+		  "next": "repeat_unfriendly"
+		},
+		{
+		  "when": "character_flag > 0",
+		  "next": "repeat_thanks"
+		}
+	  ]
+	},
+	"repeat_unfriendly": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Don't you have something better to do than bother me?",
+	  "end": true
+	},
+	"repeat_thanks": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Thanks for your help in there! Don't leave the mayor waiting.",
+	  "next": "hugh_thought"
+	},
+	"hugh_thought": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Man they've grown into a good kid. Makes you think about her.",
+	  "style": "thought",
+	  "next": "player_asks"
+	},
+	"player_asks": {
+	  "speaker": "Player",
+	  "text": "What was that?",
+	  "next": "hugh_explains"
+	},
+	"hugh_explains": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Oh nothing! Just thinking out loud...",
+	  "end": true
+	}
+  }
+}
