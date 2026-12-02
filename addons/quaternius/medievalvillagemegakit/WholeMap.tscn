@@ -116,6 +116,8 @@
 [ext_resource type="PackedScene" uid="uid://cnht1wklshelc" path="res://addons/quaternius/medievalvillagemegakit/Prop/Stairs_Exterior_SingleSide.gltf" id="115_lxcia"]
 [ext_resource type="PackedScene" uid="uid://c0jaqa50b82dy" path="res://assets/hedge_maze/hedge_maze_tall.glb" id="116_hedge_maze"]
 [ext_resource type="Script" uid="uid://bq64ihbold7qd" path="res://assets/hedge_maze/maze_collision_setup.gd" id="117_maze_collision"]
+[ext_resource type="AudioStream" uid="uid://b4g4jxw7arcmq" path="res://assets/audio/background_music.mp3" id="118_background_music"]
+[ext_resource type="Script" uid="uid://c7xn8r8f6dwpu" path="res://assets/audio/background_music.gd" id="119_background_music_script"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -2978,3 +2980,8 @@ shape = SubResource("ConcavePolygonShape3D_ifkmr")
 
 [node name="pasted__pasted__Cube_002_pasted__Hedge_Maze_Clubhouse_0 Collision" type="CollisionShape3D" parent="Maze Collision Setup/Hedge Maze Wall Collision" unique_id=1838468279]
 shape = SubResource("ConcavePolygonShape3D_i2nrl")
+
+[node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=195176698]
+stream = ExtResource("118_background_music")
+volume_db = -14.0
+script = ExtResource("119_background_music_script")
