@@ -1,0 +1,4 @@
+# Third-party asset credits
+
+- **Hedge Maze** by [LazySakana](https://sketchfab.com/lazysakana), from [Sketchfab](https://sketchfab.com/3d-models/hedge-maze-8fd9fe496dd34c3c8f99b1250ffd551c). Licensed under [Creative Commons Attribution-NonCommercial (CC BY-NC)](https://creativecommons.org/licenses/by-nc/4.0/). The maze is enlarged, its hedge walls are raised to about the village doorway height, and it is repositioned on the outskirts of the town.
+- The landscape mesh is flattened and smoothly blended beneath the maze for this scene. It retains the source landscape material and vertex colors.
