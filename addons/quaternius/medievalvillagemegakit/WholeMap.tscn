@@ -118,6 +118,9 @@
 [ext_resource type="Script" uid="uid://bq64ihbold7qd" path="res://assets/hedge_maze/maze_collision_setup.gd" id="117_maze_collision"]
 [ext_resource type="AudioStream" uid="uid://b4g4jxw7arcmq" path="res://assets/audio/background_music.mp3" id="118_background_music"]
 [ext_resource type="Script" uid="uid://c7xn8r8f6dwpu" path="res://assets/audio/background_music.gd" id="119_background_music_script"]
+[ext_resource type="PackedScene" uid="uid://cc8cf0jrb2rgt" path="res://addons/quaternius/naturekit/glb/Flower_3_Group.glb" id="119_j3rnp"]
+[ext_resource type="PackedScene" uid="uid://crac5r4or3e2b" path="res://addons/quaternius/naturekit/glb/Flower_4_Group.glb" id="120_t7qcy"]
+[ext_resource type="PackedScene" uid="uid://cewmcs3aomapc" path="res://assets/bees/bee_low_poly.glb" id="121_b5qfc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -2985,3 +2988,12 @@ shape = SubResource("ConcavePolygonShape3D_i2nrl")
 stream = ExtResource("118_background_music")
 volume_db = -14.0
 script = ExtResource("119_background_music_script")
+
+[node name="Flower_3_Group2" parent="." unique_id=1232245415 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.879684, 1.4761288, 14.808266)
+
+[node name="Flower_4_Group2" parent="." unique_id=1090087754 instance=ExtResource("120_t7qcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.52732, 1.921504, 18.689236)
+
+[node name="Sketchfab_Scene" parent="." unique_id=1317396066 instance=ExtResource("121_b5qfc")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 25.877363, 3.7574944, 12.633259)
