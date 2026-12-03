@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c0fxjph85j1ij"]
+
+[sub_resource type="CapsuleShape3D" id="Collider"]
+radius = 0.3
+height = 2.05
+
+[node name="Player" type="CharacterBody3D" unique_id=1513398283]
+floor_snap_length = 0.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=833362111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("Collider")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=18805711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5833322, -0.5150886)
+current = true
+
+[node name="InteractionRay" type="RayCast3D" parent="Camera3D" unique_id=8161484]
+target_position = Vector3(0, 0, -3)
+
+[node name="HoldPoint" type="Node3D" parent="Camera3D" unique_id=2016497690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -1)
+
+[node name="InteractionUI" type="CanvasLayer" parent="." unique_id=1141309684]
+
+[node name="Crosshair" type="Label" parent="InteractionUI" unique_id=365819854]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 12.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
