@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+var _was_touching_wall: bool = false
+
 @export var MOVE_SPEED: float = 50.0
 @export var JUMP_SPEED: float = 2.0
 @export var first_person: bool = false : 
@@ -35,10 +37,23 @@ func _physics_process(p_delta) -> void:
 	velocity.z = h_veloc.y
 	if gravity_enabled:
 		velocity.y -= 40 * p_delta
+	var horizontal_speed_before_move: float = Vector2(velocity.x, velocity.z).length()
 	move_and_slide()
-	# Allow player to walk on waves in the ocean
-	if get_parent().terrain and get_parent().terrain.ocean_enabled:
-		position.y = max(3, position.y)
+	_handle_wall_hit(horizontal_speed_before_move)
+	# Allow player to walk on waves in the ocean when used in the Terrain3D demo.
+	for property in get_parent().get_property_list():
+		if property.name == "terrain":
+			var terrain = get_parent().get("terrain")
+			if terrain and terrain.ocean_enabled:
+				position.y = max(3, position.y)
+			break
+
+
+func _handle_wall_hit(horizontal_speed: float) -> void:
+	var touching_wall: bool = is_on_wall()
+	if touching_wall and not _was_touching_wall and horizontal_speed > 2.0:
+		$WallHitSound.play()
+	_was_touching_wall = touching_wall
 
 
 # Returns the input vector relative to the camera. Forward is always the direction the camera is facing

@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://domhm87hbhbg1"]
+[gd_scene load_steps=9 format=3 uid="uid://domhm87hbhbg1"]
 
 [ext_resource type="Script" uid="uid://dajlr3n5wjwmb" path="res://demo/src/Player.gd" id="1_nm1yx"]
 [ext_resource type="Script" uid="uid://b62ppvc03a6b1" path="res://demo/src/CameraManager.gd" id="2_loos7"]
+[ext_resource type="AudioStream" path="res://assets/audio/wall_hit.mp3" id="3_wall_hit"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_smq6u"]
 
@@ -45,3 +46,8 @@ shape = SubResource("SeparationRayShape3D_twc2s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_lsqiy")
 surface_material_override/0 = SubResource("StandardMaterial3D_mox7b")
+
+[node name="WallHitSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_wall_hit")
+volume_db = -3.0
+max_distance = 20.0
