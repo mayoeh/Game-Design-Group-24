@@ -2,6 +2,7 @@
   "character": "Annie",
   "first_entry": "greeting",
   "repeat_entry": "repeat_check",
+  "game_over_entry": "game_over_check",
   "nodes": {
 	"greeting": {
 	  "speaker": "Annie",
@@ -9,85 +10,151 @@
 	  "choices": [
 		{
 		  "text": "I’m doing well! Are you excited for the festival?",
-		  "next": "maze_problem"
+		  "next": "nice_greeting_response"
 		},
 		{
 		  "text": "I was fine before you started bothering me…",
-		  "flag_delta": -1,
-		  "next": "rude_reply"
+		  "next": "rude_greeting_response",
+		  "flag_delta": -1
 		}
 	  ]
 	},
-	"rude_reply": {
+	"nice_greeting_response": {
+	  "speaker": "Annie",
+	  "text": "Yup! I’m in charge of making flower crowns and bouquets for everyone!",
+	  "next": "nice_player_offer_help"
+	},
+	"nice_player_offer_help": {
+	  "speaker": "Player",
+	  "text": "Wow, that sounds fun! Need any help?",
+	  "next": "nice_annie_thanks"
+	},
+	"nice_annie_thanks": {
+	  "speaker": "Annie",
+	  "text": "I’m so glad you asked! There’s a lot of work to be done so they’re ready for all the people coming today!",
+	  "next": "festival_excited"
+	},
+	"festival_excited": {
+	  "speaker": "Annie",
+	  "text": "I’m so excited for everyone to see how amazing Omelas is and to have so much fun, even though there’s a—",
+	  "next": "pause"
+	},
+	"pause": {
+	  "speaker": "Annie",
+	  "text": "…",
+	  "next": "player_confused"
+	},
+	"player_confused": {
+	  "speaker": "Player",
+	  "text": "Huh?",
+	  "next": "confusion"
+	},
+	"rude_greeting_response": {
 	  "speaker": "Annie",
 	  "text": "I guess someone woke up on the wrong side of the bed…",
-	  "next": "maze_problem"
+	  "next": "rude_greeting_followup"
 	},
-	"maze_problem": {
-	  "speaker": "Farmer Hugh",
-	  "text": "I've built this here maze for the festival. But I've got a bit of a problem!",
+	"rude_greeting_followup": {
+	  "speaker": "Annie",
+	  "text": "I was going to ask if you wanted to help me prepare for the festival, but nevermind.",
 	  "choices": [
 		{
-		  "text": "Can I help?",
-		  "flag_delta": 1,
-		  "next": "ask_for_help"
+		  "text": "Wait! I’m sorry, I can help!",
+		  "next": "scrambling_to_help",
+		  "flag_delta": 1
 		},
 		{
-		  "text": "Sucks to be you.",
-		  "next": "first_conversation_end"
+		  "text": "Yeah, I wasn’t going to help you anyway…",
+		  "next": "rude_again",
+		  "flag_delta": -1
 		}
 	  ]
 	},
-	"ask_for_help": {
-	  "speaker": "Farmer Hugh",
-	  "text": "Oh, that'd be real appreciated! You see, Madam Mayor has gotten lost somewhere in the maze. Could you help me find her?",
-	  "next": "agree_to_help"
+	"scrambling_to_help": {
+	  "speaker": "Annie",
+	  "text": "That’s more like it! There’s a lot of work to be done so we’re ready for all the people coming today!",
+	  "next": "scrambling_festival_excited"
 	},
-	"agree_to_help": {
+	"scrambling_festival_excited": {
+	  "speaker": "Annie",
+	  "text": "I’m so excited for everyone to see how amazing Omelas is and to have so much fun, even though there’s a—",
+	  "next": "scrambling_pause"
+	},
+	"scrambling_pause": {
+	  "speaker": "Annie",
+	  "text": "…",
+	  "next": "scrambling_player_confused"
+	},
+	"scrambling_player_confused": {
 	  "speaker": "Player",
-	  "text": "Of course!",
+	  "text": "Huh?",
+	  "next": "confusion"
+	},
+	"rude_again": {
+	  "speaker": "Annie",
+	  "text": "Well, aren’t you rude today?",
+	  "next": "rude_again_warning"
+	},
+	"rude_again_warning": {
+	  "speaker": "Annie",
+	  "text": "You better not ask me for a flower crown later, rude kids don’t get prizes!",
+	  "next": "first_conversation_end"
+	},
+	"confusion": {
+	  "speaker": "Annie",
+	  "text": "Well, nevermind that! Let’s get crackin’ on collecting these flowers so I can make these flower crowns as quickly as possible!",
 	  "next": "first_conversation_end"
 	},
 	"first_conversation_end": {
 	  "complete_first_conversation": true,
 	  "end": true
 	},
-	"repeat_check": {
+	"game_over_check": {
 	  "branches": [
 		{
-		  "when": "character_flag <= 0",
-		  "next": "repeat_unfriendly"
+		  "when": "flowers_collected_more_than_half",
+		  "next": "game_over_success"
 		},
 		{
-		  "when": "character_flag > 0",
-		  "next": "repeat_thanks"
+		  "when": "flowers_collected_half_or_less",
+		  "next": "game_over_try"
 		}
 	  ]
 	},
-	"repeat_unfriendly": {
-	  "speaker": "Farmer Hugh",
-	  "text": "Don't you have something better to do than bother me?",
+	"game_over_success": {
+	  "speaker": "Annie",
+	  "text": "Wow, thanks for all your help! You’re a real lifesaver! I’m gonna make the prettiest bouquets and flower crowns Omelas has ever seen!",
+	  "next": "game_over_success_end",
+	  "flag_delta": 1
+	},
+	"game_over_success_end": {
 	  "end": true
 	},
-	"repeat_thanks": {
-	  "speaker": "Farmer Hugh",
-	  "text": "Thanks for your help in there! Don't leave the mayor waiting.",
-	  "next": "hugh_thought"
+	"game_over_try": {
+	  "speaker": "Annie",
+	  "text": "Well, we can’t all be expert flower-pickers, haha! Thanks for trying to help me, I guess. See you later!",
+	  "end": true
 	},
-	"hugh_thought": {
-	  "speaker": "Farmer Hugh",
-	  "text": "Man they've grown into a good kid. Makes you think about her.",
-	  "style": "thought",
-	  "next": "player_asks"
+	"repeat_check": {
+	  "branches": [
+		{
+		  "when": "character_flag > 0",
+		  "next": "repeat_positive"
+		},
+		{
+		  "when": "character_flag <= 0",
+		  "next": "repeat_negative"
+		}
+	  ]
 	},
-	"player_asks": {
-	  "speaker": "Player",
-	  "text": "What was that?",
-	  "next": "hugh_explains"
+	"repeat_positive": {
+	  "speaker": "Annie",
+	  "text": "Hey buddy! I saved a flower crown for you as a thank you for helping me out earlier.",
+	  "end": true
 	},
-	"hugh_explains": {
-	  "speaker": "Farmer Hugh",
-	  "text": "Oh nothing! Just thinking out loud...",
+	"repeat_negative": {
+	  "speaker": "Annie",
+	  "text": "Oh. Hey.",
 	  "end": true
 	}
   }
