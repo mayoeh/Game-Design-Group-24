@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://c3hyqaq7cp6sx"]
 
-[ext_resource type="Script" uid="uid://dw846ldhchcwx" path="res://timer_bar.gd" id="1_iwhl4"]
-
 [node name="FlowerGame" type="Node3D" unique_id=143239078]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1323961442]
@@ -12,4 +10,3 @@ offset_bottom = 27.0
 max_value = 30.0
 value = 30.0
 show_percentage = false
-script = ExtResource("1_iwhl4")
