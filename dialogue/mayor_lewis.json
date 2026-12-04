@@ -1,0 +1,106 @@
+{
+  "character": "Mayor Lewis",
+  "first_entry": "greeting",
+  "repeat_entry": "repeat_check",
+  "nodes": {
+	"greeting": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Oh thank goodness you're here! I am utterly lost.",
+	  "choices": [
+		{
+		  "text": "Yeah because you're an idiot.",
+		  "flag_delta": -1,
+		  "next": "well_i_say"
+		},
+		{
+		  "text": "Farmer Hugh sent me to bring you home!",
+		  "flag_delta": 1,
+		  "next": "hugh_is_a_good_man"
+		}
+	  ]
+	},
+	"well_i_say": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Well I say!",
+	  "next": "basement_mutter"
+	},
+	"basement_mutter": {
+	  "speaker": "Mayor Lewis",
+	  "text": "[i]*mutters*[/i] we should have put you in the basement",
+	  "next": "first_conversation_end"
+	},
+	"hugh_is_a_good_man": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Oh he's a good man. If you could just tell me the directions out?",
+	  "choices": [
+		{
+		  "text": "No way old man.",
+		  "flag_delta": -1,
+		  "next": "well_i_say"
+		},
+		{
+		  "text": "You don't want me to bring you out?",
+		  "next": "enjoying_the_alone_time"
+		}
+	  ]
+	},
+	"enjoying_the_alone_time": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Well. No. If I'm being honest, I'm quite enjoying the alone time.",
+	  "next": "festival_overwhelming"
+	},
+	"festival_overwhelming": {
+	  "speaker": "Mayor Lewis",
+	  "text": "The festival prep has been a tad overwhelming this year.",
+	  "next": "peaceful_here"
+	},
+	"peaceful_here": {
+	  "speaker": "Mayor Lewis",
+	  "text": "And it's just so peaceful here...",
+	  "next": "to_each_their_own"
+	},
+	"to_each_their_own": {
+	  "speaker": "Player",
+	  "text": "Well to each their own!",
+	  "next": "give_directions"
+	},
+	"give_directions": {
+	  "speaker": "Player",
+	  "text": "[i]Give directions[/i]",
+	  "flag_delta": 1,
+	  "next": "thank_you"
+	},
+	"thank_you": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Thank you! Come back this way again if you need me! I might be here a while.",
+	  "next": "first_conversation_end"
+	},
+	"first_conversation_end": {
+	  "complete_first_conversation": true,
+	  "end": true,
+	  "audio_cue": "start_bird_ambience"
+	},
+	"repeat_check": {
+	  "branches": [
+		{
+		  "when": "character_flag < 1",
+		  "next": "repeat_unfriendly"
+		},
+		{
+		  "when": "character_flag > 0",
+		  "next": "repeat_peaceful"
+		}
+	  ]
+	},
+	"repeat_unfriendly": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Oh go bother someone else, child.",
+	  "end": true
+	},
+	"repeat_peaceful": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Ah. Come back to enjoy the peace I see.",
+	  "end": true
+	}
+  }
+}

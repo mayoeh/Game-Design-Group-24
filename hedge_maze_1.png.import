@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgccam5gt4tr2"
-path.s3tc="res://.godot/imported/hedge_maze_2.png-7e089de45e4e8c9ce6bb9037344b059e.s3tc.ctex"
+uid="uid://c65wgoiyysxus"
+path.s3tc="res://.godot/imported/hedge_maze_1.png-b628b5d122e11597143fcc6ec9e471d6.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "324a0e39c803edca7a4fd5ed869e18a9"
+"md5": "a0015b1e9826af2589259e2fd1152b82"
 }
 
 [deps]
 
-source_file="res://assets/hedge_maze/hedge_maze_2.png"
-dest_files=["res://.godot/imported/hedge_maze_2.png-7e089de45e4e8c9ce6bb9037344b059e.s3tc.ctex"]
+source_file="res://hedge_maze_1.png"
+dest_files=["res://.godot/imported/hedge_maze_1.png-b628b5d122e11597143fcc6ec9e471d6.s3tc.ctex"]
 
 [params]
 

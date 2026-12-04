@@ -16,8 +16,9 @@ func start_minigame():
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# connect each flower's collected signal with manager
-	for flower in $FlowerField.get_children():
-		flower.flower_collected.connect($MinigameManager.collect_flower)
+	# FlowerField is a sibling of this node (both are children of FlowerMinigame)
+	for flower in $"../FlowerField".get_children():
+		flower.flower_collected.connect(collect_flower)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

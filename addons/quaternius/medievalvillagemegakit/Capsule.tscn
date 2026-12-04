@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cy5ydl7mrrwkk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2m5ne"]
+height = 2.0039063
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2jry6"]
+
+[node name="Capsule" type="Node3D" unique_id=1918381123]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=480856201]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=842855447]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -0.030653238, -0.012395024, 0)
+shape = SubResource("CapsuleShape3D_2m5ne")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=137869023]
+mesh = SubResource("CapsuleMesh_2jry6")
