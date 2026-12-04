@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blnmk54pfvnxi"
-path.s3tc="res://.godot/imported/T_Trim_Furniture_Normal.png-5f095084eae99309b97823b3a681bc5d.s3tc.ctex"
+path.s3tc="res://.godot/imported/T_Trim_Furniture_Normal.png-7004057120c3fe6a58fc1d5d6c213e2c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://FantasyProps/textures/T_Trim_Furniture_Normal.png"
-dest_files=["res://.godot/imported/T_Trim_Furniture_Normal.png-5f095084eae99309b97823b3a681bc5d.s3tc.ctex"]
+source_file="res://FantasyProps/Textures/T_Trim_Furniture_Normal.png"
+dest_files=["res://.godot/imported/T_Trim_Furniture_Normal.png-7004057120c3fe6a58fc1d5d6c213e2c.s3tc.ctex"]
 
 [params]
 

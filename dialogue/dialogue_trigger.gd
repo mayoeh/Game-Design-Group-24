@@ -139,6 +139,8 @@ func _condition_matches(condition: String) -> bool:
 	var normalized := condition.replace(" ", "")
 	if normalized == "character_flag>0":
 		return character_flag > 0
+	if normalized == "character_flag<1":
+		return character_flag < 1
 	if normalized == "character_flag>=0":
 		return character_flag >= 0
 	if normalized == "character_flag<0":

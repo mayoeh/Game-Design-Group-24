@@ -40,7 +40,7 @@
 	},
 	"ask_for_help": {
 	  "speaker": "Farmer Hugh",
-	  "text": "Oh, that'd be real appreciated! You see, Madam Mayor has gotten lost somewhere in the maze. Could you help me find her?",
+	  "text": "Oh, that'd be real appreciated! You see, Mayor Lewis has gotten lost somewhere in the maze. Could you help me find her?",
 	  "next": "agree_to_help"
 	},
 	"agree_to_help": {

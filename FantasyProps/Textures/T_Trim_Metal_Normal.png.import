@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv6qqm54dmil2"
-path.s3tc="res://.godot/imported/T_Trim_Metal_Normal.png-af5822d8a9faadbd6334bcf6a6b83eea.s3tc.ctex"
+path.s3tc="res://.godot/imported/T_Trim_Metal_Normal.png-4de9ad9b4267ee2da5d40d058fb0d215.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://FantasyProps/textures/T_Trim_Metal_Normal.png"
-dest_files=["res://.godot/imported/T_Trim_Metal_Normal.png-af5822d8a9faadbd6334bcf6a6b83eea.s3tc.ctex"]
+source_file="res://FantasyProps/Textures/T_Trim_Metal_Normal.png"
+dest_files=["res://.godot/imported/T_Trim_Metal_Normal.png-4de9ad9b4267ee2da5d40d058fb0d215.s3tc.ctex"]
 
 [params]
 

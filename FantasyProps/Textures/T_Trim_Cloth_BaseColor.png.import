@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cryxcvhqcwv60"
-path.s3tc="res://.godot/imported/T_Trim_Cloth_BaseColor.png-994298f2846e5346b521a14e935f98c7.s3tc.ctex"
+path.s3tc="res://.godot/imported/T_Trim_Cloth_BaseColor.png-c77e6e0c24653f1986720b8967ce8da0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://FantasyProps/textures/T_Trim_Cloth_BaseColor.png"
-dest_files=["res://.godot/imported/T_Trim_Cloth_BaseColor.png-994298f2846e5346b521a14e935f98c7.s3tc.ctex"]
+source_file="res://FantasyProps/Textures/T_Trim_Cloth_BaseColor.png"
+dest_files=["res://.godot/imported/T_Trim_Cloth_BaseColor.png-c77e6e0c24653f1986720b8967ce8da0.s3tc.ctex"]
 
 [params]
 

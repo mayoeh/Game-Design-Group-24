@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ykhkngi0gcoc"
-path.s3tc="res://.godot/imported/T_Trim_Props_BaseColor.png-2629870d5afdb8e4764c1a476d7d15d5.s3tc.ctex"
+path.s3tc="res://.godot/imported/T_Trim_Props_BaseColor.png-860632286e5204a807a1c46f2e8a592f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://FantasyProps/textures/T_Trim_Props_BaseColor.png"
-dest_files=["res://.godot/imported/T_Trim_Props_BaseColor.png-2629870d5afdb8e4764c1a476d7d15d5.s3tc.ctex"]
+source_file="res://FantasyProps/Textures/T_Trim_Props_BaseColor.png"
+dest_files=["res://.godot/imported/T_Trim_Props_BaseColor.png-860632286e5204a807a1c46f2e8a592f.s3tc.ctex"]
 
 [params]
 

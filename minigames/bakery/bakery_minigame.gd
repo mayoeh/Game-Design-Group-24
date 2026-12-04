@@ -13,6 +13,10 @@ extends Node3D
 
 signal minigame_finished(success: bool)
 
+const GREY_LIGHT := Color(0.85, 0.85, 0.85)
+const GREY_MID := Color(0.5, 0.5, 0.5)
+const GREY_BAR := Color(0.2, 0.2, 0.2, 0.8)
+
 enum Step { IDLE, INTRO, GATHER_SHOW, GATHER, KNEAD, BAKE, SLICE, RESULT }
 
 const RECIPE: Array[String] = ["Flour", "Apples", "Water", "Honey"]
@@ -27,10 +31,11 @@ const LABELS := {
 }
 
 @export var baker_name := "The Baker"
-## Start as soon as the scene loads. Turn off when you start it from a trigger with start().
-@export var autostart := true
-## Optional: the player node to pause while the minigame is running.
+## Optional: the player node to pause while the minigame runs. Left empty, it uses
+## whichever body in the "player" group walked into the StartZone.
 @export var player_path: NodePath
+## Let the player play again after winning by walking back into the StartZone.
+@export var replay_after_win := false
 ## The character GLBs have no animations, so they load in a T-pose.
 ## When on, the baker's arms are lowered to her sides at start.
 @export var lower_baker_arms := true
@@ -65,6 +70,7 @@ const LABELS := {
 @onready var plate_spot: Marker3D = $Table/PlateSpot
 @onready var pot_spot: Marker3D = $Hearth/PotSpot
 @onready var fire_light: OmniLight3D = $Hearth/FireLight
+var start_zone: Area3D
 
 var step: Step = Step.IDLE
 var _run_id := 0
@@ -94,6 +100,9 @@ var _bowl_home: Transform3D
 var _knife_home: Transform3D
 var _prev_camera: Camera3D
 var _prev_mouse_mode := Input.MOUSE_MODE_VISIBLE
+var _player: Node = null
+var _zone_armed := true
+var _won_once := false
 
 # UI
 var _ui: CanvasLayer
@@ -119,8 +128,49 @@ func _ready() -> void:
 	_ui.visible = false
 	if lower_baker_arms:
 		_lower_arms(get_node_or_null("Baker"))
-	if autostart:
-		start()
+	start_zone = get_node_or_null("StartZone")
+	if start_zone == null:
+		start_zone = _make_default_start_zone()
+	start_zone.body_entered.connect(_on_start_zone_entered)
+	start_zone.body_exited.connect(_on_start_zone_exited)
+	# The test sky and sun are only for opening this scene on its own (F6).
+	# When it is placed inside another scene, remove them so they don't fight the town's lighting.
+	if get_tree().current_scene != self:
+		for n in ["StandaloneEnvironment/WorldEnvironment", "StandaloneEnvironment/Sun"]:
+			var node := get_node_or_null(n)
+			if node:
+				node.queue_free()
+
+
+func _make_default_start_zone() -> Area3D:
+	# Fallback if the StartZone node was removed: a box in front of the table.
+	var zone := Area3D.new()
+	zone.name = "StartZone"
+	zone.collision_layer = 0
+	zone.monitorable = false
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(5, 2.5, 3)
+	shape.shape = box
+	shape.position = Vector3(0, 1.25, 2)
+	zone.add_child(shape)
+	add_child(zone)
+	return zone
+
+
+func _on_start_zone_entered(body: Node3D) -> void:
+	if not body.is_in_group("player") or not _zone_armed or step != Step.IDLE:
+		return
+	if _won_once and not replay_after_win:
+		return
+	_zone_armed = false
+	start(body)
+
+
+func _on_start_zone_exited(body: Node3D) -> void:
+	# The player has to leave the bakery area before it can start again.
+	if body.is_in_group("player") and step == Step.IDLE:
+		_zone_armed = true
 
 
 # --------------------------------------------------------------------------
@@ -128,14 +178,15 @@ func _ready() -> void:
 # --------------------------------------------------------------------------
 
 ## Begin the minigame: switches to the kitchen camera and pauses the player.
-func start() -> void:
+## Called by the StartZone, but you can also call it yourself (e.g. after a dialogue).
+func start(player: Node = null) -> void:
 	_prev_camera = get_viewport().get_camera_3d()
 	camera.make_current()
 	_prev_mouse_mode = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var player := get_node_or_null(player_path)
-	if player:
-		player.process_mode = Node.PROCESS_MODE_DISABLED
+	_player = get_node_or_null(player_path) if not player_path.is_empty() else player
+	if _player:
+		_player.process_mode = Node.PROCESS_MODE_DISABLED
 	_ui.visible = true
 	_go_intro()
 
@@ -146,9 +197,11 @@ func finish() -> void:
 	step = Step.IDLE
 	_ui.visible = false
 	fire_light.light_energy = 0.0
-	var player := get_node_or_null(player_path)
-	if player:
-		player.process_mode = Node.PROCESS_MODE_INHERIT
+	if is_instance_valid(_player):
+		_player.process_mode = Node.PROCESS_MODE_INHERIT
+	_player = null
+	if _success:
+		_won_once = true
 	if is_instance_valid(_prev_camera) and _prev_camera != camera:
 		_prev_camera.make_current()
 	Input.mouse_mode = _prev_mouse_mode
@@ -232,7 +285,7 @@ func _go_bake() -> void:
 	_timer_bar.visible = true
 	_meter.visible = true
 	lid.visible = true
-	_set_step("Step 3/4: Bake", "HOLD space or left mouse to stoke the fire. Keep the heat in the golden zone!")
+	_set_step("Step 3/4: Bake", "HOLD space or left mouse to stoke the fire. Keep the needle in the light zone, out of the black!")
 	_say("Into the hearth! Not too cold, not too hot... the wind likes to play with the flames.")
 	var tw := create_tween()
 	tw.tween_property(bowl, "global_position", pot_spot.global_position, 0.6) \
@@ -526,7 +579,7 @@ func _update_gather_hint() -> void:
 
 
 func _update_slice_hint() -> void:
-	_set_step("Step 4/4: Slice", "Press SPACE or click when the marker is in the green.   Slices %d / %d   Misses left %d" \
+	_set_step("Step 4/4: Slice", "Press SPACE or click when the marker is in the light zone.   Slices %d / %d   Misses left %d" \
 		% [_cuts, cuts_needed, misses_allowed - _misses])
 
 
@@ -552,6 +605,7 @@ func _build_ui() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = _make_theme()
 	_ui.add_child(root)
 
 	# Top: step title, hint, timer and meter
@@ -564,9 +618,9 @@ func _build_ui() -> void:
 	top.add_theme_constant_override("separation", 8)
 	root.add_child(top)
 
-	_step_label = _make_label(30, Color("#ffd27a"))
+	_step_label = _make_label(28)
 	top.add_child(_step_label)
-	_hint_label = _make_label(18, Color.WHITE)
+	_hint_label = _make_label(18)
 	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	top.add_child(_hint_label)
 
@@ -575,11 +629,9 @@ func _build_ui() -> void:
 	_timer_bar.show_percentage = false
 	_timer_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("#e8a33d")
-	fill.set_corner_radius_all(6)
+	fill.bg_color = GREY_LIGHT
 	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0, 0, 0, 0.5)
-	bg.set_corner_radius_all(6)
+	bg.bg_color = GREY_BAR
 	_timer_bar.add_theme_stylebox_override("fill", fill)
 	_timer_bar.add_theme_stylebox_override("background", bg)
 	top.add_child(_timer_bar)
@@ -603,16 +655,16 @@ func _build_ui() -> void:
 	var speech_box := VBoxContainer.new()
 	speech_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	speech.add_child(speech_box)
-	_speech_name = _make_label(20, Color("#f5a623"))
+	_speech_name = _make_label(18)
 	speech_box.add_child(_speech_name)
-	_speech_text = _make_label(18, Color.WHITE)
+	_speech_text = _make_label(18)
 	_speech_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	speech_box.add_child(_speech_text)
 
 	# Hover tooltip for ingredients
-	_hover_label = _make_label(18, Color.WHITE)
+	_hover_label = _make_label(18)
 	_hover_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_hover_label.add_theme_constant_override("outline_size", 6)
+	_hover_label.add_theme_constant_override("outline_size", 4)
 	_hover_label.visible = false
 	root.add_child(_hover_label)
 
@@ -628,10 +680,10 @@ func _build_ui() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	_result_panel.add_child(box)
-	_result_title = _make_label(28, Color("#ffd27a"))
+	_result_title = _make_label(26)
 	_result_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_result_title)
-	_result_text = _make_label(18, Color.WHITE)
+	_result_text = _make_label(18)
 	_result_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_result_text)
 	var buttons := HBoxContainer.new()
@@ -651,29 +703,32 @@ func _draw_meter() -> void:
 	var w := _meter.size.x
 	var h := _meter.size.y
 	var bar := Rect2(0, 8, w, h - 16)
-	_meter.draw_rect(bar, Color(0, 0, 0, 0.55))
+	_meter.draw_rect(bar, GREY_BAR)
 	match step:
 		Step.KNEAD:
-			_meter.draw_rect(Rect2(bar.position, Vector2(w * _dough, bar.size.y)), Color("#f3e0b5"))
+			_meter.draw_rect(Rect2(bar.position, Vector2(w * _dough, bar.size.y)), GREY_LIGHT)
 		Step.BAKE:
-			# Heat gauge: golden zone, burn zone, current heat needle, bake progress underneath.
-			_meter.draw_rect(Rect2(w * heat_zone_min, bar.position.y, w * (heat_zone_max - heat_zone_min), bar.size.y), Color("#e8b33d"))
-			_meter.draw_rect(Rect2(w * burn_heat, bar.position.y, w * (1.0 - burn_heat), bar.size.y), Color("#c0392b"))
-			_meter.draw_rect(Rect2(w * _heat - 3, 0, 6, h), Color.WHITE)
-			_meter.draw_rect(Rect2(0, h - 4, w * (_baked / bake_seconds_needed), 4), Color("#7bd36b"))
-			_meter.draw_rect(Rect2(0, 0, w * (_burn / burn_seconds_allowed), 4), Color("#ff5a3c"))
+			# Heat gauge: safe zone (light), burn zone (black), heat needle,
+			# bake progress along the bottom, burn progress along the top.
+			_meter.draw_rect(Rect2(w * heat_zone_min, bar.position.y, w * (heat_zone_max - heat_zone_min), bar.size.y), GREY_LIGHT)
+			_meter.draw_rect(Rect2(w * burn_heat, bar.position.y, w * (1.0 - burn_heat), bar.size.y), Color.BLACK)
+			_draw_needle(w * _heat, h)
+			_meter.draw_rect(Rect2(0, h - 3, w * (_baked / bake_seconds_needed), 3), Color.WHITE)
+			_meter.draw_rect(Rect2(0, 0, w * (_burn / burn_seconds_allowed), 3), GREY_MID)
 		Step.SLICE:
-			_meter.draw_rect(Rect2(w * _zone_start, bar.position.y, w * slice_zone_width, bar.size.y), Color("#5fc25a"))
-			_meter.draw_rect(Rect2(w * _marker - 3, 0, 6, h), Color.WHITE)
+			_meter.draw_rect(Rect2(w * _zone_start, bar.position.y, w * slice_zone_width, bar.size.y), GREY_LIGHT)
+			_draw_needle(w * _marker, h)
+	_meter.draw_rect(bar, GREY_MID, false, 1.0)
 
 
-func _make_label(size: int, color: Color) -> Label:
+func _draw_needle(x: float, h: float) -> void:
+	_meter.draw_rect(Rect2(x - 3, 0, 6, h), Color.BLACK)
+	_meter.draw_rect(Rect2(x - 2, 1, 4, h - 2), Color.WHITE)
+
+
+func _make_label(size: int) -> Label:
 	var l := Label.new()
 	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", color)
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-	l.add_theme_constant_override("shadow_offset_x", 2)
-	l.add_theme_constant_override("shadow_offset_y", 2)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
@@ -681,17 +736,38 @@ func _make_label(size: int, color: Color) -> Label:
 func _make_button(text: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(130, 40)
-	b.add_theme_font_size_override("font_size", 18)
+	b.custom_minimum_size = Vector2(120, 36)
 	b.pressed.connect(action)
 	return b
 
 
+func _make_theme() -> Theme:
+	# Minimal greyscale theme with a plain serif system font.
+	var t := Theme.new()
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray(["Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "serif"])
+	t.default_font = font
+	t.default_font_size = 18
+	t.set_color("font_color", "Label", Color.WHITE)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		t.set_color(state, "Button", Color.WHITE)
+	t.set_stylebox("normal", "Button", _flat(Color(0, 0, 0, 0.6)))
+	t.set_stylebox("hover", "Button", _flat(Color(0.25, 0.25, 0.25, 0.8)))
+	t.set_stylebox("pressed", "Button", _flat(Color(0.4, 0.4, 0.4, 0.8)))
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	return t
+
+
 func _panel_style() -> StyleBoxFlat:
+	var s := _flat(Color(0, 0, 0, 0.75))
+	s.set_content_margin_all(14)
+	return s
+
+
+func _flat(bg: Color) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
-	s.bg_color = Color(0.12, 0.08, 0.05, 0.85)
-	s.border_color = Color("#c8913f")
-	s.set_border_width_all(2)
-	s.set_corner_radius_all(10)
-	s.set_content_margin_all(16)
+	s.bg_color = bg
+	s.border_color = GREY_MID
+	s.set_border_width_all(1)
+	s.set_content_margin_all(8)
 	return s

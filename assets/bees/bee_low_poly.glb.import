@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c0jaqa50b82dy"
-path="res://.godot/imported/hedge_maze_tall.glb-1544a68c9b4748d19795025b6a54df97.scn"
+uid="uid://cewmcs3aomapc"
+path="res://.godot/imported/bee_low_poly.glb-21a7cae32ec79f02d30d574ebf8753b4.scn"
 
 [deps]
 
-source_file="res://assets/hedge_maze/hedge_maze_tall.glb"
-dest_files=["res://.godot/imported/hedge_maze_tall.glb-1544a68c9b4748d19795025b6a54df97.scn"]
+source_file="res://assets/bees/bee_low_poly.glb"
+dest_files=["res://.godot/imported/bee_low_poly.glb-21a7cae32ec79f02d30d574ebf8753b4.scn"]
 
 [params]
 

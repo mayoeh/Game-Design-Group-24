@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cxse7gow36gaq" path="res://dialogue/dialogue_trigger.gd" id="1_mui1w"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2jry6"]
+size = Vector3(4, 3, 4)
 
 [node name="dialogue_trigger" type="Node3D" unique_id=502593962]
 script = ExtResource("1_mui1w")

@@ -4,7 +4,7 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l0vq2"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1513398283]
+[node name="Player" type="CharacterBody3D" unique_id=1513398283 groups=["player"]]
 floor_snap_length = 0.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=833362111]

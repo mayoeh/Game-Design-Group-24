@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ckfm504nxt3p1"
-path="res://.godot/imported/hedge_maze.glb-30cb8526dbaae2f694c33784c7f94a56.scn"
+uid="uid://vbxytsipqes1"
+path="res://.godot/imported/hedge_maze.glb-a9c8566a34606be01176d980307946d3.scn"
 
 [deps]
 
-source_file="res://assets/hedge_maze/hedge_maze.glb"
-dest_files=["res://.godot/imported/hedge_maze.glb-30cb8526dbaae2f694c33784c7f94a56.scn"]
+source_file="res://hedge_maze.glb"
+dest_files=["res://.godot/imported/hedge_maze.glb-a9c8566a34606be01176d980307946d3.scn"]
 
 [params]
 
