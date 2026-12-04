@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c3hyqaq7cp6sx"]
+
+[node name="FlowerGame" type="Node3D" unique_id=143239078]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1323961442]
+
+[node name="TimerBar" type="ProgressBar" parent="CanvasLayer" unique_id=1510357786]
+offset_right = 4.0
+offset_bottom = 27.0
+max_value = 30.0
+value = 30.0
+show_percentage = false

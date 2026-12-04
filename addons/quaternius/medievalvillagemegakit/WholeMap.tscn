@@ -117,6 +117,11 @@
 [ext_resource type="AudioStream" uid="uid://b4g4jxw7arcmq" path="res://assets/audio/background_music.mp3" id="118_background_music"]
 [ext_resource type="PackedScene" uid="uid://vbxytsipqes1" path="res://hedge_maze.glb" id="118_sykx6"]
 [ext_resource type="Script" uid="uid://c7xn8r8f6dwpu" path="res://assets/audio/background_music.gd" id="119_background_music_script"]
+[ext_resource type="PackedScene" uid="uid://cc8cf0jrb2rgt" path="res://addons/quaternius/naturekit/glb/Flower_3_Group.glb" id="119_j3rnp"]
+[ext_resource type="Script" uid="uid://dyfdfgowfmqjr" path="res://addons/quaternius/medievalvillagemegakit/f_collect.gd" id="119_t7qcy"]
+[ext_resource type="PackedScene" uid="uid://cewmcs3aomapc" path="res://assets/bees/bee_low_poly.glb" id="121_b5qfc"]
+[ext_resource type="Script" uid="uid://cu1hdk0ichfk6" path="res://addons/quaternius/medievalvillagemegakit/minigame_manager.gd" id="122_b5qfc"]
+[ext_resource type="Script" uid="uid://tno2sy2dexnw" path="res://addons/quaternius/medievalvillagemegakit/ui.gd" id="123_omhcv"]
 [ext_resource type="PackedScene" uid="uid://cy5ydl7mrrwkk" path="res://addons/quaternius/medievalvillagemegakit/Capsule.tscn" id="120_capsule"]
 [ext_resource type="PackedScene" uid="uid://d25o4urf1r8n3" path="res://dialogue/dialogue_ui.tscn" id="121_dialogue_ui"]
 [ext_resource type="PackedScene" uid="uid://cjonihq11nfrd" path="res://dialogue/dialogue_trigger.tscn" id="122_dialogue_trigger"]
@@ -151,6 +156,8 @@ volumetric_fog_emission = Color(0.538161, 0.771907, 0.674439, 1)
 volumetric_fog_sky_affect = 0.765
 
 [sub_resource type="Compositor" id="Compositor_bslqu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3gysh"]
 
 [node name="Node3D" type="Node3D" unique_id=454291549]
 
@@ -2957,6 +2964,113 @@ stream = ExtResource("118_background_music")
 volume_db = -14.0
 script = ExtResource("119_background_music_script")
 
+[node name="FlowerMinigame" type="Node3D" parent="." unique_id=492235110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.054165, 1.5708153, 15.011546)
+
+[node name="FlowerField" type="Node3D" parent="FlowerMinigame" unique_id=1929291867]
+
+[node name="Flower1" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=458142233]
+script = ExtResource("119_t7qcy")
+has_bee = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower1" unique_id=365802710]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower1" unique_id=1232245415 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="bee_model" parent="FlowerMinigame/FlowerField/Flower1" unique_id=1317396066 instance=ExtResource("121_b5qfc")]
+transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
+
+[node name="Flower2" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1216862827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4829922, 0.19282007, 1.4566965)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower2" unique_id=1145751187]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower2" unique_id=181707652 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower3" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1610005770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.011135, 0.35768938, 3.7095957)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower3" unique_id=771216741]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower3" unique_id=239442787 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower4" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1131334408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.414194, 0.24710107, 2.1199846)
+script = ExtResource("119_t7qcy")
+has_bee = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower4" unique_id=1476205846]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower4" unique_id=1581769872 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="bee_model" parent="FlowerMinigame/FlowerField/Flower4" unique_id=571269669 instance=ExtResource("121_b5qfc")]
+transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
+
+[node name="Flower5" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1705776336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51649094, 0.6923301, 7.9371767)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower5" unique_id=1992272359]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower5" unique_id=1331241890 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower6" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1744536604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0787487, 0.8533912, 10.920964)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower6" unique_id=953783582]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower6" unique_id=1468365879 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower7" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=654283669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.63065, 0.650192, 7.3319025)
+script = ExtResource("119_t7qcy")
+has_bee = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower7" unique_id=1184181056]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower7" unique_id=28495304 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="bee_model" parent="FlowerMinigame/FlowerField/Flower7" unique_id=1921389052 instance=ExtResource("121_b5qfc")]
+transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
+
+[node name="MinigameManager" type="Node" parent="FlowerMinigame" unique_id=1210495828]
+script = ExtResource("122_b5qfc")
+
+[node name="UI" type="CanvasLayer" parent="FlowerMinigame" unique_id=444696939]
+script = ExtResource("123_omhcv")
+
+[node name="TimerBar" type="ProgressBar" parent="FlowerMinigame/UI" unique_id=693702533]
+offset_right = 4.0
+offset_bottom = 27.0
+max_value = 30.0
+
+[node name="FlowerCounter" type="Label" parent="FlowerMinigame/UI" unique_id=1160293357]
+offset_right = 40.0
+offset_bottom = 23.0
 [node name="mayor-stand-in" parent="." unique_id=1918381123 instance=ExtResource("120_capsule")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 36.436794, 3.6686602, -65.461624)
 

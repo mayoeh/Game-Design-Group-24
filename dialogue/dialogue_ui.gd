@@ -13,7 +13,11 @@ signal choice_selected(choice: Dictionary)
 func _ready() -> void:
 	_next_button.pressed.connect(_on_next_pressed)
 	_animation.animation_finished.connect(_on_animation_finished)
+	# A CanvasLayer doesn't inherit visibility from its parent Control,
+	# so mirror this node's visibility onto it or the box never hides.
+	visibility_changed.connect(func() -> void: $canvas.visible = visible)
 	visible = false
+	$canvas.visible = false
 
 
 func show_line(speaker: String, text: String, options: Array = [], is_end: bool = false, style: String = "") -> void:
