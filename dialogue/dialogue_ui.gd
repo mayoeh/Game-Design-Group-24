@@ -18,9 +18,6 @@ func _ready() -> void:
 
 func show_line(speaker: String, text: String, options: Array = [], is_end: bool = false, style: String = "") -> void:
 	_speaker_name.text = speaker
-	var speaker_color := Color("#7ca6ff") if speaker == "Farmer Hugh" else Color("#f5a623")
-	_speaker_name.add_theme_color_override("default_color", speaker_color)
-	_dialogue_text.add_theme_color_override("default_color", speaker_color)
 	_dialogue_text.offset_right = 760.0 if not options.is_empty() else 914.0
 	_dialogue_text.text = "[i][font_size=20]%s[/font_size][/i]" % text if style == "thought" else text
 	_dialogue_text.visible_ratio = 0.0
