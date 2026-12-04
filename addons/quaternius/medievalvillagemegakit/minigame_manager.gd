@@ -1,0 +1,29 @@
+extends Node
+
+signal minigame_ended
+
+@export var starting_time: float = 30.0
+
+var time_remaining: float
+var flowers_collected: int = 0
+var game_active: bool = false
+
+func start_minigame():
+	time_remaining = starting_time
+	flowers_collected = 0
+	game_active = true
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	# connect each flower's collected signal with manager
+	for flower in $FlowerField.get_children():
+		flower.flower_collected.connect($MinigameManager.collect_flower)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if not game_active:
+		return
+	
+	time_remaining -= delta
+	time_remaining = max(time_remaining, 0)
