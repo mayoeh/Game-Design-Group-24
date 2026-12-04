@@ -118,6 +118,8 @@
 [ext_resource type="PackedScene" uid="uid://vbxytsipqes1" path="res://hedge_maze.glb" id="118_sykx6"]
 [ext_resource type="Script" uid="uid://c7xn8r8f6dwpu" path="res://assets/audio/background_music.gd" id="119_background_music_script"]
 [ext_resource type="PackedScene" uid="uid://cy5ydl7mrrwkk" path="res://addons/quaternius/medievalvillagemegakit/Capsule.tscn" id="120_capsule"]
+[ext_resource type="PackedScene" uid="uid://d25o4urf1r8n3" path="res://dialogue/dialogue_ui.tscn" id="121_dialogue_ui"]
+[ext_resource type="PackedScene" uid="uid://cjonihq11nfrd" path="res://dialogue/dialogue_trigger.tscn" id="122_dialogue_trigger"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -1552,7 +1554,7 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1, 6,
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1, 6, -4)
 
 [node name="Overhang_WoodWear_Long4" parent="Houses A" unique_id=1067850207 instance=ExtResource("2_he4me")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9999998, 2.9999995)
 
 [node name="Overhang_WoodWear_Long5" parent="Houses A" unique_id=1893709244 instance=ExtResource("2_he4me")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 3)
@@ -2955,11 +2957,18 @@ stream = ExtResource("118_background_music")
 volume_db = -14.0
 script = ExtResource("119_background_music_script")
 
-[node name="Capsule" parent="." unique_id=1918381123 instance=ExtResource("120_capsule")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.567505, 3.3187933, 4.912094)
+[node name="mayor-stand-in" parent="." unique_id=1918381123 instance=ExtResource("120_capsule")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 36.436794, 3.6686602, -65.461624)
 
-[node name="Capsule2" parent="." unique_id=317580360 instance=ExtResource("120_capsule")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.970024, 2.9282343, -39.066162)
+[node name="mayor_dialogue_trigger" parent="mayor-stand-in" unique_id=394368097 instance=ExtResource("122_dialogue_trigger")]
+dialogue_data_path = "res://dialogue/mayor_lewis.json"
+
+[node name="Farmer-stand-in" parent="." unique_id=317580360 instance=ExtResource("120_capsule")]
+transform = Transform3D(1.4, 0, 0, 0, 1.3869115, 0.19098757, 0, -0.19098757, 1.3869115, 18.65528, 3.5040438, -35.535088)
+
+[node name="farmer_dialogue_trigger" parent="Farmer-stand-in" unique_id=1109030290 instance=ExtResource("122_dialogue_trigger")]
 
 [node name="Sketchfab_Scene" parent="." unique_id=1085431932 instance=ExtResource("118_sykx6")]
-transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 64.937225, 2.5369167, -68.99884)
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 56.379402, 2.4770737, -63.36773)
+
+[node name="dialogue_ui" parent="." unique_id=1628362105 instance=ExtResource("121_dialogue_ui")]
