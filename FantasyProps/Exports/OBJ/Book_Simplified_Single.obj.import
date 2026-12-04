@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://mafb5pay6p7d"
+path="res://.godot/imported/Book_Simplified_Single.obj-3666021d99b4aa0277f29b380c0aec69.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Book_Simplified_Single.obj-3666021d99b4aa0277f29b380c0aec69.mesh"]
+
+source_file="res://FantasyProps/Exports/OBJ/Book_Simplified_Single.obj"
+dest_files=["res://.godot/imported/Book_Simplified_Single.obj-3666021d99b4aa0277f29b380c0aec69.mesh", "res://.godot/imported/Book_Simplified_Single.obj-3666021d99b4aa0277f29b380c0aec69.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
