@@ -17,7 +17,6 @@ func _ready():
 	timer_bar.max_value = time_remaining
 	timer_bar.value = time_remaining
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if game_active and time_remaining > 0:
@@ -31,3 +30,34 @@ func _process(delta: float) -> void:
 func end_minigame():
 	print("Times Up!")
 	# TODO: trigger ending scenes with annie instead of pritn statemtn
+
+func flash_timer_red():
+	var tween = create_tween()
+	
+	tween.tween_property(
+		timer_bar,
+		"modulate",
+		Color.RED,
+		0.15
+	)
+	
+	tween.tween_property(
+		timer_bar,
+		"modulate",
+		Color.WHITE,
+		0.15
+	)
+
+	tween.tween_property(
+		timer_bar,
+		"modulate",
+		Color.RED,
+		0.15
+	)
+
+	tween.tween_property(
+		timer_bar,
+		"modulate",
+		Color.WHITE,
+		0.15
+	)
