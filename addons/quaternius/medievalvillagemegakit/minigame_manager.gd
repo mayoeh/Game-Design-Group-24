@@ -27,3 +27,20 @@ func _process(delta: float) -> void:
 	
 	time_remaining -= delta
 	time_remaining = max(time_remaining, 0)
+
+func collect_flower(has_bee: bool):
+	if not game_active:
+		return
+	
+	flowers_collected += 1
+	
+	if has_bee:
+		time_remaining = max(time_remaining - 5.0, 0)
+		print("Ouch! A bee!")
+		
+		if time_remaining <= 0:
+			end_minigame()
+
+func end_minigame():
+	print("Times Up!")
+	# TODO: trigger ending scenes with annie instead of pritn statemtn

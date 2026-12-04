@@ -22,14 +22,6 @@ func _process(delta: float) -> void:
 	if game_active and time_remaining > 0:
 		time_remaining -= delta
 		timer_bar.value = time_remaining
-	
-	if time_remaining <= 0 and game_active:
-		game_active = false
-		end_minigame()
-
-func end_minigame():
-	print("Times Up!")
-	# TODO: trigger ending scenes with annie instead of pritn statemtn
 
 func flash_timer_red():
 	var tween = create_tween()
