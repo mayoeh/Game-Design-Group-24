@@ -100,7 +100,6 @@
 [ext_resource type="PackedScene" uid="uid://cbarw0n11o0ng" path="res://addons/quaternius/medievalvillagemegakit/Wall/Floor_WoodDark_Half2.gltf" id="98_urj8n"]
 [ext_resource type="PackedScene" uid="uid://fq7hs2f0oegr" path="res://addons/quaternius/medievalvillagemegakit/Prop/HoleCover_90Angle.gltf" id="99_tkqgb"]
 [ext_resource type="PackedScene" uid="uid://t3kufmvj3mbg" path="res://addons/quaternius/medievalvillagemegakit/Prop/HoleCover_Straight.gltf" id="100_6kkwe"]
-[ext_resource type="PackedScene" path="res://assets/hedge_maze/flattened_terrain.scn" id="101_5d41l"]
 [ext_resource type="PackedScene" uid="uid://dih4ecg8nsb00" path="res://addons/quaternius/medievalvillagemegakit/Prop/Prop_Wagon.gltf" id="103_w5i7l"]
 [ext_resource type="PackedScene" uid="uid://c2t15actub2nl" path="res://addons/quaternius/medievalvillagemegakit/Prop/Prop_Crate.gltf" id="104_6upmy"]
 [ext_resource type="PackedScene" uid="uid://h0uqhew45u17" path="res://addons/quaternius/medievalvillagemegakit/Prop/Stairs_Exterior_SingleSideThick.gltf" id="105_ofdvv"]
@@ -118,13 +117,18 @@
 [ext_resource type="PackedScene" uid="uid://vbxytsipqes1" path="res://hedge_maze.glb" id="118_sykx6"]
 [ext_resource type="Script" uid="uid://c7xn8r8f6dwpu" path="res://assets/audio/background_music.gd" id="119_background_music_script"]
 [ext_resource type="PackedScene" uid="uid://cc8cf0jrb2rgt" path="res://addons/quaternius/naturekit/glb/Flower_3_Group.glb" id="119_j3rnp"]
+[ext_resource type="PackedScene" uid="uid://c0fxjph85j1ij" path="res://assets/players.tscn" id="119_ns2i8"]
 [ext_resource type="Script" uid="uid://dyfdfgowfmqjr" path="res://addons/quaternius/medievalvillagemegakit/f_collect.gd" id="119_t7qcy"]
-[ext_resource type="PackedScene" uid="uid://cewmcs3aomapc" path="res://assets/bees/bee_low_poly.glb" id="121_b5qfc"]
-[ext_resource type="Script" uid="uid://cu1hdk0ichfk6" path="res://addons/quaternius/medievalvillagemegakit/minigame_manager.gd" id="122_b5qfc"]
-[ext_resource type="Script" uid="uid://tno2sy2dexnw" path="res://addons/quaternius/medievalvillagemegakit/ui.gd" id="123_omhcv"]
+[ext_resource type="Script" uid="uid://7twsjt4pyqbf" path="res://Scripts/player.gd" id="120_0euf8"]
 [ext_resource type="PackedScene" uid="uid://cy5ydl7mrrwkk" path="res://addons/quaternius/medievalvillagemegakit/Capsule.tscn" id="120_capsule"]
+[ext_resource type="PackedScene" uid="uid://bn08ixk1cenv4" path="res://collision_ground.tscn" id="120_j3rnp"]
+[ext_resource type="PackedScene" uid="uid://cewmcs3aomapc" path="res://assets/bees/bee_low_poly.glb" id="121_b5qfc"]
 [ext_resource type="PackedScene" uid="uid://d25o4urf1r8n3" path="res://dialogue/dialogue_ui.tscn" id="121_dialogue_ui"]
+[ext_resource type="Script" uid="uid://cu1hdk0ichfk6" path="res://addons/quaternius/medievalvillagemegakit/minigame_manager.gd" id="122_b5qfc"]
 [ext_resource type="PackedScene" uid="uid://cjonihq11nfrd" path="res://dialogue/dialogue_trigger.tscn" id="122_dialogue_trigger"]
+[ext_resource type="Script" uid="uid://tno2sy2dexnw" path="res://addons/quaternius/medievalvillagemegakit/ui.gd" id="123_omhcv"]
+[ext_resource type="Script" uid="uid://besd34rpjkyjq" path="res://assets/hedge_maze/hedge_maze_collision.gd" id="124_50yu5"]
+[ext_resource type="PackedScene" uid="uid://cbw56m1sjk5wf" path="res://minigames/bakery/bakery_minigame.tscn" id="128_4teli"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -158,6 +162,26 @@ volumetric_fog_sky_affect = 0.765
 [sub_resource type="Compositor" id="Compositor_bslqu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3gysh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mazeplatform"]
+size = Vector3(92, 13.3, 68)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mazeplatform"]
+albedo_color = Color(0.29, 0.42, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mazeplatform"]
+material = SubResource("StandardMaterial3D_mazeplatform")
+size = Vector3(92, 13.3, 68)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mazeramp"]
+size = Vector3(6, 0.5, 23.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mazeramp"]
+albedo_color = Color(0.45, 0.36, 0.24, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mazeramp"]
+material = SubResource("StandardMaterial3D_mazeramp")
+size = Vector3(6, 0.5, 23.3)
 
 [node name="Node3D" type="Node3D" unique_id=454291549]
 
@@ -2791,9 +2815,6 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8.7422
 [node name="HoleCover_Straight6" parent="Houses D" unique_id=1752080369 instance=ExtResource("100_6kkwe")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8.74228e-08, 3, 0)
 
-[node name="SampleScene_Ground2" parent="." unique_id=958210599 instance=ExtResource("101_5d41l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019601822, -0.07082176, -1.2696524)
-
 [node name="Prop_Wagon2" parent="." unique_id=905601547 instance=ExtResource("103_w5i7l")]
 transform = Transform3D(-4.36044e-08, -3.056e-09, 1, -0.0699132, 0.997553, 0, -0.997553, -0.0699132, -4.37114e-08, 6.57164, 1.44065, 13.6901)
 
@@ -2964,6 +2985,13 @@ stream = ExtResource("118_background_music")
 volume_db = -14.0
 script = ExtResource("119_background_music_script")
 
+[node name="Player" parent="." unique_id=1513398283 instance=ExtResource("119_ns2i8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82425165, 0)
+script = ExtResource("120_0euf8")
+
+[node name="CollisionGround" parent="." unique_id=2099786610 instance=ExtResource("120_j3rnp")]
+metadata/_edit_lock_ = true
+
 [node name="FlowerMinigame" type="Node3D" parent="." unique_id=492235110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.054165, 1.5708153, 15.011546)
 
@@ -3071,18 +3099,46 @@ max_value = 30.0
 [node name="FlowerCounter" type="Label" parent="FlowerMinigame/UI" unique_id=1160293357]
 offset_right = 40.0
 offset_bottom = 23.0
-[node name="mayor-stand-in" parent="." unique_id=1918381123 instance=ExtResource("120_capsule")]
+
+[node name="Hedge Maze Area" type="Node3D" parent="." unique_id=1730452961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.823, 0)
+script = ExtResource("124_50yu5")
+
+[node name="Maze Platform" type="StaticBody3D" parent="Hedge Maze Area" unique_id=1730452962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.6, -4.173, -68.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedge Maze Area/Maze Platform" unique_id=1730452963]
+shape = SubResource("BoxShape3D_mazeplatform")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedge Maze Area/Maze Platform" unique_id=1730452964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2710495, 0)
+mesh = SubResource("BoxMesh_mazeplatform")
+
+[node name="Entrance Ramp" type="StaticBody3D" parent="Hedge Maze Area" unique_id=1730452965]
+transform = Transform3D(1, 0, 0, 0, 0.898, -0.4401, 0, 0.4401, 0.898, 18.7, -2.428, -25.16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedge Maze Area/Entrance Ramp" unique_id=1730452966]
+shape = SubResource("BoxShape3D_mazeramp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedge Maze Area/Entrance Ramp" unique_id=1730452967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.850231, 0, 0)
+mesh = SubResource("BoxMesh_mazeramp")
+
+[node name="mayor-stand-in" parent="Hedge Maze Area" unique_id=1918381123 instance=ExtResource("120_capsule")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 36.436794, 3.6686602, -65.461624)
 
-[node name="mayor_dialogue_trigger" parent="mayor-stand-in" unique_id=394368097 instance=ExtResource("122_dialogue_trigger")]
+[node name="mayor_dialogue_trigger" parent="Hedge Maze Area/mayor-stand-in" unique_id=394368097 instance=ExtResource("122_dialogue_trigger")]
 dialogue_data_path = "res://dialogue/mayor_lewis.json"
 
-[node name="Farmer-stand-in" parent="." unique_id=317580360 instance=ExtResource("120_capsule")]
+[node name="Farmer-stand-in" parent="Hedge Maze Area" unique_id=317580360 instance=ExtResource("120_capsule")]
 transform = Transform3D(1.4, 0, 0, 0, 1.3869115, 0.19098757, 0, -0.19098757, 1.3869115, 18.65528, 3.5040438, -35.535088)
 
-[node name="farmer_dialogue_trigger" parent="Farmer-stand-in" unique_id=1109030290 instance=ExtResource("122_dialogue_trigger")]
+[node name="farmer_dialogue_trigger" parent="Hedge Maze Area/Farmer-stand-in" unique_id=1109030290 instance=ExtResource("122_dialogue_trigger")]
 
-[node name="Sketchfab_Scene" parent="." unique_id=1085431932 instance=ExtResource("118_sykx6")]
+[node name="Sketchfab_Scene" parent="Hedge Maze Area" unique_id=1085431932 instance=ExtResource("118_sykx6")]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 56.379402, 2.4770737, -63.36773)
 
 [node name="dialogue_ui" parent="." unique_id=1628362105 instance=ExtResource("121_dialogue_ui")]
+
+[node name="BakeryMinigame" parent="." unique_id=1079132073 instance=ExtResource("128_4teli")]
+transform = Transform3D(0.9703806, 0, 0.24158128, 0, 1, 0, -0.24158128, 0, 0.9703806, -7.6356034, 1.1471395, -42.37946)

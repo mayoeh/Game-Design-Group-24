@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://br78dvx71h2av"
+path="res://.godot/imported/Crate_Wooden.obj-bf7c2c6d7cbaab4b0490bd7d56d639bb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Crate_Wooden.obj-bf7c2c6d7cbaab4b0490bd7d56d639bb.mesh"]
+
+source_file="res://FantasyProps/Exports/OBJ/Crate_Wooden.obj"
+dest_files=["res://.godot/imported/Crate_Wooden.obj-bf7c2c6d7cbaab4b0490bd7d56d639bb.mesh", "res://.godot/imported/Crate_Wooden.obj-bf7c2c6d7cbaab4b0490bd7d56d639bb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
