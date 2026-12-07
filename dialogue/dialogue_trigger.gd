@@ -11,6 +11,13 @@ extends Node3D
 @export var character_flag: int = 0
 @export var first_conversation_complete: bool = false
 
+# change by alyssa (in case of bugs for rollback)
+@export var flower_minigame_manager: Node
+var _flowers_collected: int = 0
+var _total_flowers: int = 0
+var _game_over_entry: String = "game_over_check"
+# end of change
+
 var _dialogue_ui
 var _nodes: Dictionary = {}
 var _first_entry: String = "greeting"
@@ -37,7 +44,39 @@ func _ready() -> void:
 		_dialogue_ui.visible = false
 	if dialogue_data_path != "":
 		_load_dialogue_graph()
+	# change by alyssa
+	if flower_minigame_manager:
+		flower_minigame_manager.game_finished.connect(
+		_on_flower_minigame_finished
+	)
+	# end of change
 
+# change by alyssa
+func _on_flower_minigame_finished(count: int):
+	_flowers_collected = count
+	_total_flowers = flower_minigame_manager.get_total_flowers()
+	
+	# Start Annie's ending dialogue
+	start_game_over_dialogue()
+
+func start_game_over_dialogue():
+	if _dialogue_ui == null:
+		push_warning("No dialogue_ui node was found.")
+		return
+	
+	_dialogue_active = true
+	_playing_first_conversation = false
+	_using_legacy = false
+	
+	_previous_mouse_mode = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	if is_instance_valid(player):
+		_player_was_physics_processing = player.is_physics_processing()
+		player.set_physics_process(false)
+	
+	_show_graph_node(_game_over_entry)
+# end of change
 
 func start_dialogue(body: Node3D) -> void:
 	if _dialogue_active or body != player:
@@ -86,6 +125,9 @@ func _load_dialogue_graph() -> void:
 	_nodes = parsed["nodes"]
 	_first_entry = str(parsed.get("first_entry", "greeting"))
 	_repeat_entry = str(parsed.get("repeat_entry", "repeat_check"))
+	# change by alyssa
+	_game_over_entry = str(parsed.get("game_over_entry", "game_over_check"))
+	# end of change
 
 
 func _show_graph_node(node_id: String) -> void:
@@ -107,12 +149,28 @@ func _show_graph_node(node_id: String) -> void:
 				return
 			node_id = branch_target
 			continue
+		
+		# change by alyssa
+		character_flag += int(_current_node.get("flag_delta", 0))
+		# end of change
 
 		if _current_node.get("complete_first_conversation", false):
 			first_conversation_complete = true
+		#if _current_node.get("end", false) and not _current_node.has("text"):
+			#end_dialogue()  # updated (kept in case of issues)
+			#return
+		#change by alyssa
+		#check for an action node
+		if _current_node.has("action"):
+			var action = str(_current_node["action"])
+			if _current_node.get("end", false):
+				end_dialogue()
+			_run_dialogue_action(action)
+			return
 		if _current_node.get("end", false) and not _current_node.has("text"):
 			end_dialogue()
 			return
+		#end of change
 
 		_dialogue_ui.visible = true
 		_dialogue_ui.show_line(
@@ -126,6 +184,16 @@ func _show_graph_node(node_id: String) -> void:
 
 	push_warning("Dialogue graph followed too many automatic branches.")
 	end_dialogue()
+
+#change by alyssa
+func _run_dialogue_action(action: String):
+	match action:
+		"start_flower_minigame":
+			if flower_minigame_manager:
+				flower_minigame_manager.start_minigame()
+			else:
+				push_warning("flower minigame manager not assigned")
+#end of change
 
 
 func _resolve_branch(branches: Array) -> String:
@@ -147,6 +215,12 @@ func _condition_matches(condition: String) -> bool:
 		return character_flag < 0
 	if normalized == "character_flag<=0":
 		return character_flag <= 0
+	# change by alyssa
+	if normalized == "flowers_collected_more_than_half":
+		return _flowers_collected > _total_flowers / 2.0
+	if normalized == "flowers_collected_half_or_less":
+		return _flowers_collected <= _total_flowers / 2.0
+	# end of change
 	return false
 
 

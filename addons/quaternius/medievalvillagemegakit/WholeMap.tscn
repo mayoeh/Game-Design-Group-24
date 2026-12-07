@@ -126,9 +126,10 @@
 [ext_resource type="PackedScene" uid="uid://d25o4urf1r8n3" path="res://dialogue/dialogue_ui.tscn" id="121_dialogue_ui"]
 [ext_resource type="Script" uid="uid://cu1hdk0ichfk6" path="res://addons/quaternius/medievalvillagemegakit/minigame_manager.gd" id="122_b5qfc"]
 [ext_resource type="PackedScene" uid="uid://cjonihq11nfrd" path="res://dialogue/dialogue_trigger.tscn" id="122_dialogue_trigger"]
-[ext_resource type="Script" uid="uid://tno2sy2dexnw" path="res://addons/quaternius/medievalvillagemegakit/ui.gd" id="123_omhcv"]
 [ext_resource type="Script" uid="uid://besd34rpjkyjq" path="res://assets/hedge_maze/hedge_maze_collision.gd" id="124_50yu5"]
 [ext_resource type="PackedScene" uid="uid://cbw56m1sjk5wf" path="res://minigames/bakery/bakery_minigame.tscn" id="128_4teli"]
+[ext_resource type="PackedScene" uid="uid://r44ol46muhgl" path="res://assets/characters/student_female.glb" id="129_50yu5"]
+[ext_resource type="Script" uid="uid://cxse7gow36gaq" path="res://dialogue/dialogue_trigger.gd" id="130_omdqa"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -182,6 +183,11 @@ albedo_color = Color(0.45, 0.36, 0.24, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_mazeramp"]
 material = SubResource("StandardMaterial3D_mazeramp")
 size = Vector3(6, 0.5, 23.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3gysh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjhhy"]
+size = Vector3(2.5009766, 1, 2.4326172)
 
 [node name="Node3D" type="Node3D" unique_id=454291549]
 
@@ -3088,18 +3094,6 @@ transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.
 [node name="MinigameManager" type="Node" parent="FlowerMinigame" unique_id=1210495828]
 script = ExtResource("122_b5qfc")
 
-[node name="UI" type="CanvasLayer" parent="FlowerMinigame" unique_id=444696939]
-script = ExtResource("123_omhcv")
-
-[node name="TimerBar" type="ProgressBar" parent="FlowerMinigame/UI" unique_id=693702533]
-offset_right = 4.0
-offset_bottom = 27.0
-max_value = 30.0
-
-[node name="FlowerCounter" type="Label" parent="FlowerMinigame/UI" unique_id=1160293357]
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="Hedge Maze Area" type="Node3D" parent="." unique_id=1730452961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.823, 0)
 script = ExtResource("124_50yu5")
@@ -3142,3 +3136,24 @@ transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 56.379402, 2.4770737, -63.
 
 [node name="BakeryMinigame" parent="." unique_id=1079132073 instance=ExtResource("128_4teli")]
 transform = Transform3D(0.9703806, 0, 0.24158128, 0, 1, 0, -0.24158128, 0, 0.9703806, -7.6356034, 1.1471395, -42.37946)
+
+[node name="Annie" type="CharacterBody3D" parent="." unique_id=251007872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.963993, 0, 26.43543)
+
+[node name="AnnieModel" parent="Annie" unique_id=1182025365 instance=ExtResource("129_50yu5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1669292, 2.3147764, -1.0291157)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Annie" unique_id=843672114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1825008, 2.9765205, -0.9714565)
+shape = SubResource("BoxShape3D_3gysh")
+
+[node name="InteractionArea" type="Area3D" parent="Annie" unique_id=90026448 node_paths=PackedStringArray("flower_minigame_manager")]
+script = ExtResource("130_omdqa")
+dialogue_data_path = "res://dialogue/annie.json"
+flower_minigame_manager = NodePath("../../FlowerMinigame/MinigameManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Annie/InteractionArea" unique_id=934951968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.473158, 2.7529883, -1.9367771)
+shape = SubResource("BoxShape3D_jjhhy")
+
+[connection signal="body_entered" from="Annie/InteractionArea" to="Annie/InteractionArea" method="start_dialogue"]
