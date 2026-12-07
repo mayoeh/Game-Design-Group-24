@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var move_speed: float = 10.0
+@export var move_speed: float = 5.0
 @export var mouse_sensitivity: float = 0.002
 
 @onready var camera: Camera3D = $Camera3D
