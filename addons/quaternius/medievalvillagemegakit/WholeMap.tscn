@@ -129,6 +129,7 @@
 [ext_resource type="Script" uid="uid://besd34rpjkyjq" path="res://assets/hedge_maze/hedge_maze_collision.gd" id="124_50yu5"]
 [ext_resource type="PackedScene" uid="uid://cbw56m1sjk5wf" path="res://minigames/bakery/bakery_minigame.tscn" id="128_4teli"]
 [ext_resource type="PackedScene" uid="uid://r44ol46muhgl" path="res://assets/characters/student_female.glb" id="129_50yu5"]
+[ext_resource type="Script" uid="uid://cxse7gow36gaq" path="res://dialogue/dialogue_trigger.gd" id="130_omdqa"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -3146,8 +3147,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1669292, 2.3147764, -1.029
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1825008, 2.9765205, -0.9714565)
 shape = SubResource("BoxShape3D_3gysh")
 
-[node name="InteractionArea" type="Area3D" parent="Annie" unique_id=90026448]
+[node name="InteractionArea" type="Area3D" parent="Annie" unique_id=90026448 node_paths=PackedStringArray("flower_minigame_manager")]
+script = ExtResource("130_omdqa")
+dialogue_data_path = "res://dialogue/annie.json"
+flower_minigame_manager = NodePath("../../FlowerMinigame/MinigameManager")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Annie/InteractionArea" unique_id=934951968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.473158, 2.7529883, -1.9367771)
 shape = SubResource("BoxShape3D_jjhhy")
+
+[connection signal="body_entered" from="Annie/InteractionArea" to="Annie/InteractionArea" method="start_dialogue"]

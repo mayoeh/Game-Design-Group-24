@@ -3,7 +3,6 @@
   "first_entry": "greeting",
   "repeat_entry": "repeat_check",
   "game_over_entry": "game_over_check",
-  "action": "start_flower_minigame",
   "nodes": {
 	"greeting": {
 	  "speaker": "Annie",

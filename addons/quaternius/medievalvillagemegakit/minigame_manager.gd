@@ -10,6 +10,7 @@ signal game_finished(flowers_collected: int)
 
 var time_remaining: float
 var flowers_collected: int = 0
+var total_flowers: int = 0
 
 # UI vars
 var _ui: CanvasLayer
@@ -75,11 +76,15 @@ func _ready() -> void:
 	_build_ui()
 	_ui.visible = false
 	
-	# connect each flower's collected signal with manager
-	# FlowerField is a sibling of this node (both are children of FlowerMinigame)
-	for flower in $"../FlowerField".get_children():
-		flower.flower_collected.connect(collect_flower)
+	# get tot num flowers and connect each flower's collected signal to manager
+	var flowers = $"../FlowerField".get_children()
+	total_flowers = flowers.size()
 
+	for flower in flowers:
+		flower.flower_collected.connect(collect_flower)
+	
+func get_total_flowers() -> int:
+	return total_flowers
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -189,6 +194,49 @@ func _build_ui():
 	# title & flower counter
 	var top_row = HBoxContainer.new()
 	_hud.add_child(top_row)
+	
+	# center panel for intro instructions and game results
+	_result_panel = PanelContainer.new()
+	_result_panel.set_anchors_preset(Control.PRESET_CENTER)
+	_result_panel.offset_left = -250
+	_result_panel.offset_top = -125
+	_result_panel.offset_right = 250
+	_result_panel.offset_bottom = 125
+	root.add_child(_result_panel)
+
+	# arrange panel contents vertically
+	var panel_contents = VBoxContainer.new()
+	panel_contents.add_theme_constant_override("separation", 15)
+	_result_panel.add_child(panel_contents)
+
+	# panel title
+	_result_title = Label.new()
+	_result_title.text = "Flower Gathering with Annie!"
+	_result_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_result_title.add_theme_font_size_override("font_size", 26)
+	panel_contents.add_child(_result_title)
+
+	# instructions / results text
+	_result_text = Label.new()
+	_result_text.text = "Collect as many flowers as you can!"
+	_result_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_result_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel_contents.add_child(_result_text)
+
+	# start button
+	_start_button = Button.new()
+	_start_button.text = "Start!"
+	_start_button.pressed.connect(_begin_playing)
+	panel_contents.add_child(_start_button)
+
+	# done button
+	_done_button = Button.new()
+	_done_button.text = "Done"
+	_done_button.pressed.connect(_finish_minigame)
+	panel_contents.add_child(_done_button)
+
+	# initially hide the panel
+	_result_panel.visible = false
 	
 	var title = Label.new()
 	title.text = "Flower Gathering"
