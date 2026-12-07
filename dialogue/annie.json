@@ -3,6 +3,7 @@
   "first_entry": "greeting",
   "repeat_entry": "repeat_check",
   "game_over_entry": "game_over_check",
+  "action": "start_flower_minigame",
   "nodes": {
 	"greeting": {
 	  "speaker": "Annie",
@@ -102,8 +103,13 @@
 	},
 	"confusion": {
 	  "speaker": "Annie",
-	  "text": "Well, nevermind that! Let’s get crackin’ on collecting these flowers so I can make these flower crowns as quickly as possible!",
-	  "next": "first_conversation_end"
+	  "text": "Well, nevermind that! Let’s get crackin’ on collecting flowers so I can make these flower crowns as quickly as possible!",
+	  "next": "start_flower_minigame"
+	},
+	"start_flower_minigame": {
+	  "action": "start_flower_minigame",
+	  "complete_first_conversation": true,
+	  "end": true
 	},
 	"first_conversation_end": {
 	  "complete_first_conversation": true,
