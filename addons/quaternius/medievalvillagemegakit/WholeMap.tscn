@@ -129,6 +129,7 @@
 [ext_resource type="PackedScene" uid="uid://cbw56m1sjk5wf" path="res://minigames/bakery/bakery_minigame.tscn" id="128_4teli"]
 [ext_resource type="PackedScene" uid="uid://r44ol46muhgl" path="res://assets/characters/student_female.glb" id="129_50yu5"]
 [ext_resource type="Script" uid="uid://cxse7gow36gaq" path="res://dialogue/dialogue_trigger.gd" id="130_omdqa"]
+[ext_resource type="Script" uid="uid://hp18tpeaxqxr" path="res://Scripts/maze_collision_builder.gd" id="131_maze_collision"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -2967,7 +2968,7 @@ transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -2.15994
 
 [node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=195176698]
 stream = ExtResource("118_background_music")
-volume_db = -14.0
+volume_db = -20.0
 script = ExtResource("119_background_music_script")
 
 [node name="Player" parent="." unique_id=1513398283 instance=ExtResource("119_ns2i8")]
@@ -3075,12 +3076,13 @@ script = ExtResource("122_b5qfc")
 
 [node name="Hedge Maze Area" type="Node3D" parent="." unique_id=1730452961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.823, 0)
+script = ExtResource("131_maze_collision")
 
 [node name="Sketchfab_Scene" parent="Hedge Maze Area" unique_id=82365343 instance=ExtResource("124_omdqa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.752422, -10.013891, -80.95076)
 
 [node name="mayor-stand-in" parent="Hedge Maze Area" unique_id=1918381123 instance=ExtResource("120_capsule")]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -23.05255, -7.316763, -88.677925)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -23.05255, -8.232938, -83.99402)
 
 [node name="mayor_dialogue_trigger" parent="Hedge Maze Area/mayor-stand-in" unique_id=394368097 instance=ExtResource("122_dialogue_trigger")]
 dialogue_data_path = "res://dialogue/mayor_lewis.json"
