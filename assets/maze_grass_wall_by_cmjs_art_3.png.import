@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c65wgoiyysxus"
-path.s3tc="res://.godot/imported/hedge_maze_1.png-b628b5d122e11597143fcc6ec9e471d6.s3tc.ctex"
+uid="uid://bxfx5t8ewee44"
+path.s3tc="res://.godot/imported/maze_grass_wall_by_cmjs_art_3.png-ceb5ffcb4a97057b4ddbf569f386e842.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "a0015b1e9826af2589259e2fd1152b82"
+"md5": "577813a1381dbbbc084f1d406f72f441"
 }
 
 [deps]
 
-source_file="res://hedge_maze_1.png"
-dest_files=["res://.godot/imported/hedge_maze_1.png-b628b5d122e11597143fcc6ec9e471d6.s3tc.ctex"]
+source_file="res://assets/maze_grass_wall_by_cmjs_art_3.png"
+dest_files=["res://.godot/imported/maze_grass_wall_by_cmjs_art_3.png-ceb5ffcb4a97057b4ddbf569f386e842.s3tc.ctex"]
 
 [params]
 
@@ -25,12 +25,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+roughness/mode=1
+roughness/src_normal="res://assets/maze_grass_wall_by_cmjs_art_3.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
