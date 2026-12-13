@@ -117,7 +117,10 @@ func collect_flower(has_bee: bool):
 		_flash_timer_red() # player feedback
 	
 	_update_ui()
-	if time_remaining <= 0:
+	
+	if flowers_collected >= total_flowers:
+		_end_minigame()
+	elif time_remaining <= 0:
 		_end_minigame()
 
 
@@ -132,7 +135,12 @@ func _end_minigame():
 	
 	_hud.visible = false
 	_result_panel.visible = true
-	_result_title.text = "Time's Up!"
+	
+	
+	if flowers_collected >= total_flowers:
+		_result_title.text = "All Flowers Collected"
+	else:
+		_result_title.text = "Time's Up!"
 	_result_text.text = "You collected %d flowers for Annie" % flowers_collected
 	
 	_start_button.visible = false
