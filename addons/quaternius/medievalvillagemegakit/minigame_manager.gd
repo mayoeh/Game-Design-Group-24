@@ -26,6 +26,7 @@ var _start_button: Button
 var _done_button: Button
 
 var _hud: VBoxContainer
+var _previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_CAPTURED
 
 # game states
 enum State{
@@ -44,6 +45,9 @@ func start_minigame():
 	if state != State.IDLE:
 		return
 	
+	_previous_mouse_mode = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
 	state = State.INTRO
 	_ui.visible = true
 	_hud.visible = false
@@ -56,6 +60,8 @@ func start_minigame():
 	_done_button.visible = false
 	
 func _begin_playing():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
 	state = State.PLAYING
 	_has_finished = false
 	
@@ -122,6 +128,8 @@ func _end_minigame():
 	_has_finished = true
 	state = State.RESULTS
 	
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
 	_hud.visible = false
 	_result_panel.visible = true
 	_result_title.text = "Time's Up!"
@@ -136,10 +144,11 @@ func _finish_minigame():
 	_ui.visible = false
 	state = State.IDLE
 	
+	Input.set_mouse_mode(_previous_mouse_mode)
+	
 	game_finished.emit(flowers_collected)
 	_has_finished = false
 	
-	# TODO: trigger ending dialogue scenes with annie
 
 func _update_ui():
 	_timer_bar.value = time_remaining
