@@ -41,6 +41,10 @@ var state: State = State.IDLE
 var _bee_flash_active: bool = false # to manage overlapping bee penalty anims
 var _has_finished: bool = false # to prevent minigame from finishing more than once
 
+func set_flowers_active(active: bool):
+	for flower in $"../FlowerField".get_children():
+		flower.monitoring = active
+
 func start_minigame():
 	if state != State.IDLE:
 		return
@@ -65,6 +69,8 @@ func _begin_playing():
 	state = State.PLAYING
 	_has_finished = false
 	
+	set_flowers_active(true)
+	
 	time_remaining = starting_time
 	flowers_collected = 0 # reset just in case
 	
@@ -88,6 +94,8 @@ func _ready() -> void:
 
 	for flower in flowers:
 		flower.flower_collected.connect(collect_flower)
+	
+	set_flowers_active(false)
 	
 func get_total_flowers() -> int:
 	return total_flowers
@@ -130,6 +138,8 @@ func _end_minigame():
 	
 	_has_finished = true
 	state = State.RESULTS
+	
+	set_flowers_active(false)
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
@@ -215,12 +225,13 @@ func _build_ui():
 	# center panel for intro instructions and game results
 	_result_panel = PanelContainer.new()
 	_result_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_result_panel.offset_left = -250
-	_result_panel.offset_top = -125
-	_result_panel.offset_right = 250
-	_result_panel.offset_bottom = 125
+	_result_panel.offset_left = -350
+	_result_panel.offset_top = -200
+	_result_panel.offset_right = 350
+	_result_panel.offset_bottom = 200
 	root.add_child(_result_panel)
-
+	
+	
 	# arrange panel contents vertically
 	var panel_contents = VBoxContainer.new()
 	panel_contents.add_theme_constant_override("separation", 15)
@@ -258,6 +269,7 @@ func _build_ui():
 	var title = Label.new()
 	title.text = "Flower Gathering"
 	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_color_override("font_color", Color.BLACK)
 	top_row.add_child(title)
 	
 	# push flower counter to the right
@@ -268,12 +280,14 @@ func _build_ui():
 	_flower_label = Label.new()
 	_flower_label.text = "Flowers: 0"
 	_flower_label.add_theme_font_size_override("font_size", 22)
+	_flower_label.add_theme_color_override("font_color", Color.BLACK)
 	top_row.add_child(_flower_label)
 	
 	# timer label
 	_timer_label = Label.new()
 	_timer_label.text = "30.0 s"
 	_timer_label.add_theme_font_size_override("font_size", 20)
+	_timer_label.add_theme_color_override("font_color", Color.BLACK)
 	_hud.add_child(_timer_label)
 	
 	# timer bar
