@@ -36,7 +36,7 @@
 	},
 	"festival_excited": {
 	  "speaker": "Annie",
-	  "text": "I’m so excited for everyone to see how amazing Omelas is and to have so much fun, even though there’s a—",
+	  "text": "I’m so excited for everyone to see how amazing Omelas is and to have so much fun, even though there’s a girl in the—",
 	  "next": "pause"
 	},
 	"pause": {
@@ -46,7 +46,7 @@
 	},
 	"player_confused": {
 	  "speaker": "Player",
-	  "text": "Huh?",
+	  "text": "There's a girl where?",
 	  "next": "confusion"
 	},
 	"rude_greeting_response": {

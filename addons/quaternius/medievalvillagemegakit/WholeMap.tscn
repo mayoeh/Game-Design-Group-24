@@ -2984,6 +2984,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.054165, 1.5708153, 15.0115
 [node name="FlowerField" type="Node3D" parent="FlowerMinigame" unique_id=1929291867]
 
 [node name="Flower1" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=458142233]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 script = ExtResource("119_t7qcy")
 has_bee = true
 
@@ -2998,7 +2999,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
 
 [node name="Flower2" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1216862827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4829922, 0.19282007, 1.4566965)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.4829922, 0.19282007, 1.4566965)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower2" unique_id=1145751187]
@@ -3009,7 +3010,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower3" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1610005770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.011135, 0.35768938, 3.7095957)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 4.011135, 0.35768938, 3.7095957)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower3" unique_id=771216741]
@@ -3020,7 +3021,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower4" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1131334408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.414194, 0.24710107, 2.1199846)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 6.414194, 0.24710107, 2.1199846)
 script = ExtResource("119_t7qcy")
 has_bee = true
 
@@ -3035,7 +3036,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
 
 [node name="Flower5" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1705776336]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51649094, 0.6923301, 7.9371767)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.51649094, 0.5503535, 7.9371767)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower5" unique_id=1992272359]
@@ -3046,7 +3047,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower6" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1744536604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0787487, 0.8533912, 10.920964)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 5.0787487, 0.82399106, 10.920964)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower6" unique_id=953783582]
@@ -3057,7 +3058,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower7" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=654283669]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.63065, 0.650192, 7.3319025)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 9.63065, 0.5662446, 7.3319025)
 script = ExtResource("119_t7qcy")
 has_bee = true
 
@@ -3070,6 +3071,65 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="bee_model" parent="FlowerMinigame/FlowerField/Flower7" unique_id=1921389052 instance=ExtResource("121_b5qfc")]
 transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
+
+[node name="Flower8" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1565434645]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 4.1135674, 0.53952503, 6.7110777)
+script = ExtResource("119_t7qcy")
+has_bee = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower8" unique_id=1353188378]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower8" unique_id=910075215 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="bee_model" parent="FlowerMinigame/FlowerField/Flower8" unique_id=79188604 instance=ExtResource("121_b5qfc")]
+transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
+
+[node name="Flower9" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1704517687]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 7.074543, 0.44669557, 5.245986)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower9" unique_id=1006209496]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower9" unique_id=727881340 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower10" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1077047212]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 13.421642, 0.36760592, 4.2135897)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower10" unique_id=2098799769]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower10" unique_id=1492572757 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower11" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1576522343]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.379362, 1.1335177, 14.968455)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower11" unique_id=152775390]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower11" unique_id=968166189 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower12" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1192622446]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 6.9302464, 1.1335177, 12.943049)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower12" unique_id=1951226888]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower12" unique_id=1417321990 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="MinigameManager" type="Node" parent="FlowerMinigame" unique_id=1210495828]
 script = ExtResource("122_b5qfc")
@@ -3101,7 +3161,7 @@ transform = Transform3D(0.9703806, 0, 0.24158128, 0, 1, 0, -0.24158128, 0, 0.970
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.963993, 0, 26.43543)
 
 [node name="AnnieModel" parent="Annie" unique_id=1182025365 instance=ExtResource("129_50yu5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1669292, 2.3147764, -1.0291157)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -1.1669292, 2.3147764, -1.0291157)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Annie" unique_id=843672114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1825008, 2.9765205, -0.9714565)
