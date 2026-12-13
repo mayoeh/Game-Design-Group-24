@@ -1,0 +1,54 @@
+{
+  "character": "Mom",
+  "first_entry": "opening",
+  "nodes": {
+	"opening": {
+	  "speaker": "Mom",
+	  "text": "Wake up, honey! We’ve got a big day ahead!"
+	  ,"next": "player_response"
+	},
+	"player_response": {
+	  "speaker": "Player",
+	  "text": "Ughhh, just five more minutes, Mom! I’m still so sleepy…",
+	  "next": "mom_festival"
+	},
+	"mom_festival": {
+	  "speaker": "Mom",
+	  "text": "Now, what did I say about staying up late reading your books? Today’s not the day to be sleepy, we have a full day of festivities approaching!",
+	  "next": "player_sleepy"
+	},
+	"player_sleepy": {
+	  "speaker": "Player",
+	  "text": "Uh huh... ZzzZzz ... I hear ya ...ZzzZ ... zzZ",
+	  "next": "mom_threat"
+	},
+	"mom_threat": {
+	  "speaker": "Mom",
+	  "text": "Honey! Do you need me to yank those covers off of you, or are you ready to get up?",
+	  "next": "player_wide_awake"
+	},
+	"player_wide_awake": {
+	  "speaker": "Player",
+	  "text": " I’m awake, I’m awake!",
+	  "next": "mom_help"
+	},
+	"mom_help": {
+	  "speaker": "Mom",
+	  "text": "Good. Now go make yourself useful and see who needs help getting ready for the festival!",
+	  "next": "player_agrees"
+	},
+	"player_agrees": {
+	  "speaker": "Player",
+	  "text": "Alright, alright! I'll go see if anyone needs help.",
+	  "next": "mom_goodbye"
+	},
+	"mom_goodbye": {
+	  "speaker": "Mom",
+	  "text": "Thanks, honey! I’m sure everyone will appreciate an extra pair of hands! Have fun!",
+	  "next": "opening_end"
+	},
+	"opening_end": {
+	  "end": true
+	}
+  }
+}
