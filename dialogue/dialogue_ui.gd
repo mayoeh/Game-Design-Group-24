@@ -8,6 +8,7 @@ signal choice_selected(choice: Dictionary)
 @onready var _next_button: Button = $canvas/next_button
 @onready var _choices: VBoxContainer = $canvas/choices
 @onready var _animation: AnimationPlayer = $canvas/AnimationPlayer
+@onready var _opening_background: ColorRect = $OpeningBackground
 
 
 func _ready() -> void:
@@ -66,3 +67,9 @@ func _on_animation_finished(animation_name: StringName) -> void:
 func _clear_choices() -> void:
 	for child in _choices.get_children():
 		child.queue_free()
+
+func show_opening_background():
+	_opening_background.visible = true
+
+func hide_opening_background():
+	_opening_background.visible = false

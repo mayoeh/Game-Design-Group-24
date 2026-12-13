@@ -3176,4 +3176,10 @@ flower_minigame_manager = NodePath("../../FlowerMinigame/MinigameManager")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.473158, 2.7529883, -1.9367771)
 shape = SubResource("BoxShape3D_jjhhy")
 
+[node name="OpeningDialogue" type="Node3D" parent="." unique_id=1544098104 node_paths=PackedStringArray("player")]
+script = ExtResource("130_omdqa")
+dialogue_data_path = "res://dialogue/opening_mom.json"
+player = NodePath("../Player")
+auto_start_on_load = true
+
 [connection signal="body_entered" from="Annie/InteractionArea" to="Annie/InteractionArea" method="start_dialogue"]

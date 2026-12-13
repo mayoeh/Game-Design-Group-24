@@ -12,6 +12,7 @@ extends Node3D
 @export var first_conversation_complete: bool = false
 
 # change by alyssa (in case of bugs for rollback)
+@export var auto_start_on_load: bool = false
 @export var flower_minigame_manager: Node
 var _flowers_collected: int = 0
 var _total_flowers: int = 0
@@ -55,6 +56,8 @@ func _ready() -> void:
 		flower_minigame_manager.game_finished.connect(
 		_on_flower_minigame_finished
 	)
+	if auto_start_on_load:
+		call_deferred("start_opening_dialogue")
 	# end of change
 
 # change by alyssa
@@ -82,6 +85,27 @@ func start_game_over_dialogue():
 		player.set_physics_process(false)
 	
 	_show_graph_node(_game_over_entry)
+	
+func start_opening_dialogue():
+	if _dialogue_active:
+		return
+	if _dialogue_ui == null:
+		push_warning("No dialogue_ui node was found.")
+		return
+	
+	_dialogue_active = true
+	_playing_first_conversation = false
+	_using_legacy = false
+	
+	_previous_mouse_mode = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	if is_instance_valid(player):
+		_player_was_physics_processing = player.is_physics_processing()
+		player.set_physics_process(false)
+	
+	_dialogue_ui.show_opening_background()
+	_show_graph_node(_first_entry)
 # end of change
 
 func start_dialogue(body: Node3D) -> void:
@@ -123,6 +147,7 @@ func end_dialogue() -> void:
 	_dialogue_active = false
 	if _dialogue_ui:
 		_dialogue_ui.visible = false
+		_dialogue_ui.hide_opening_background()
 	if is_instance_valid(player):
 		player.set_physics_process(_player_was_physics_processing)
 	Input.set_mouse_mode(_previous_mouse_mode)
