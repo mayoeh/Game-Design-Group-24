@@ -22,6 +22,12 @@ var _dialogue_ui
 var _nodes: Dictionary = {}
 var _first_entry: String = "greeting"
 var _repeat_entry: String = "repeat_check"
+var _post_ending_entry: String = ""
+var _post_ending_repeat_entry: String = ""
+var _post_ending_outcomes: Array = []
+var _post_ending_state_key: String = ""
+var _post_ending_agreed: bool = false
+var _post_ending_locked: bool = false
 var _current_node_id: String = ""
 var _current_node: Dictionary = {}
 var _dialogue_active: bool = false
@@ -81,12 +87,17 @@ func start_game_over_dialogue():
 func start_dialogue(body: Node3D) -> void:
 	if _dialogue_active or body != player:
 		return
+	var use_post_ending := _should_use_post_ending_dialogue()
+	if use_post_ending:
+		_load_post_ending_progress()
+	if use_post_ending and _post_ending_locked:
+		return
 	if _dialogue_ui == null:
 		push_warning("No dialogue_ui node was found in the current scene.")
 		return
 
 	_dialogue_active = true
-	_playing_first_conversation = not first_conversation_complete
+	_playing_first_conversation = not first_conversation_complete and not use_post_ending
 	_previous_mouse_mode = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if is_instance_valid(player):
@@ -95,7 +106,10 @@ func start_dialogue(body: Node3D) -> void:
 
 	if not _nodes.is_empty():
 		_using_legacy = false
-		_current_node_id = _first_entry if _playing_first_conversation else _repeat_entry
+		if use_post_ending:
+			_current_node_id = _post_ending_repeat_entry if _post_ending_agreed else _post_ending_entry
+		else:
+			_current_node_id = _first_entry if _playing_first_conversation else _repeat_entry
 		_show_graph_node(_current_node_id)
 	else:
 		_using_legacy = true
@@ -125,9 +139,36 @@ func _load_dialogue_graph() -> void:
 	_nodes = parsed["nodes"]
 	_first_entry = str(parsed.get("first_entry", "greeting"))
 	_repeat_entry = str(parsed.get("repeat_entry", "repeat_check"))
+	_post_ending_entry = str(parsed.get("post_ending_entry", ""))
+	_post_ending_repeat_entry = str(parsed.get("post_ending_repeat_entry", ""))
+	_post_ending_outcomes = parsed.get("post_ending_outcomes", [])
+	_post_ending_state_key = str(parsed.get("post_ending_state_key", ""))
 	# change by alyssa
 	_game_over_entry = str(parsed.get("game_over_entry", "game_over_check"))
 	# end of change
+
+
+func _should_use_post_ending_dialogue() -> bool:
+	if _post_ending_entry == "" or _post_ending_outcomes.is_empty():
+		return false
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state == null:
+		return false
+	return _post_ending_outcomes.has(str(omelas_state.get("ending_choice")))
+
+
+func _load_post_ending_progress() -> void:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state == null or _post_ending_state_key == "":
+		return
+	_post_ending_agreed = bool(omelas_state.get_dialogue_flag(_post_ending_state_key + "_agreed"))
+	_post_ending_locked = bool(omelas_state.get_dialogue_flag(_post_ending_state_key + "_locked"))
+
+
+func _save_post_ending_flag(suffix: String) -> void:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state != null and _post_ending_state_key != "":
+		omelas_state.set_dialogue_flag(_post_ending_state_key + suffix)
 
 
 func _show_graph_node(node_id: String) -> void:
@@ -140,6 +181,9 @@ func _show_graph_node(node_id: String) -> void:
 			return
 		_current_node_id = node_id
 		_current_node = _nodes[node_id]
+		if _current_node.get("lock_post_ending", false):
+			_post_ending_locked = true
+			_save_post_ending_flag("_locked")
 
 		if _current_node.has("branches"):
 			var branch_target := _resolve_branch(_current_node["branches"])
@@ -199,6 +243,9 @@ func _run_dialogue_action(action: String):
 func _resolve_branch(branches: Array) -> String:
 	for branch in branches:
 		if _condition_matches(str(branch.get("when", ""))):
+			var chance := clampf(float(branch.get("chance", 1.0)), 0.0, 1.0)
+			if chance < 1.0 and randf() >= chance:
+				continue
 			return str(branch.get("next", ""))
 	return ""
 
@@ -228,6 +275,9 @@ func _on_choice_selected(choice: Dictionary) -> void:
 	if not _dialogue_active:
 		return
 	character_flag += int(choice.get("flag_delta", 0))
+	if choice.get("mark_post_ending_agreed", false):
+		_post_ending_agreed = true
+		_save_post_ending_flag("_agreed")
 	var next_id := str(choice.get("next", ""))
 	if next_id == "":
 		end_dialogue()

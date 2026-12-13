@@ -2,6 +2,10 @@
   "character": "Mayor Lewis",
   "first_entry": "greeting",
   "repeat_entry": "repeat_check",
+  "post_ending_entry": "post_ending_greeting",
+  "post_ending_repeat_entry": "post_ending_repeat_agreed",
+  "post_ending_outcomes": ["leave", "stay"],
+  "post_ending_state_key": "mayor_ending_talk",
   "nodes": {
 	"greeting": {
 	  "speaker": "Mayor Lewis",
@@ -100,6 +104,93 @@
 	"repeat_peaceful": {
 	  "speaker": "Mayor Lewis",
 	  "text": "Ah. Come back to enjoy the peace I see.",
+	  "end": true
+	},
+	"post_ending_greeting": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Hello! Enjoying the maze?",
+	  "next": "knows_the_truth"
+	},
+	"knows_the_truth": {
+	  "speaker": "Player",
+	  "text": "I know the truth.",
+	  "next": "sacrifices_made"
+	},
+	"sacrifices_made": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Ah. Well. Sacrifices need to be made.",
+	  "choices": [
+		{
+		  "text": "I agree completely!",
+		  "next": "mayor_paradise",
+		  "mark_post_ending_agreed": true
+		},
+		{
+		  "text": "No. It's unacceptable.",
+		  "next": "mayor_asks_leave"
+		}
+	  ]
+	},
+	"mayor_paradise": {
+	  "speaker": "Mayor Lewis",
+	  "text": "I'm glad... it really is paradise here.",
+	  "end": true
+	},
+	"post_ending_repeat_agreed": {
+	  "speaker": "Mayor Lewis",
+	  "text": "It really is paradise here.",
+	  "end": true
+	},
+	"mayor_asks_leave": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Well. What are you going to do? Leave?",
+	  "choices": [
+		{
+		  "text": "Yes. And you can go to hell.",
+		  "next": "lock_post_ending_dialogue"
+		},
+		{
+		  "text": "Yes. Will you come?",
+		  "next": "mayor_join_chance"
+		}
+	  ]
+	},
+	"mayor_join_chance": {
+	  "branches": [
+		{
+		  "when": "character_flag < 1",
+		  "chance": 0.25,
+		  "next": "mayor_comes"
+		},
+		{
+		  "when": "character_flag < 1",
+		  "next": "mayor_stays"
+		},
+		{
+		  "when": "character_flag > 0",
+		  "chance": 0.45,
+		  "next": "mayor_comes"
+		},
+		{
+		  "when": "character_flag > 0",
+		  "next": "mayor_stays"
+		}
+	  ]
+	},
+	"mayor_stays": {
+	  "speaker": "Mayor Lewis",
+	  "text": "No. I fear my place is here.",
+	  "end": true,
+	  "lock_post_ending": true
+	},
+	"mayor_comes": {
+	  "speaker": "Mayor Lewis",
+	  "text": "Hm. I think I should. Your bravery inspires me.",
+	  "end": true,
+	  "lock_post_ending": true
+	},
+	"lock_post_ending_dialogue": {
+	  "lock_post_ending": true,
 	  "end": true
 	}
   }

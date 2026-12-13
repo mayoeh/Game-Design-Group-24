@@ -2,6 +2,10 @@
   "character": "Farmer Hugh",
   "first_entry": "greeting",
   "repeat_entry": "repeat_check",
+  "post_ending_entry": "hugh_ending_greeting",
+  "post_ending_repeat_entry": "hugh_ending_repeat",
+  "post_ending_outcomes": ["leave", "stay"],
+  "post_ending_state_key": "hugh_ending_talk",
   "nodes": {
 	"greeting": {
 	  "speaker": "Farmer Hugh",
@@ -89,6 +93,77 @@
 	  "speaker": "Farmer Hugh",
 	  "text": "Oh nothing! Just thinking out loud...",
 	  "end": true
+	},
+	"hugh_ending_greeting": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Hey kid! What's up?",
+	  "next": "hugh_saw_child"
+	},
+	"hugh_saw_child": {
+	  "speaker": "Player",
+	  "text": "I've seen the child...",
+	  "next": "hugh_child_response"
+	},
+	"hugh_child_response": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Oh. Well shoot. You're a little young. Guess you ought to know though.",
+	  "next": "hugh_horrifying"
+	},
+	"hugh_horrifying": {
+	  "speaker": "Player",
+	  "text": "It's horrifying.",
+	  "next": "hugh_paradise_question"
+	},
+	"hugh_paradise_question": {
+	  "speaker": "Farmer Hugh",
+	  "text": "It keeps our town paradise. Would you prefer to live out there?",
+	  "choices": [
+		{
+		  "text": "We have to do what we have to do.",
+		  "next": "hugh_agrees_with_player",
+		  "mark_post_ending_agreed": true
+		},
+		{
+		  "text": "Yes. And it's horrible you're okay with this.",
+		  "next": "hugh_rejects_player"
+		},
+		{
+		  "text": "Yes. I'm leaving.",
+		  "next": "hugh_questions_leaving"
+		}
+	  ]
+	},
+	"hugh_agrees_with_player": {
+	  "speaker": "Farmer Hugh",
+	  "text": "I'm glad you see it our way.",
+	  "end": true
+	},
+	"hugh_ending_repeat": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Did you ever find the mayor in there?",
+	  "end": true
+	},
+	"hugh_rejects_player": {
+	  "speaker": "Farmer Hugh",
+	  "text": "If you can't understand, then maybe you don't deserve to live here.",
+	  "end": true,
+	  "lock_post_ending": true
+	},
+	"hugh_questions_leaving": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Do you think it's really that bad?",
+	  "choices": [
+		{
+		  "text": "Yes.",
+		  "next": "hugh_comes_along"
+		}
+	  ]
+	},
+	"hugh_comes_along": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Well I can't let you go alone. I'm coming.",
+	  "end": true,
+	  "lock_post_ending": true
 	}
   }
 }
