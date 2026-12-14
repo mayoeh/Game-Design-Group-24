@@ -15,6 +15,7 @@ const UIStyle := preload("res://ui/ui_style.gd")
 @onready var _opening_background: ColorRect = $OpeningBackground
 
 var _has_choices := false
+var _esc_hint: Label   # "Esc to free the mouse", shown while the crosshair is still locked
 
 
 func _ready() -> void:
@@ -28,6 +29,26 @@ func _ready() -> void:
 	visibility_changed.connect(func() -> void: $canvas.visible = visible)
 	visible = false
 	$canvas.visible = false
+	_build_esc_hint()
+
+
+## If the mouse is still locked to the crosshair while a dialogue is open, the player can't
+## click Next or a choice. A small note just above the box tells them how to get it back.
+func _build_esc_hint() -> void:
+	_esc_hint = UIStyle.label("Press Esc to free the mouse", 15, UIStyle.TEXT_DIM, true)
+	_esc_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_esc_hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_esc_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_esc_hint.offset_right = -12
+	_esc_hint.offset_top = -30
+	_esc_hint.offset_bottom = -6
+	_esc_hint.visible = false
+	_box.add_child(_esc_hint)
+
+
+func _process(_delta: float) -> void:
+	if _esc_hint:
+		_esc_hint.visible = visible and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 
 
 func show_line(speaker: String, text: String, options: Array = [], is_end: bool = false, style: String = "") -> void:

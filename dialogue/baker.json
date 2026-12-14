@@ -1,5 +1,5 @@
 {
-  "character": "The Baker",
+  "character": "Mrs. Crocker",
   "first_entry": "greeting",
   "repeat_entry": "repeat_check",
   "post_ending_entry": "post_ending_greeting",
@@ -10,7 +10,7 @@
   "post_ending_repeat_entries": {"free_child": "free_repeat"},
   "nodes": {
 	"greeting": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "*dusts flour off her apron* Oh! Come in, come in, dear. Mind the flour, it gets everywhere.",
 	  "choices": [
 		{
@@ -26,17 +26,17 @@
 	  ]
 	},
 	"smells_amazing": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Doesn't it just? That's honey and apple. Festival bread, my grandmother's recipe.",
 	  "next": "every_table"
 	},
 	"sticky": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "That's honey, dear. It's a bakery. Festival bread, my grandmother's recipe, and it doesn't make itself.",
 	  "next": "every_table"
 	},
 	"every_table": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Every table in Omelas gets a slice on festival day. Every single one. Nobody in this city goes without.",
 	  "next": "best_bread"
 	},
@@ -46,17 +46,17 @@
 	  "next": "every_year_true"
 	},
 	"every_year_true": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "And every year they're right! Thirty years and never one burnt loaf. Bread always rises in Omelas.",
 	  "next": "arms_falling_off"
 	},
 	"arms_falling_off": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Mind you, this year the whole city wants a loaf, and my arms are about to fall off. *rubs her shoulder*",
 	  "next": "ask_for_help"
 	},
 	"ask_for_help": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Would you lend me a pair of hands? I'll show you each step as we go.",
 	  "choices": [
 		{
@@ -71,12 +71,12 @@
 	  ]
 	},
 	"lets_bake": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "That's the spirit! Wash your hands, roll up your sleeves, and come stand by the table.",
 	  "next": "start_bakery_minigame"
 	},
 	"maybe_later": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Suit yourself, dear. The oven's warm whenever you're ready.",
 	  "complete_first_conversation": true,
 	  "end": true
@@ -95,7 +95,7 @@
 	  ]
 	},
 	"retry_offer": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Back again? The oven's still warm. Ready to have a go at that bread?",
 	  "choices": [
 		{
@@ -109,23 +109,23 @@
 	  ]
 	},
 	"not_yet": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "No rush, dear. Bread waits for no one, but I will.",
 	  "end": true
 	},
 	"repeat_positive": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "There's my little helper! Every table in the city has a slice of your bread today. I saved you the heel. It's the best part.",
 	  "end": true
 	},
 	"repeat_negative": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Bread's all gone out, dear. Come back tomorrow.",
 	  "end": true
 	},
 
 	"post_ending_greeting": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "You've got that look. The one people get when they've been down the library stairs.",
 	  "next": "player_you_knew"
 	},
@@ -135,13 +135,13 @@
 	  "next": "everyone_knows"
 	},
 	"everyone_knows": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Everyone knows, dear. We all learn it young. And then we go home and bake bread.",
 	  "next": "every_loaf"
 	},
 	"every_loaf": {
-	  "speaker": "The Baker",
-	  "text": "*sets down the rolling pin* You think I don't think about her? Every loaf. Every single morning.",
+	  "speaker": "Mrs. Crocker",
+	  "text": "*sets down the rolling pin* You think I don't think about it? Every loaf. Every single morning.",
 	  "choices": [
 		{
 		  "text": "...I suppose it's the price of all this.",
@@ -155,18 +155,18 @@
 	  ]
 	},
 	"baker_paradise": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "That's what we all tell ourselves. Here, take a slice. It helps. A little.",
 	  "end": true
 	},
 	"post_ending_repeat_agreed": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Fresh loaf on the windowsill if you want it, dear.",
 	  "end": true
 	},
 	"where_would_i_go": {
-	  "speaker": "The Baker",
-	  "text": "And go where? This oven's been in my family four generations. Who'd feed the city?",
+	  "speaker": "Mrs. Crocker",
+	  "text": "And go where? This place has been in my family four generations. Who would feed the city?",
 	  "choices": [
 		{
 		  "text": "Come with me. Bake somewhere it doesn't cost anything.",
@@ -187,27 +187,27 @@
 	  ]
 	},
 	"baker_comes": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "*unties her apron, then ties it back on* ...Let me get my good apron. Bread is bread, wherever you make it. I'd like to knead it with clean hands for once.",
 	  "end": true,
-	  "recruit": "The Baker",
+	  "recruit": "Mrs. Crocker",
 	  "lock_post_ending": true
 	},
 	"baker_stays": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "I can't, dear. I'm too old to start again somewhere else. Go on now, before I change my mind about letting you.",
 	  "end": true,
 	  "lock_post_ending": true
 	},
 	"baker_cold": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "...Mind the door on your way out.",
 	  "end": true,
 	  "lock_post_ending": true
 	},
 
 	"free_greeting": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "The ovens won't light. Thirty years and they've never once gone out. ...Was that you? Down at the library?",
 	  "choices": [
 		{"text": "Yes. She's free.", "next": "free_yes"},
@@ -215,22 +215,22 @@
 	  ]
 	},
 	"free_yes": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Free. *a long breath* I used to leave the crusts by the library door. As if that made it all right.",
 	  "next": "free_yes_end"
 	},
 	"free_yes_end": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Go on, dear. I've got a lot of dough to throw away.",
 	  "end": true
 	},
 	"free_no": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Course you don't. Nobody does, today.",
 	  "end": true
 	},
 	"free_repeat": {
-	  "speaker": "The Baker",
+	  "speaker": "Mrs. Crocker",
 	  "text": "Ovens are still cold. Leave me be a while, dear.",
 	  "end": true
 	}

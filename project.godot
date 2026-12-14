@@ -28,14 +28,12 @@ GameFlow="*res://Scripts/game_flow.gd"
 
 [display]
 
-window/size/viewport_width=1152
-window/size/viewport_height=648
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+enabled=PackedStringArray("res://addons/ScatterShot/plugin.cfg")
 
 [importer_defaults]
 

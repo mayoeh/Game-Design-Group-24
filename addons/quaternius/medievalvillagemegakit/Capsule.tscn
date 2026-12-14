@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cy5ydl7mrrwkk"]
 
+[ext_resource type="PackedScene" uid="uid://budaommrdgp2n" path="res://assets/characters/garbage_collector_male.glb" id="1_dq0fa"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2m5ne"]
 height = 2.0039063
 
@@ -8,6 +10,7 @@ height = 2.0039063
 [node name="Capsule" type="Node3D" unique_id=1918381123]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=480856201]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=842855447]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -0.030653238, -0.012395024, 0)
@@ -15,3 +18,6 @@ shape = SubResource("CapsuleShape3D_2m5ne")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=137869023]
 mesh = SubResource("CapsuleMesh_2jry6")
+
+[node name="garbage_collector_male2" parent="." unique_id=637909271 instance=ExtResource("1_dq0fa")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, -0.65694094, 0)

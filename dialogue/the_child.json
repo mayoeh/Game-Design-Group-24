@@ -17,12 +17,12 @@
     },
     "child_speaks": {
       "speaker": "The Child",
-      "text": "...Are you going to let me out? I'll be good. I promise I'll be good.",
+      "text": "I'll be good. I promise I'll be good.",
       "next": "player_knows"
     },
     "player_knows": {
       "speaker": "Player",
-      "text": "(Annie. Your sister. The baker, the farmer, the mayor. Every happy thing in Omelas rests on this room.)",
+      "text": "(Annie, the baker, the farmer, the mayor. Your sister. Every happy thing in Omelas rests on this room.)",
       "style": "thought",
       "next": "the_choice"
     },

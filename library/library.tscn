@@ -1,7 +1,8 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://library/full/LibraryFull.gltf" id="1_full"]
-[ext_resource type="PackedScene" path="res://library/library_extras.glb" id="2_extras"]
+[ext_resource type="Material" path="res://library/library_stone.tres" id="2_stone"]
+[ext_resource type="Material" path="res://library/library_brick.tres" id="2_brick"]
 [ext_resource type="PackedScene" path="res://addons/quaternius/medievalvillagemegakit/Wall/Wall_UnevenBrick_Straight.gltf" id="3_wallstone"]
 [ext_resource type="PackedScene" path="res://library/the_kid_sitting.tscn" id="4_kid"]
 [ext_resource type="PackedScene" path="res://addons/quaternius/medievalvillagemegakit/Window-Door/Door_1_Round.gltf" id="5_door"]
@@ -49,13 +50,161 @@ size = Vector3(0.5, 2.6, 1.7)
 [sub_resource type="BoxShape3D" id="Box_gatezone"]
 size = Vector3(1.4, 2.2, 2.2)
 
+[sub_resource type="BoxShape3D" id="Box_ramp_ext"]
+size = Vector3(8, 0.15, 4.6)
+
+[sub_resource type="BoxMesh" id="StepBase_mesh"]
+size = Vector3(8.000, 2.990, 8.0)
+
+[sub_resource type="BoxMesh" id="Step0_mesh"]
+size = Vector3(8.000, 2.990, 0.345)
+
+[sub_resource type="BoxMesh" id="Step1_mesh"]
+size = Vector3(8.000, 2.820, 0.345)
+
+[sub_resource type="BoxMesh" id="Step2_mesh"]
+size = Vector3(8.000, 2.650, 0.345)
+
+[sub_resource type="BoxMesh" id="Step3_mesh"]
+size = Vector3(8.000, 2.480, 0.345)
+
+[sub_resource type="BoxMesh" id="Step4_mesh"]
+size = Vector3(8.000, 2.310, 0.345)
+
+[sub_resource type="BoxMesh" id="Step5_mesh"]
+size = Vector3(8.000, 2.140, 0.345)
+
+[sub_resource type="BoxMesh" id="Step6_mesh"]
+size = Vector3(8.000, 1.970, 0.345)
+
+[sub_resource type="BoxMesh" id="Step7_mesh"]
+size = Vector3(8.000, 1.800, 0.345)
+
+[sub_resource type="BoxMesh" id="Step8_mesh"]
+size = Vector3(8.000, 1.630, 0.345)
+
+[sub_resource type="BoxMesh" id="Step9_mesh"]
+size = Vector3(8.000, 1.460, 0.345)
+
+[sub_resource type="BoxMesh" id="Step10_mesh"]
+size = Vector3(8.000, 1.290, 0.345)
+
+[sub_resource type="BoxMesh" id="Step11_mesh"]
+size = Vector3(8.000, 1.120, 0.345)
+
+[sub_resource type="BoxMesh" id="Step12_mesh"]
+size = Vector3(8.000, 0.950, 0.345)
+
+[sub_resource type="BoxMesh" id="Step13_mesh"]
+size = Vector3(8.000, 0.780, 0.345)
+
+[sub_resource type="BoxMesh" id="Step14_mesh"]
+size = Vector3(8.000, 0.610, 0.345)
+
+[sub_resource type="BoxMesh" id="Step15_mesh"]
+size = Vector3(8.000, 0.440, 0.345)
+
+[sub_resource type="BoxMesh" id="Step16_mesh"]
+size = Vector3(8.000, 0.270, 0.345)
+
 [node name="Library" type="Node3D"]
 
 [node name="Models" type="Node3D" parent="."]
 
 [node name="LibraryFull" parent="Models" instance=ExtResource("1_full")]
 
-[node name="Extras" parent="Models" instance=ExtResource("2_extras")]
+
+[node name="FrontSteps" type="Node3D" parent="Models"]
+
+[node name="EntranceStairs_Base" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.305, -139.9)
+mesh = SubResource("StepBase_mesh")
+material_override = ExtResource("2_brick")
+
+[node name="EntranceStairs_Step00" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.305, -135.7275)
+mesh = SubResource("Step0_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step01" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.390, -135.3825)
+mesh = SubResource("Step1_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step02" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.475, -135.0375)
+mesh = SubResource("Step2_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step03" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.560, -134.6925)
+mesh = SubResource("Step3_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step04" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.645, -134.3475)
+mesh = SubResource("Step4_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step05" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.730, -134.0025)
+mesh = SubResource("Step5_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step06" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.815, -133.6575)
+mesh = SubResource("Step6_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step07" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.900, -133.3125)
+mesh = SubResource("Step7_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step08" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -1.985, -132.9675)
+mesh = SubResource("Step8_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step09" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.070, -132.6225)
+mesh = SubResource("Step9_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step10" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.155, -132.2775)
+mesh = SubResource("Step10_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step11" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.240, -131.9325)
+mesh = SubResource("Step11_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step12" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.325, -131.5875)
+mesh = SubResource("Step12_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step13" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.410, -131.2425)
+mesh = SubResource("Step13_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step14" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.495, -130.8975)
+mesh = SubResource("Step14_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step15" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.580, -130.5525)
+mesh = SubResource("Step15_mesh")
+material_override = ExtResource("2_stone")
+
+[node name="EntranceStairs_Step16" type="MeshInstance3D" parent="Models/FrontSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900, -2.665, -130.2075)
+mesh = SubResource("Step16_mesh")
+material_override = ExtResource("2_stone")
 
 [node name="Skirt" type="Node3D" parent="Models"]
 
@@ -193,11 +342,11 @@ shape = SubResource("Box_gatezone")
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="BasementDarkness" type="ReflectionProbe" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 2.0, -147.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 1.95, -147.95)
 update_mode = 0
 intensity = 0.25
 blend_distance = 0.05
-size = Vector3(22.2, 4.0, 8.2)
+size = Vector3(21.6, 3.8, 7.8)
 interior = true
 ambient_mode = 2
 ambient_color = Color(0.03, 0.03, 0.035, 1)
@@ -253,6 +402,10 @@ shadow_enabled = true
 omni_range = 9.0
 
 [node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="EntranceRampLower" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, -0.89611, 0.443832, 0, -0.443832, -0.89611, -17.9, -1.602, -132.67)
+shape = SubResource("Box_ramp_ext")
 
 [node name="EntranceRamp" type="CollisionShape3D" parent="Collision"]
 transform = Transform3D(1, 0, 0, 0, -0.89611, 0.443832, 0, -0.443832, -0.89611, -17.9, 1.63779, -139.208)

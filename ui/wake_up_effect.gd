@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Waking up at the start of the game: two plain black bars (one from the top, one from
-## the bottom, straight edges) slide open and shut a few times while the screen is blurry, and every dialogue line makes it a little
-## clearer until it is sharp by the last line.
+## the bottom, straight edges) open with a single blink. The world stays blurry while Mom
+## talks and only comes into focus once her dialogue is finished.
 ##
 ## Made and driven by dialogue/dialogue_trigger.gd when a dialogue JSON has
 ## "wake_up_effect": true (dialogue/opening_mom.json). It sits below the dialogue box
@@ -37,13 +37,11 @@ void fragment() {
 }
 """
 
-## Blur at the first line (mip level). Clears to 0 by the last line.
+## Blur while Mom is talking (mip level). Clears to 0 when her dialogue ends.
 @export var start_blur := 4.5
 ## How far the bars are open after each step of the opening blinks: [target, seconds] pairs.
 var blink_steps := [
-	[0.0, 0.9], [0.28, 2.0], [0.04, 1.0], [0.04, 0.7],
-	[0.5, 1.8], [0.12, 0.8], [0.12, 0.5],
-	[0.78, 1.7], [0.4, 0.6], [1.0, 2.0],
+	[0.0, 0.9], [0.55, 1.8], [0.0, 0.7], [1.0, 2.2],
 ]
 
 var _rect: ColorRect
@@ -85,20 +83,12 @@ func _ready() -> void:
 		previous = float(step[0])
 
 
-## 0 at the first line, 1 at the last: the blur clears as the dialogue goes on.
+## Called for each dialogue line. The eyes stay blurry until finish(), so this only
+## remembers how far the dialogue is.
 func set_progress(fraction: float) -> void:
 	if _finished:
 		return
-	var first_line := _progress == 0.0
 	_progress = clampf(fraction, 0.0, 1.0)
-	var target := start_blur * (1.0 - _progress)
-	if _blur_tween:
-		_blur_tween.kill()
-	_blur_tween = create_tween()
-	_blur_tween.tween_method(_set_blur, _blur(), target, 1.6).set_trans(Tween.TRANS_SINE)
-	# A slow blink now and then once the eyes are open.
-	if not first_line and _progress < 0.95 and _lid_done() and randf() < 0.6:
-		_blink()
 
 
 ## The dialogue is over: wide awake. Fades away and frees itself.
@@ -111,8 +101,8 @@ func finish() -> void:
 	if _lid_tween:
 		_lid_tween.kill()
 	var t := create_tween().set_parallel()
-	t.tween_method(_set_blur, _blur(), 0.0, 0.8)
-	t.tween_method(_set_openness, _openness(), 1.0, 0.9)
+	t.tween_method(_set_blur, _blur(), 0.0, 2.0).set_trans(Tween.TRANS_SINE)
+	t.tween_method(_set_openness, _openness(), 1.0, 0.6)
 	t.chain().tween_callback(_done)
 
 

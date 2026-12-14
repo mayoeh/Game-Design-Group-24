@@ -10,10 +10,9 @@ const STORY_AUTHOR := "Ursula K. Le Guin (1973)"
 const STORY_URL := "https://en.wikipedia.org/wiki/The_Ones_Who_Walk_Away_from_Omelas"
 
 const CODERS := [
-	"Alyssa",
-	"hza90",
-	"lyz4rrd",
-	"mayoeh",
+	"Hannah Allen",
+	"Alyssa Cephas",
+	"Emma Mayo",
 ]
 
 const ASSETS := [
