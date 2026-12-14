@@ -3179,7 +3179,7 @@ script = ExtResource("140_relaxarms")
 script = ExtResource("141_npcground")
 
 [node name="police_male2" parent="Hedge Maze Area" unique_id=936482363 instance=ExtResource("129_dd7ks")]
-transform = Transform3D(0.79999995, 0, 5.9604645e-08, 0, 0.8, 0, -5.9604645e-08, 0, 0.79999995, -23.53432, -8.248104, -83.482086)
+transform = Transform3D(1.5, 0, 1.1175872e-07, 0, 1.5, 0, -1.1175872e-07, 0, 1.5, -23.53432, -8.248104, -83.482086)
 
 [node name="mayor_dialogue_trigger" parent="Hedge Maze Area/police_male2" unique_id=394368097 instance=ExtResource("122_dialogue_trigger")]
 transform = Transform3D(0.61111116, 0, 0, 0, 0.61111104, 0, 0, 0, 0.61111116, 0.28851175, 0.53992265, -0.3760643)
