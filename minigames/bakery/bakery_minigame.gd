@@ -1,6 +1,15 @@
 extends Node3D
 ## Festival bread minigame for the baker scene.
 ##
+## Walking into the bakery (StartZone) starts a talk with the Baker (dialogue/baker.json,
+## through a dialogue_trigger made at runtime as BakerTalk). Her first conversation ends
+## with the "start_bakery_minigame" action, which starts this game. Once the bread is baked
+## she is an ordinary townsperson: the same trigger gives her repeat lines and, after the
+## child, the post-ending talk (she can be convinced to leave, like Annie or Mayor Lewis).
+##
+## Before every step the Baker explains it in a dialogue box; the step and its timer only
+## start once the player clicks Start.
+##
 ## Four timed steps, any of which can be failed:
 ##   1. Gather   - the baker reads the recipe once; click the 4 right ingredients
 ##                 from memory before time runs out (wrong item = time penalty).
@@ -13,11 +22,36 @@ extends Node3D
 
 signal minigame_finished(success: bool)
 
+const UIStyle := preload("res://ui/ui_style.gd")
 const GREY_LIGHT := Color(0.85, 0.85, 0.85)
 const GREY_MID := Color(0.5, 0.5, 0.5)
-const GREY_BAR := Color(0.2, 0.2, 0.2, 0.8)
+const GREY_BAR := Color(0.12, 0.12, 0.12)
+## The orange of the dialogue choices: the only colour in the bakery UI.
+const ACCENT := UIStyle.ACCENT
 
-enum Step { IDLE, INTRO, GATHER_SHOW, GATHER, KNEAD, BAKE, SLICE, RESULT }
+enum Step { IDLE, INTRO, BRIEF, GATHER, KNEAD, BAKE, SLICE, RESULT }
+
+## What the Baker says before each step. The last page's button starts the step.
+const BRIEF_GATHER := [
+	"First, the ingredients. Listen close, dear, I'll only say this once!",
+	"Flour, apples, water and honey. Four things, that's all we need.",
+	"Click each one around the kitchen before the oven cools. Pick up the wrong thing and we lose time!",
+]
+const BRIEF_KNEAD := [
+	"That's everything! Into the bowl it goes.",
+	"Now the dough wants kneading. Press SPACE or click as fast as you can to fill the bar.",
+	"Don't stop to rest, mind. Dough goes slack the moment you do.",
+]
+const BRIEF_BAKE := [
+	"Lovely and smooth! Into the hearth with it.",
+	"HOLD SPACE or the left mouse button to stoke the fire. Keep the needle in the orange zone until the loaf is baked.",
+	"Stay out of the black or it burns! And watch the wind, it likes to play with the flames.",
+]
+const BRIEF_SLICE := [
+	"Out it comes! Careful, it's hot.",
+	"Last of all, one slice for every table. Press SPACE or click when the marker is inside the orange zone.",
+	"Three clean slices. Miss more than twice and it crumbles!",
+]
 
 const RECIPE: Array[String] = ["Flour", "Apples", "Water", "Honey"]
 const LABELS := {
@@ -31,21 +65,20 @@ const LABELS := {
 }
 
 @export var baker_name := "The Baker"
+## Her conversation. Its "start_bakery_minigame" action starts the game.
+@export_file("*.json") var baker_dialogue := "res://dialogue/baker.json"
 ## Optional: the player node to pause while the minigame runs. Left empty, it uses
 ## whichever body in the "player" group walked into the StartZone.
 @export var player_path: NodePath
-## Let the player play again after winning by walking back into the StartZone.
-@export var replay_after_win := false
 ## The character GLBs have no animations, so they load in a T-pose.
 ## When on, the baker's arms are lowered to her sides at start.
 @export var lower_baker_arms := true
 
 @export_group("Gather")
-@export var recipe_show_time := 4.0
-@export var gather_time := 15.0
+@export var gather_time := 18.0
 @export var wrong_item_penalty := 3.0
 @export_group("Knead")
-@export var knead_time := 8.0
+@export var knead_time := 10.0
 @export var knead_per_press := 0.08
 @export var knead_drain_per_sec := 0.2
 @export_group("Bake")
@@ -101,11 +134,20 @@ var _knife_home: Transform3D
 var _prev_camera: Camera3D
 var _prev_mouse_mode := Input.MOUSE_MODE_VISIBLE
 var _player: Node = null
-var _zone_armed := true
+var _talk: Node = null                 # BakerTalk dialogue trigger
+var _hidden_player_parts: Array = []   # player meshes/UI hidden while the kitchen camera is on
 var _won_once := false
 
 # UI
 var _ui: CanvasLayer
+var _top: Control
+var _speech: Control
+var _brief_box: Control
+var _brief_text: RichTextLabel
+var _brief_button: Button
+var _brief_pages: Array = []
+var _brief_index := 0
+var _brief_then: Callable
 var _step_label: Label
 var _hint_label: Label
 var _timer_bar: ProgressBar
@@ -113,7 +155,7 @@ var _meter: Control
 var _speech_name: Label
 var _speech_text: Label
 var _hover_label: Label
-var _result_panel: PanelContainer
+var _result_panel: Control
 var _result_title: Label
 var _result_text: Label
 var _start_button: Button
@@ -132,7 +174,7 @@ func _ready() -> void:
 	if start_zone == null:
 		start_zone = _make_default_start_zone()
 	start_zone.body_entered.connect(_on_start_zone_entered)
-	start_zone.body_exited.connect(_on_start_zone_exited)
+	_setup_baker_talk.call_deferred()
 	# The test sky and sun are only for opening this scene on its own (F6).
 	# When it is placed inside another scene, remove them so they don't fight the town's lighting.
 	if get_tree().current_scene != self:
@@ -158,19 +200,30 @@ func _make_default_start_zone() -> Area3D:
 	return zone
 
 
+func _setup_baker_talk() -> void:
+	if baker_dialogue == "" or not FileAccess.file_exists(baker_dialogue):
+		return
+	_talk = Node3D.new()
+	_talk.name = "BakerTalk"
+	_talk.set_script(load("res://dialogue/dialogue_trigger.gd"))
+	_talk.set("dialogue_data_path", baker_dialogue)
+	_talk.set("speaker", get_node_or_null("Baker"))   # the Endings autoload moves her if she leaves with you
+	add_child(_talk)
+	_talk.action_requested.connect(_on_talk_action)
+
+
 func _on_start_zone_entered(body: Node3D) -> void:
-	if not body.is_in_group("player") or not _zone_armed or step != Step.IDLE:
+	if not body.is_in_group("player") or step != Step.IDLE:
 		return
-	if _won_once and not replay_after_win:
-		return
-	_zone_armed = false
-	start(body)
+	if is_instance_valid(_talk) and _talk.get("_dialogue_ui") != null:
+		_talk.start_dialogue(body)
+	elif not _won_once:
+		start(body)   # no dialogue box (scene opened on its own): straight into the game
 
 
-func _on_start_zone_exited(body: Node3D) -> void:
-	# The player has to leave the bakery area before it can start again.
-	if body.is_in_group("player") and step == Step.IDLE:
-		_zone_armed = true
+func _on_talk_action(action: String) -> void:
+	if action == "start_bakery_minigame" and step == Step.IDLE:
+		start(_talk.get("player"))
 
 
 # --------------------------------------------------------------------------
@@ -187,8 +240,10 @@ func start(player: Node = null) -> void:
 	_player = get_node_or_null(player_path) if not player_path.is_empty() else player
 	if _player:
 		_player.process_mode = Node.PROCESS_MODE_DISABLED
+		_hide_player(_player)
 	_ui.visible = true
-	_go_intro()
+	add_to_group("hides_task_hud")
+	_begin_run()
 
 
 ## Leave the minigame and hand control back to the player.
@@ -199,8 +254,12 @@ func finish() -> void:
 	fire_light.light_energy = 0.0
 	if is_instance_valid(_player):
 		_player.process_mode = Node.PROCESS_MODE_INHERIT
+	_show_player()
 	_player = null
+	remove_from_group("hides_task_hud")
 	if _success:
+		if not _won_once and is_instance_valid(_talk):
+			_talk.set("character_flag", int(_talk.get("character_flag")) + 1)
 		_won_once = true
 	if is_instance_valid(_prev_camera) and _prev_camera != camera:
 		_prev_camera.make_current()
@@ -212,48 +271,57 @@ func finish() -> void:
 # Flow
 # --------------------------------------------------------------------------
 
-func _go_intro() -> void:
-	_run_id += 1
-	step = Step.INTRO
-	_reset_props()
-	_set_step("Festival Bread", "Help %s bake bread for the festival." % baker_name)
-	_say("Ah, there's my helper! The whole city wants bread for the festival. Ready to bake with me?")
-	_timer_bar.visible = false
-	_meter.visible = false
-	_result_panel.visible = true
-	_result_title.text = "Bake with %s" % baker_name
-	_result_text.text = "4 steps, each against the clock.\nFail one and the loaf is ruined!"
-	_start_button.visible = true
-	_retry_button.visible = false
-	_done_button.visible = false
-
-
 func _begin_run() -> void:
 	_run_id += 1
 	_result_panel.visible = false
+	_start_button.visible = false
 	_reset_props()
-	_go_gather_show()
+	_brief("Step 1/4: Gather", BRIEF_GATHER, _go_gather)
 
 
-func _go_gather_show() -> void:
-	step = Step.GATHER_SHOW
-	_gathered.clear()
-	var names: PackedStringArray = []
-	for key in RECIPE:
-		names.append(LABELS[key])
-	_set_step("Step 1/4: Gather", "Remember these!   " + ",   ".join(names))
-	_say("Listen close, I'll only say it once: flour, apples, water and honey.")
-	_timer_bar.visible = false
-	_meter.visible = false
-	var id := _run_id
-	await get_tree().create_timer(recipe_show_time).timeout
-	if id != _run_id:
+## The Baker explains the next step in a dialogue box. Nothing is timed until the player
+## clicks Start on the last page.
+func _brief(title: String, pages: Array, then: Callable) -> void:
+	step = Step.BRIEF
+	_set_step(title, "")
+	_top.visible = false
+	_speech.visible = false
+	_hover_label.visible = false
+	_brief_pages = pages
+	_brief_index = 0
+	_brief_then = then
+	_brief_box.visible = true
+	_result_panel.visible = false
+	_show_brief_page()
+
+
+func _show_brief_page() -> void:
+	_brief_text.text = UIStyle.italicise_actions(str(_brief_pages[_brief_index]))
+	var last := _brief_index >= _brief_pages.size() - 1
+	_brief_button.text = "Start" if last else "Next"
+	if last:
+		UIStyle.make_accent(_brief_button)
+	else:
+		for c in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+			_brief_button.remove_theme_color_override(c)
+
+
+func _on_brief_next() -> void:
+	if step != Step.BRIEF:
 		return
-	_go_gather()
+	_brief_index += 1
+	if _brief_index < _brief_pages.size():
+		_show_brief_page()
+		return
+	_brief_box.visible = false
+	_top.visible = true
+	_speech.visible = true
+	_brief_then.call()
 
 
 func _go_gather() -> void:
 	step = Step.GATHER
+	_gathered.clear()
 	_time_left = gather_time
 	_timer_bar.max_value = gather_time
 	_timer_bar.visible = true
@@ -270,7 +338,7 @@ func _go_knead() -> void:
 	_timer_bar.visible = true
 	_meter.visible = true
 	_set_step("Step 2/4: Knead", "Mash SPACE or click as fast as you can to knead the dough!")
-	_say("Now put your back into it! Knead, knead, knead!")
+	_say("Put your back into it! Knead, knead, knead!")
 
 
 func _go_bake() -> void:
@@ -285,8 +353,8 @@ func _go_bake() -> void:
 	_timer_bar.visible = true
 	_meter.visible = true
 	lid.visible = true
-	_set_step("Step 3/4: Bake", "HOLD space or left mouse to stoke the fire. Keep the needle in the light zone, out of the black!")
-	_say("Into the hearth! Not too cold, not too hot... the wind likes to play with the flames.")
+	_set_step("Step 3/4: Bake", "HOLD space or left mouse to stoke the fire. Keep the needle in the orange zone, out of the black!")
+	_say("Not too cold, not too hot...")
 	var tw := create_tween()
 	tw.tween_property(bowl, "global_position", pot_spot.global_position, 0.6) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -303,7 +371,7 @@ func _go_slice() -> void:
 	_meter.visible = true
 	fire_light.light_energy = 0.0
 	_update_slice_hint()
-	_say("Smells perfect! Now slice it neatly, one slice for every table.")
+	_say("Nice and neat, now.")
 	var tw := create_tween()
 	tw.tween_property(bowl, "global_position", plate_spot.global_position, 0.6) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -314,6 +382,7 @@ func _next_step_after(delay: float, line: String, next: Callable) -> void:
 	var id := _run_id
 	step = Step.IDLE
 	_timer_bar.visible = false
+	_meter.visible = false
 	_say(line)
 	await get_tree().create_timer(delay).timeout
 	if id != _run_id:
@@ -339,6 +408,8 @@ func _win() -> void:
 
 
 func _show_result(title: String, text: String, won: bool) -> void:
+	_brief_box.visible = false
+	_top.visible = false
 	_timer_bar.visible = false
 	_meter.visible = false
 	_hover_label.visible = false
@@ -407,7 +478,8 @@ func _process_bake(delta: float) -> void:
 		_fail("Burnt!", "Smoke! Oh no, oh no... the crust is black as coal. Gently with the fire next time.")
 	elif _baked >= bake_seconds_needed:
 		lid.visible = false
-		_next_step_after(1.2, "Out it comes! Careful, it's hot.", _go_slice)
+		_next_step_after(1.2, "Golden! That's done.",
+			_brief.bind("Step 4/4: Slice", BRIEF_SLICE, _go_slice))
 	elif _time_left <= 0.0:
 		_fail("Underbaked!", "It's still doughy in the middle. The hearth needs more care than that.")
 
@@ -433,7 +505,7 @@ func _physics_process(_delta: float) -> void:
 # --------------------------------------------------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
-	if step == Step.IDLE or step == Step.INTRO or step == Step.RESULT:
+	if step == Step.IDLE or step == Step.INTRO or step == Step.BRIEF or step == Step.RESULT:
 		return
 	if event is InputEventMouseMotion:
 		_mouse_pos = event.position
@@ -456,7 +528,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dough = minf(_dough + knead_per_press, 1.0)
 			_squash(bowl, 0.12)
 			if _dough >= 1.0:
-				_next_step_after(1.0, "Lovely and smooth! Good work.", _go_bake)
+				_next_step_after(1.0, "Lovely and smooth! Good work.",
+					_brief.bind("Step 3/4: Bake", BRIEF_BAKE, _go_bake))
 		Step.SLICE:
 			_try_cut()
 
@@ -470,7 +543,8 @@ func _pick(area: Area3D) -> void:
 		_hop(area)
 		if _gathered.size() == RECIPE.size():
 			_set_hovered(null)
-			_next_step_after(1.0, "That's everything! Into the bowl it goes.", _go_knead)
+			_next_step_after(1.0, "That's everything!",
+				_brief.bind("Step 2/4: Knead", BRIEF_KNEAD, _go_knead))
 			return
 		_say("Yes, the %s!" % LABELS[key].to_lower())
 	else:
@@ -516,25 +590,27 @@ func _reset_props() -> void:
 	_gathered.clear()
 
 
+## The kitchen camera can see the player standing in the bakery, so hide the
+## player's capsule (and crosshair) while the minigame runs.
+func _hide_player(player: Node) -> void:
+	_hidden_player_parts.clear()
+	for part in player.find_children("*", "", true, false):
+		if (part is GeometryInstance3D or part is CanvasLayer) and part.visible:
+			part.visible = false
+			_hidden_player_parts.append(part)
+
+
+func _show_player() -> void:
+	for part in _hidden_player_parts:
+		if is_instance_valid(part):
+			part.visible = true
+	_hidden_player_parts.clear()
+
+
 func _lower_arms(character: Node) -> void:
 	if character == null:
 		return
-	var found := character.find_children("*", "Skeleton3D", true, false)
-	if found.is_empty():
-		return
-	var skel: Skeleton3D = found[0]
-	_rotate_bone_global(skel, "upper_arm.L", deg_to_rad(72.0))
-	_rotate_bone_global(skel, "upper_arm.R", deg_to_rad(-72.0))
-
-
-func _rotate_bone_global(skel: Skeleton3D, bone_name: String, angle: float) -> void:
-	var bone := skel.find_bone(bone_name)
-	if bone < 0:
-		return
-	var parent := skel.get_bone_parent(bone)
-	var parent_basis := skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis()
-	var rotated := Basis(Vector3.FORWARD, -angle) * skel.get_bone_global_pose(bone).basis
-	skel.set_bone_pose_rotation(bone, (parent_basis.inverse() * rotated).get_rotation_quaternion())
+	preload("res://Scripts/relax_arms.gd").relax(character, 72.0)
 
 
 func _set_hovered(area: Area3D) -> void:
@@ -579,7 +655,7 @@ func _update_gather_hint() -> void:
 
 
 func _update_slice_hint() -> void:
-	_set_step("Step 4/4: Slice", "Press SPACE or click when the marker is in the light zone.   Slices %d / %d   Misses left %d" \
+	_set_step("Step 4/4: Slice", "Press SPACE or click when the marker is in the orange zone.   Slices %d / %d   Misses left %d" \
 		% [_cuts, cuts_needed, misses_allowed - _misses])
 
 
@@ -598,6 +674,8 @@ func _say(text: String) -> void:
 # --------------------------------------------------------------------------
 
 func _build_ui() -> void:
+	# Same look as the dialogue box: plain serif, greyscale with the dialogue's orange accent.
+	# No boxes behind floating text, just a thin dark outline.
 	_ui = CanvasLayer.new()
 	_ui.layer = 10
 	add_child(_ui)
@@ -605,11 +683,12 @@ func _build_ui() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.theme = _make_theme()
+	root.theme = UIStyle.theme()
 	_ui.add_child(root)
 
 	# Top: step title, hint, timer and meter
 	var top := VBoxContainer.new()
+	_top = top
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 40
 	top.offset_right = -40
@@ -618,22 +697,19 @@ func _build_ui() -> void:
 	top.add_theme_constant_override("separation", 8)
 	root.add_child(top)
 
-	_step_label = _make_label(28)
+	_step_label = UIStyle.label("", 30)
 	top.add_child(_step_label)
-	_hint_label = _make_label(18)
+	_hint_label = UIStyle.label("", 20)
 	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	top.add_child(_hint_label)
 
 	_timer_bar = ProgressBar.new()
-	_timer_bar.custom_minimum_size = Vector2(0, 14)
+	_timer_bar.custom_minimum_size = Vector2(0, 12)
 	_timer_bar.show_percentage = false
 	_timer_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fill := StyleBoxFlat.new()
-	fill.bg_color = GREY_LIGHT
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = GREY_BAR
+	fill.bg_color = ACCENT
 	_timer_bar.add_theme_stylebox_override("fill", fill)
-	_timer_bar.add_theme_stylebox_override("background", bg)
 	top.add_child(_timer_bar)
 
 	_meter = Control.new()
@@ -642,49 +718,48 @@ func _build_ui() -> void:
 	_meter.draw.connect(_draw_meter)
 	top.add_child(_meter)
 
-	# Bottom: baker speech box
-	var speech := PanelContainer.new()
+	# Bottom: what the baker says while you work (floating text, no box)
+	var speech := VBoxContainer.new()
+	_speech = speech
 	speech.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	speech.offset_left = 40
 	speech.offset_right = -40
-	speech.offset_top = -120
-	speech.offset_bottom = -20
+	speech.offset_top = -110
+	speech.offset_bottom = -24
+	speech.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	speech.alignment = BoxContainer.ALIGNMENT_END
 	speech.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	speech.add_theme_stylebox_override("panel", _panel_style())
 	root.add_child(speech)
-	var speech_box := VBoxContainer.new()
-	speech_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	speech.add_child(speech_box)
-	_speech_name = _make_label(18)
-	speech_box.add_child(_speech_name)
-	_speech_text = _make_label(18)
+	_speech_name = UIStyle.label("", 20, UIStyle.TEXT_DIM)
+	speech.add_child(_speech_name)
+	_speech_text = UIStyle.label("", 24)
 	_speech_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	speech_box.add_child(_speech_text)
+	speech.add_child(_speech_text)
+
+	# Bottom: the Baker's explanation before each step, in the dialogue box style
+	_build_brief_box(root)
 
 	# Hover tooltip for ingredients
-	_hover_label = _make_label(18)
-	_hover_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_hover_label.add_theme_constant_override("outline_size", 4)
+	_hover_label = UIStyle.label("", 22)
 	_hover_label.visible = false
 	root.add_child(_hover_label)
 
-	# Center: intro / result panel
+	# Center: result (no panel behind it)
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(center)
-	_result_panel = PanelContainer.new()
-	_result_panel.custom_minimum_size = Vector2(420, 0)
-	_result_panel.add_theme_stylebox_override("panel", _panel_style())
-	center.add_child(_result_panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 12)
-	_result_panel.add_child(box)
-	_result_title = _make_label(26)
+	box.custom_minimum_size = Vector2(560, 0)
+	box.add_theme_constant_override("separation", 14)
+	center.add_child(box)
+	_result_panel = box
+	_result_title = UIStyle.label("", 36)
 	_result_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_result_title)
-	_result_text = _make_label(18)
+	_result_text = UIStyle.label("", 22)
 	_result_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_result_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_result_text)
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -693,10 +768,52 @@ func _build_ui() -> void:
 	_start_button = _make_button("Let's bake!", _begin_run)
 	buttons.add_child(_start_button)
 	_retry_button = _make_button("Try again", _begin_run)
+	UIStyle.make_accent(_retry_button)
 	buttons.add_child(_retry_button)
 	_done_button = _make_button("Done", finish)
 	buttons.add_child(_done_button)
 	_result_panel.visible = false
+
+
+func _build_brief_box(root: Control) -> void:
+	# Mirrors dialogue/dialogue_ui.tscn: black box along the bottom, name, text, Next button.
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bg.offset_top = -225
+	bg.offset_bottom = 0
+	bg.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bg.visible = false
+	root.add_child(bg)
+	_brief_box = bg
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 28)
+	margin.add_theme_constant_override("margin_top", 18)
+	margin.add_theme_constant_override("margin_right", 22)
+	margin.add_theme_constant_override("margin_bottom", 18)
+	bg.add_child(margin)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 24)
+	margin.add_child(row)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", 8)
+	row.add_child(left)
+	var name_label := Label.new()
+	name_label.text = baker_name
+	name_label.add_theme_font_size_override("font_size", 30)
+	left.add_child(name_label)
+	_brief_text = RichTextLabel.new()
+	_brief_text.bbcode_enabled = true
+	_brief_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(_brief_text)
+	var column := VBoxContainer.new()
+	column.alignment = BoxContainer.ALIGNMENT_END
+	row.add_child(column)
+	_brief_button = _make_button("Next", _on_brief_next)
+	_brief_button.custom_minimum_size = Vector2(120, 44)
+	column.add_child(_brief_button)
 
 
 func _draw_meter() -> void:
@@ -706,17 +823,17 @@ func _draw_meter() -> void:
 	_meter.draw_rect(bar, GREY_BAR)
 	match step:
 		Step.KNEAD:
-			_meter.draw_rect(Rect2(bar.position, Vector2(w * _dough, bar.size.y)), GREY_LIGHT)
+			_meter.draw_rect(Rect2(bar.position, Vector2(w * _dough, bar.size.y)), ACCENT)
 		Step.BAKE:
-			# Heat gauge: safe zone (light), burn zone (black), heat needle,
+			# Heat gauge: safe zone (orange), burn zone (black), heat needle,
 			# bake progress along the bottom, burn progress along the top.
-			_meter.draw_rect(Rect2(w * heat_zone_min, bar.position.y, w * (heat_zone_max - heat_zone_min), bar.size.y), GREY_LIGHT)
+			_meter.draw_rect(Rect2(w * heat_zone_min, bar.position.y, w * (heat_zone_max - heat_zone_min), bar.size.y), ACCENT)
 			_meter.draw_rect(Rect2(w * burn_heat, bar.position.y, w * (1.0 - burn_heat), bar.size.y), Color.BLACK)
 			_draw_needle(w * _heat, h)
 			_meter.draw_rect(Rect2(0, h - 3, w * (_baked / bake_seconds_needed), 3), Color.WHITE)
 			_meter.draw_rect(Rect2(0, 0, w * (_burn / burn_seconds_allowed), 3), GREY_MID)
 		Step.SLICE:
-			_meter.draw_rect(Rect2(w * _zone_start, bar.position.y, w * slice_zone_width, bar.size.y), GREY_LIGHT)
+			_meter.draw_rect(Rect2(w * _zone_start, bar.position.y, w * slice_zone_width, bar.size.y), ACCENT)
 			_draw_needle(w * _marker, h)
 	_meter.draw_rect(bar, GREY_MID, false, 1.0)
 
@@ -726,48 +843,7 @@ func _draw_needle(x: float, h: float) -> void:
 	_meter.draw_rect(Rect2(x - 2, 1, 4, h - 2), Color.WHITE)
 
 
-func _make_label(size: int) -> Label:
-	var l := Label.new()
-	l.add_theme_font_size_override("font_size", size)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return l
-
-
 func _make_button(text: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(120, 36)
-	b.pressed.connect(action)
+	var b := UIStyle.button(text, action)
+	UIStyle.outline(b, 4)
 	return b
-
-
-func _make_theme() -> Theme:
-	# Minimal greyscale theme with a plain serif system font.
-	var t := Theme.new()
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "serif"])
-	t.default_font = font
-	t.default_font_size = 18
-	t.set_color("font_color", "Label", Color.WHITE)
-	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		t.set_color(state, "Button", Color.WHITE)
-	t.set_stylebox("normal", "Button", _flat(Color(0, 0, 0, 0.6)))
-	t.set_stylebox("hover", "Button", _flat(Color(0.25, 0.25, 0.25, 0.8)))
-	t.set_stylebox("pressed", "Button", _flat(Color(0.4, 0.4, 0.4, 0.8)))
-	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	return t
-
-
-func _panel_style() -> StyleBoxFlat:
-	var s := _flat(Color(0, 0, 0, 0.75))
-	s.set_content_margin_all(14)
-	return s
-
-
-func _flat(bg: Color) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = GREY_MID
-	s.set_border_width_all(1)
-	s.set_content_margin_all(8)
-	return s

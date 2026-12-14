@@ -76,6 +76,9 @@ var packed := false
 var said_goodbye := false
 var recruits: Array[Dictionary] = []    ## {name, node}
 var finale_running := false
+## What the player should do now. The GameFlow task list (top left) shows it; this script's
+## own label is only used if there is no GameFlow autoload.
+var objective := ""
 
 var _scene: Node
 var _player: CharacterBody3D
@@ -504,6 +507,8 @@ func _fade_blink(mid: Callable) -> void:
 
 
 func _set_objective(text: String) -> void:
+	objective = text
+	_objective.visible = get_node_or_null("/root/GameFlow") == null
 	_objective.text = text
 	_objective.modulate.a = 0.0
 	if text != "":
@@ -583,8 +588,8 @@ func _build_ui() -> void:
 	_whisper.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_whisper.offset_left = -400
 	_whisper.offset_right = 400
-	_whisper.offset_top = -170
-	_whisper.offset_bottom = -130
+	_whisper.offset_top = -330
+	_whisper.offset_bottom = -290
 	_whisper.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_whisper.modulate.a = 0.0
 	_ui.add_child(_whisper)
@@ -593,8 +598,11 @@ func _build_ui() -> void:
 	_note.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_note.offset_left = -400
 	_note.offset_right = 400
-	_note.offset_top = -100
-	_note.offset_bottom = -60
+	# Along the bottom of the screen, like the library door notes.
+	_note.offset_top = -84
+	_note.offset_bottom = -36
+	_note.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_note.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_note.visible = false
 	_ui.add_child(_note)

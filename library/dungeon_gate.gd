@@ -7,6 +7,8 @@ extends Node3D
 @export var open_after_node := "visit_the_child"
 @export_multiline var closed_text := "The librarian is watching that door. Talk to them first."
 
+const UIStyle := preload("res://ui/ui_style.gd")
+
 @onready var _blocker: CollisionShape3D = $Blocker/Shape
 @onready var _zone: Area3D = $NoteZone
 
@@ -44,21 +46,15 @@ func _set_open() -> void:
 
 
 func _make_note() -> Label:
+	# Same bottom-of-screen note as the library doors (library_lock.gd).
 	var layer := CanvasLayer.new()
+	layer.layer = 4
 	add_child(layer)
-	var note := Label.new()
-	note.visible = false
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	note.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	note.offset_top = -90.0
-	note.offset_bottom = -50.0
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Georgia", "Times New Roman", "serif"])
-	note.add_theme_font_override("font", font)
-	note.add_theme_font_size_override("font_size", 22)
-	note.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9))
-	note.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.1))
-	note.add_theme_constant_override("outline_size", 6)
-	layer.add_child(note)
+	var root := Control.new()
+	root.theme = UIStyle.theme()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+	var note := UIStyle.bottom_note()
+	root.add_child(note)
 	return note

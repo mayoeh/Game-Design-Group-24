@@ -1,6 +1,7 @@
 {
   "character": "Mom",
   "first_entry": "opening",
+  "wake_up_effect": true,
   "nodes": {
 	"opening": {
 	  "speaker": "Mom",

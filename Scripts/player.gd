@@ -7,9 +7,14 @@ extends CharacterBody3D
 
 @export_group("Walk bob")
 @export var steps_per_second: float = 1.9     ## at full walking speed
-@export var bob_height: float = 0.08          ## how high the camera bounces each step
-@export var bob_sway: float = 0.035           ## side-to-side sway
+@export var bob_height: float = 0.11          ## how high the camera bounces each step
+@export var bob_sway: float = 0.045           ## side-to-side sway
 @export var bob_return_speed: float = 8.0     ## how fast the camera settles when you stop
+
+@export_group("Auto hop")
+@export var auto_hop_max_height: float = 0.5  ## highest ledge you hop onto by just walking into it
+@export var auto_hop_probe: float = 0.3       ## how far past the ledge must be free to land on
+@export var auto_hop_cooldown: float = 0.35   ## seconds between hops
 
 @export_group("Footsteps")
 @export var footstep_volume_db: float = 12.0   ## the footstep recording is quiet, so this boosts it
@@ -27,6 +32,7 @@ var _camera_base: Vector3
 var _step_phase: float = 0.0
 var _footstep_player: AudioStreamPlayer
 var _was_on_floor := true
+var _auto_hop_timer: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -87,6 +93,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 
 func _physics_process(delta: float) -> void:
+	_auto_hop_timer = maxf(_auto_hop_timer - delta, 0.0)
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (global_basis * Vector3(input.x, 0.0, input.y)).normalized()
 
@@ -97,6 +104,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 		if Input.is_action_just_pressed("move_up"):   # Space
 			velocity.y = jump_velocity
+		elif input.length() > 0.1 and _auto_hop_timer <= 0.0:
+			_try_auto_hop(direction)
 	else:
 		velocity += get_gravity() * delta
 
@@ -108,6 +117,28 @@ func _physics_process(delta: float) -> void:
 	_was_on_floor = is_on_floor()
 	_play_wall_collision_sound(direction, input.length() > 0.1)
 	_update_walk_bob(delta)
+
+## Walking into a small ledge (a model edge that sticks up a bit) hops you onto it.
+## Real walls are left alone: nothing up to auto_hop_max_height gets you past them.
+func _try_auto_hop(direction: Vector3) -> void:
+	var blocked := false
+	for index in get_slide_collision_count():   # collisions from last frame's move
+		var normal := get_slide_collision(index).get_normal()
+		if absf(normal.y) < 0.65 and direction.dot(normal) < -0.3:
+			blocked = true
+			break
+	if not blocked:
+		return
+	var h := 0.1
+	while h <= auto_hop_max_height + 0.001:
+		var up := Vector3.UP * h
+		if not test_move(global_transform, up) \
+				and not test_move(global_transform.translated(up), direction * auto_hop_probe):
+			velocity.y = sqrt(2.0 * get_gravity().length() * (h + 0.08))
+			_auto_hop_timer = auto_hop_cooldown
+			return
+		h += 0.1
+
 
 func _update_walk_bob(delta: float) -> void:
 	var speed := Vector2(velocity.x, velocity.z).length()

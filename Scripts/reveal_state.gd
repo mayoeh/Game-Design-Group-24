@@ -12,7 +12,8 @@ extends Node
 ##
 ## From story code:  Reveal.set_revealed(true)          # drains over transition_time
 ##                   Reveal.set_revealed(false, 0.0)    # instant
-## Debug keys (debug builds only):  N = drain into the revealed world, M = bring the life back.
+## Debug keys (debug builds only):  hold N and M together to switch: drains the world, or
+## brings the life back if it's already drained.
 
 signal reveal_changed(revealed: bool)
 
@@ -105,13 +106,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (debug_keys_enabled and OS.is_debug_build()):
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		match event.physical_keycode:
-			KEY_M:
-				set_revealed(false, restore_time)
-				print("[Reveal] normal world")
-			KEY_N:
-				set_revealed(true)
-				print("[Reveal] draining the world")
+		# N and M must be held together, so a stray key press can't switch the world.
+		var key: Key = event.physical_keycode
+		var combo := (key == KEY_N and Input.is_physical_key_pressed(KEY_M)) \
+				or (key == KEY_M and Input.is_physical_key_pressed(KEY_N))
+		if not combo:
+			return
+		if revealed:
+			set_revealed(false, restore_time)
+			print("[Reveal] normal world")
+		else:
+			set_revealed(true)
+			print("[Reveal] draining the world")
 
 
 func _bind_scene(scene: Node) -> void:

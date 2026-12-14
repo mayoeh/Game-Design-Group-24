@@ -51,19 +51,4 @@ func _process(delta: float) -> void:
 
 
 func _lower_arms(character: Node) -> void:
-	var found := character.find_children("*", "Skeleton3D", true, false)
-	if found.is_empty():
-		return
-	var skel: Skeleton3D = found[0]
-	_rotate_bone_global(skel, "upper_arm.L", deg_to_rad(72.0))
-	_rotate_bone_global(skel, "upper_arm.R", deg_to_rad(-72.0))
-
-
-func _rotate_bone_global(skel: Skeleton3D, bone_name: String, angle: float) -> void:
-	var bone := skel.find_bone(bone_name)
-	if bone < 0:
-		return
-	var parent := skel.get_bone_parent(bone)
-	var parent_basis := skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis()
-	var rotated := Basis(Vector3.FORWARD, -angle) * skel.get_bone_global_pose(bone).basis
-	skel.set_bone_pose_rotation(bone, (parent_basis.inverse() * rotated).get_rotation_quaternion())
+	preload("res://Scripts/relax_arms.gd").relax(character, 72.0)

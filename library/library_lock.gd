@@ -1,6 +1,8 @@
 extends Node3D
 ## Keeps the library's front doors shut until Progress says all three
 ## minigames are done. Walking up to the locked doors shows a short note.
+## Both notes sit along the bottom of the screen. "The library doors are open." waits
+## until the player is out of any dialogue or minigame (GameFlow.is_player_busy()).
 
 @export_multiline var locked_text := "The library is closed until the festival preparations are done."
 @export_multiline var unlocked_text := "The library doors are open."
@@ -9,12 +11,18 @@ extends Node3D
 @onready var _blocker: CollisionShape3D = $Blocker/Shape
 @onready var _porch: Area3D = $PorchZone
 
+const UIStyle := preload("res://ui/ui_style.gd")
+
 var _note: Label
 var _layer: CanvasLayer
+var _open_note_pending := false
+var _free_for := 0.0     # seconds the player has been free while the open note waits
+var _hide_timer: SceneTreeTimer
 
 
 func _ready() -> void:
 	_build_note()
+	set_process(false)
 	_porch.body_entered.connect(_on_porch_entered)
 	_porch.body_exited.connect(_on_porch_exited)
 	var progress := get_node_or_null("/root/Progress")
@@ -36,7 +44,30 @@ func _set_locked(locked: bool) -> void:
 
 func _on_unlocked() -> void:
 	_set_locked(false)
-	_show_note(unlocked_text, 4.0)
+	# The last game usually finishes mid-minigame or mid-dialogue: show it once they're free.
+	_open_note_pending = true
+	_free_for = 0.0
+	set_process(true)
+
+
+func _process(delta: float) -> void:
+	if not _open_note_pending:
+		set_process(false)
+		return
+	if _player_busy():
+		_free_for = 0.0
+		_note.visible = false
+		return
+	_free_for += delta
+	if _free_for >= 0.6:   # a breath after the last box closes
+		_open_note_pending = false
+		set_process(false)
+		_show_note(unlocked_text, 4.0)
+
+
+func _player_busy() -> bool:
+	var flow := get_node_or_null("/root/GameFlow")
+	return flow != null and flow.has_method("is_player_busy") and flow.is_player_busy()
 
 
 func _on_porch_entered(body: Node3D) -> void:
@@ -52,25 +83,25 @@ func _on_porch_exited(body: Node3D) -> void:
 func _show_note(text: String, seconds: float) -> void:
 	_note.text = text
 	_note.visible = true
+	_hide_timer = null
 	if seconds > 0.0:
-		get_tree().create_timer(seconds).timeout.connect(func() -> void: _note.visible = false)
+		var timer := get_tree().create_timer(seconds)
+		_hide_timer = timer
+		timer.timeout.connect(func() -> void:
+			if _hide_timer == timer:
+				_note.visible = false)
 
 
 func _build_note() -> void:
 	_layer = CanvasLayer.new()
+	_layer.layer = 4
 	add_child(_layer)
-	_note = Label.new()
-	_note.visible = false
-	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_note.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_note.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_note.offset_top = -90.0
-	_note.offset_bottom = -50.0
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Georgia", "Times New Roman", "serif"])
-	_note.add_theme_font_override("font", font)
-	_note.add_theme_font_size_override("font_size", 22)
-	_note.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9))
-	_note.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.1))
-	_note.add_theme_constant_override("outline_size", 6)
-	_layer.add_child(_note)
+	var root := Control.new()
+	root.theme = UIStyle.theme()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_layer.add_child(root)
+	# Along the bottom of the screen (where the dialogue box would be: the notes only
+	# show when no dialogue is open).
+	_note = UIStyle.bottom_note()
+	root.add_child(_note)

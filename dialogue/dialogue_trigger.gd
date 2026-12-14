@@ -2,6 +2,19 @@ extends Node3D
 
 ## A simple trigger that can play either the original linear dialogue arrays or
 ## a branching dialogue graph loaded from JSON.
+##
+## JSON extras handled here:
+##   "wake_up_effect": true        (top level) the opening plays through ui/wake_up_effect.gd:
+##                                 eyelids blink open and the blur clears line by line.
+##   "action": "<name>" on a node  runs an action; actions this script doesn't know are sent
+##                                 out through the action_requested signal (the bakery listens
+##                                 for "start_bakery_minigame").
+##   branch "when": "progress:bakery" / "!progress:bakery"   checks the Progress autoload.
+
+## Emitted for a dialogue "action" this script doesn't handle itself.
+signal action_requested(action: String)
+
+const WakeUpEffect := preload("res://ui/wake_up_effect.gd")
 
 @export_file("*.json") var dialogue_data_path: String
 @export var player: CharacterBody3D
@@ -42,19 +55,41 @@ var _playing_first_conversation: bool = false
 var _legacy_index: int = -1
 var _using_legacy: bool = false
 var _player_was_physics_processing: bool = true
+# Shared by every trigger (the Endings autoload adds more at runtime), so two
+# dialogues can't fight over the one dialogue_ui or leave the player frozen.
+static var _open_dialogues: int = 0
+static var _player_physics_before: bool = true
+var _holding_player: bool = false
 var _previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_CAPTURED
+var _use_wake_up_effect: bool = false
+var _wake_up: Node = null
+var _lines_total: int = 0
+var _lines_shown: int = 0
+
+
+## The top of the scene this trigger is in. Usually get_tree().current_scene, but the start
+## screen adds the town before it becomes the current scene, so walk up instead.
+func _scene_root() -> Node:
+	var node: Node = self
+	while node.get_parent() != null and node.get_parent() != get_tree().root:
+		node = node.get_parent()
+	return node
 
 
 func _ready() -> void:
-	_dialogue_ui = get_tree().current_scene.get_node_or_null("dialogue_ui")
+	var scene := _scene_root()
+	_dialogue_ui = scene.get_node_or_null("dialogue_ui")
 	if player == null:
-		player = get_tree().current_scene.get_node_or_null("player") as CharacterBody3D
+		player = scene.get_node_or_null("player") as CharacterBody3D
 		if player == null:
-			player = get_tree().current_scene.get_node_or_null("Player") as CharacterBody3D
+			player = scene.get_node_or_null("Player") as CharacterBody3D
 	if _dialogue_ui:
 		_dialogue_ui.advance_requested.connect(_on_advance_requested)
 		_dialogue_ui.choice_selected.connect(_on_choice_selected)
-		_dialogue_ui.visible = false
+		# A trigger added while another dialogue is open (e.g. by the Endings
+		# autoload) must not hide that dialogue's box.
+		if _open_dialogues == 0:
+			_dialogue_ui.visible = false
 	if dialogue_data_path != "":
 		_load_dialogue_graph()
 	# change by alyssa
@@ -63,7 +98,12 @@ func _ready() -> void:
 		_on_flower_minigame_finished
 	)
 	if auto_start_on_load:
-		call_deferred("start_opening_dialogue")
+		# On the start screen the town is only scenery: wait for Play.
+		var flow := get_node_or_null("/root/GameFlow")
+		if flow and flow.get("on_title"):
+			flow.play_started.connect(start_opening_dialogue, CONNECT_ONE_SHOT)
+		else:
+			call_deferred("start_opening_dialogue")
 	# end of change
 
 # change by alyssa
@@ -86,14 +126,12 @@ func start_game_over_dialogue():
 	_previous_mouse_mode = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
-	if is_instance_valid(player):
-		_player_was_physics_processing = player.is_physics_processing()
-		player.set_physics_process(false)
+	_hold_player()
 	
 	_show_graph_node(_game_over_entry)
 	
 func start_opening_dialogue():
-	if _dialogue_active:
+	if _dialogue_active or _open_dialogues > 0:
 		return
 	if _dialogue_ui == null:
 		push_warning("No dialogue_ui node was found.")
@@ -106,16 +144,20 @@ func start_opening_dialogue():
 	_previous_mouse_mode = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
-	if is_instance_valid(player):
-		_player_was_physics_processing = player.is_physics_processing()
-		player.set_physics_process(false)
+	_hold_player()
 	
-	_dialogue_ui.show_opening_background()
+	if _use_wake_up_effect:
+		# Waking up: blurry eyes that blink open instead of the black background.
+		_lines_shown = 0
+		_wake_up = WakeUpEffect.new()
+		_scene_root().add_child(_wake_up)
+	else:
+		_dialogue_ui.show_opening_background()
 	_show_graph_node(_first_entry)
 # end of change
 
 func start_dialogue(body: Node3D) -> void:
-	if _dialogue_active or body != player:
+	if _dialogue_active or body != player or _open_dialogues > 0:
 		return
 	var use_post_ending := _should_use_post_ending_dialogue()
 	if use_post_ending:
@@ -130,9 +172,7 @@ func start_dialogue(body: Node3D) -> void:
 	_playing_first_conversation = not first_conversation_complete and not use_post_ending
 	_previous_mouse_mode = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	if is_instance_valid(player):
-		_player_was_physics_processing = player.is_physics_processing()
-		player.set_physics_process(false)
+	_hold_player()
 
 	if not _nodes.is_empty():
 		_using_legacy = false
@@ -158,12 +198,39 @@ func end_dialogue() -> void:
 		_set_state_flag(_outcome_talked_key(_outcome_talk))
 		_outcome_talk = ""
 	_dialogue_active = false
+	if is_instance_valid(_wake_up):
+		_wake_up.finish()
+	_wake_up = null
 	if _dialogue_ui:
 		_dialogue_ui.visible = false
 		_dialogue_ui.hide_opening_background()
-	if is_instance_valid(player):
-		player.set_physics_process(_player_was_physics_processing)
+	_release_player()
 	Input.set_mouse_mode(_previous_mouse_mode)
+
+
+func _hold_player() -> void:
+	if _holding_player:
+		return
+	_holding_player = true
+	if _open_dialogues == 0 and is_instance_valid(player):
+		_player_physics_before = player.is_physics_processing()
+	_open_dialogues += 1
+	if is_instance_valid(player):
+		player.set_physics_process(false)
+
+
+func _release_player() -> void:
+	if not _holding_player:
+		return
+	_holding_player = false
+	_open_dialogues = maxi(_open_dialogues - 1, 0)
+	if _open_dialogues == 0 and is_instance_valid(player):
+		player.set_physics_process(_player_physics_before)
+
+
+func _exit_tree() -> void:
+	# Scene reloads (restart) shouldn't leave the shared count stuck.
+	_release_player()
 
 
 func _load_dialogue_graph() -> void:
@@ -186,6 +253,11 @@ func _load_dialogue_graph() -> void:
 	# change by alyssa
 	_game_over_entry = str(parsed.get("game_over_entry", "game_over_check"))
 	# end of change
+	_use_wake_up_effect = bool(parsed.get("wake_up_effect", false))
+	_lines_total = 0
+	for node in _nodes.values():
+		if node is Dictionary and node.has("text"):
+			_lines_total += 1
 
 
 func _should_use_post_ending_dialogue() -> bool:
@@ -306,6 +378,9 @@ func _show_graph_node(node_id: String) -> void:
 		#end of change
 
 		_dialogue_ui.visible = true
+		if is_instance_valid(_wake_up):
+			_lines_shown += 1
+			_wake_up.set_progress(float(_lines_shown) / maxf(_lines_total, 1.0))
 		_dialogue_ui.show_line(
 			str(_current_node.get("speaker", "")),
 			str(_current_node.get("text", "")),
@@ -326,6 +401,8 @@ func _run_dialogue_action(action: String):
 				flower_minigame_manager.start_minigame()
 			else:
 				push_warning("flower minigame manager not assigned")
+		_:
+			action_requested.emit(action)
 #end of change
 
 
@@ -341,6 +418,10 @@ func _resolve_branch(branches: Array) -> String:
 
 func _condition_matches(condition: String) -> bool:
 	var normalized := condition.replace(" ", "")
+	if normalized.begins_with("progress:") or normalized.begins_with("!progress:"):
+		var progress := get_node_or_null("/root/Progress")
+		var done: bool = progress != null and progress.is_done(normalized.get_slice(":", 1))
+		return done if normalized.begins_with("progress:") else not done
 	if normalized.begins_with("endings:"):
 		var endings := get_node_or_null("/root/Endings")
 		return endings != null and endings.check(normalized.trim_prefix("endings:"))

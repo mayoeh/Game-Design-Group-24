@@ -1,0 +1,238 @@
+{
+  "character": "The Baker",
+  "first_entry": "greeting",
+  "repeat_entry": "repeat_check",
+  "post_ending_entry": "post_ending_greeting",
+  "post_ending_repeat_entry": "post_ending_repeat_agreed",
+  "post_ending_outcomes": ["leave", "stay"],
+  "post_ending_state_key": "baker_ending_talk",
+  "post_ending_entries": {"free_child": "free_greeting"},
+  "post_ending_repeat_entries": {"free_child": "free_repeat"},
+  "nodes": {
+	"greeting": {
+	  "speaker": "The Baker",
+	  "text": "*dusts flour off her apron* Oh! Come in, come in, dear. Mind the flour, it gets everywhere.",
+	  "choices": [
+		{
+		  "text": "It smells amazing in here!",
+		  "flag_delta": 1,
+		  "next": "smells_amazing"
+		},
+		{
+		  "text": "Ugh. Everything's sticky.",
+		  "flag_delta": -1,
+		  "next": "sticky"
+		}
+	  ]
+	},
+	"smells_amazing": {
+	  "speaker": "The Baker",
+	  "text": "Doesn't it just? That's honey and apple. Festival bread, my grandmother's recipe.",
+	  "next": "every_table"
+	},
+	"sticky": {
+	  "speaker": "The Baker",
+	  "text": "That's honey, dear. It's a bakery. Festival bread, my grandmother's recipe, and it doesn't make itself.",
+	  "next": "every_table"
+	},
+	"every_table": {
+	  "speaker": "The Baker",
+	  "text": "Every table in Omelas gets a slice on festival day. Every single one. Nobody in this city goes without.",
+	  "next": "best_bread"
+	},
+	"best_bread": {
+	  "speaker": "Player",
+	  "text": "Every year somebody says it's the best bread they've ever had.",
+	  "next": "every_year_true"
+	},
+	"every_year_true": {
+	  "speaker": "The Baker",
+	  "text": "And every year they're right! Thirty years and never one burnt loaf. Bread always rises in Omelas.",
+	  "next": "arms_falling_off"
+	},
+	"arms_falling_off": {
+	  "speaker": "The Baker",
+	  "text": "Mind you, this year the whole city wants a loaf, and my arms are about to fall off. *rubs her shoulder*",
+	  "next": "ask_for_help"
+	},
+	"ask_for_help": {
+	  "speaker": "The Baker",
+	  "text": "Would you lend me a pair of hands? I'll show you each step as we go.",
+	  "choices": [
+		{
+		  "text": "Of course! Let's bake.",
+		  "flag_delta": 1,
+		  "next": "lets_bake"
+		},
+		{
+		  "text": "Maybe later.",
+		  "next": "maybe_later"
+		}
+	  ]
+	},
+	"lets_bake": {
+	  "speaker": "The Baker",
+	  "text": "That's the spirit! Wash your hands, roll up your sleeves, and come stand by the table.",
+	  "next": "start_bakery_minigame"
+	},
+	"maybe_later": {
+	  "speaker": "The Baker",
+	  "text": "Suit yourself, dear. The oven's warm whenever you're ready.",
+	  "complete_first_conversation": true,
+	  "end": true
+	},
+	"start_bakery_minigame": {
+	  "action": "start_bakery_minigame",
+	  "complete_first_conversation": true,
+	  "end": true
+	},
+
+	"repeat_check": {
+	  "branches": [
+		{"when": "!progress:bakery", "next": "retry_offer"},
+		{"when": "character_flag > 0", "next": "repeat_positive"},
+		{"when": "character_flag <= 0", "next": "repeat_negative"}
+	  ]
+	},
+	"retry_offer": {
+	  "speaker": "The Baker",
+	  "text": "Back again? The oven's still warm. Ready to have a go at that bread?",
+	  "choices": [
+		{
+		  "text": "Let's try again!",
+		  "next": "lets_bake"
+		},
+		{
+		  "text": "Not yet.",
+		  "next": "not_yet"
+		}
+	  ]
+	},
+	"not_yet": {
+	  "speaker": "The Baker",
+	  "text": "No rush, dear. Bread waits for no one, but I will.",
+	  "end": true
+	},
+	"repeat_positive": {
+	  "speaker": "The Baker",
+	  "text": "There's my little helper! Every table in the city has a slice of your bread today. I saved you the heel. It's the best part.",
+	  "end": true
+	},
+	"repeat_negative": {
+	  "speaker": "The Baker",
+	  "text": "Bread's all gone out, dear. Come back tomorrow.",
+	  "end": true
+	},
+
+	"post_ending_greeting": {
+	  "speaker": "The Baker",
+	  "text": "You've got that look. The one people get when they've been down the library stairs.",
+	  "next": "player_you_knew"
+	},
+	"player_you_knew": {
+	  "speaker": "Player",
+	  "text": "You knew? About the child?",
+	  "next": "everyone_knows"
+	},
+	"everyone_knows": {
+	  "speaker": "The Baker",
+	  "text": "Everyone knows, dear. We all learn it young. And then we go home and bake bread.",
+	  "next": "every_loaf"
+	},
+	"every_loaf": {
+	  "speaker": "The Baker",
+	  "text": "*sets down the rolling pin* You think I don't think about her? Every loaf. Every single morning.",
+	  "choices": [
+		{
+		  "text": "...I suppose it's the price of all this.",
+		  "next": "baker_paradise",
+		  "mark_post_ending_agreed": true
+		},
+		{
+		  "text": "Then how can you stay?",
+		  "next": "where_would_i_go"
+		}
+	  ]
+	},
+	"baker_paradise": {
+	  "speaker": "The Baker",
+	  "text": "That's what we all tell ourselves. Here, take a slice. It helps. A little.",
+	  "end": true
+	},
+	"post_ending_repeat_agreed": {
+	  "speaker": "The Baker",
+	  "text": "Fresh loaf on the windowsill if you want it, dear.",
+	  "end": true
+	},
+	"where_would_i_go": {
+	  "speaker": "The Baker",
+	  "text": "And go where? This oven's been in my family four generations. Who'd feed the city?",
+	  "choices": [
+		{
+		  "text": "Come with me. Bake somewhere it doesn't cost anything.",
+		  "next": "baker_join_chance"
+		},
+		{
+		  "text": "Forget it. Stay with your bread.",
+		  "next": "baker_cold"
+		}
+	  ]
+	},
+	"baker_join_chance": {
+	  "branches": [
+		{"when": "character_flag > 0", "chance": 0.6, "next": "baker_comes"},
+		{"when": "character_flag > 0", "next": "baker_stays"},
+		{"when": "character_flag <= 0", "chance": 0.25, "next": "baker_comes"},
+		{"when": "character_flag <= 0", "next": "baker_stays"}
+	  ]
+	},
+	"baker_comes": {
+	  "speaker": "The Baker",
+	  "text": "*unties her apron, then ties it back on* ...Let me get my good apron. Bread is bread, wherever you make it. I'd like to knead it with clean hands for once.",
+	  "end": true,
+	  "recruit": "The Baker",
+	  "lock_post_ending": true
+	},
+	"baker_stays": {
+	  "speaker": "The Baker",
+	  "text": "I can't, dear. I'm too old to start again somewhere else. Go on now, before I change my mind about letting you.",
+	  "end": true,
+	  "lock_post_ending": true
+	},
+	"baker_cold": {
+	  "speaker": "The Baker",
+	  "text": "...Mind the door on your way out.",
+	  "end": true,
+	  "lock_post_ending": true
+	},
+
+	"free_greeting": {
+	  "speaker": "The Baker",
+	  "text": "The ovens won't light. Thirty years and they've never once gone out. ...Was that you? Down at the library?",
+	  "choices": [
+		{"text": "Yes. She's free.", "next": "free_yes"},
+		{"text": "I don't know what you mean.", "next": "free_no"}
+	  ]
+	},
+	"free_yes": {
+	  "speaker": "The Baker",
+	  "text": "Free. *a long breath* I used to leave the crusts by the library door. As if that made it all right.",
+	  "next": "free_yes_end"
+	},
+	"free_yes_end": {
+	  "speaker": "The Baker",
+	  "text": "Go on, dear. I've got a lot of dough to throw away.",
+	  "end": true
+	},
+	"free_no": {
+	  "speaker": "The Baker",
+	  "text": "Course you don't. Nobody does, today.",
+	  "end": true
+	},
+	"free_repeat": {
+	  "speaker": "The Baker",
+	  "text": "Ovens are still cold. Leave me be a while, dear.",
+	  "end": true
+	}
+  }
+}

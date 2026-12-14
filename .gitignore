@@ -3,3 +3,6 @@
 
 # macOS
 .DS_Store
+
+# Claude verification screenshots (not part of the game)
+_claude_screens/
