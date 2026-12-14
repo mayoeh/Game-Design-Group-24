@@ -1,14 +1,30 @@
 extends CharacterBody3D
 
-@export var move_speed: float = 10.0
+@export var move_speed: float = 6.5
 @export var mouse_sensitivity: float = 0.002
 
+@export var jump_velocity: float = 3.5        ## small hop (about 0.6 m), press Space
+
+@export_group("Walk bob")
+@export var steps_per_second: float = 1.9     ## at full walking speed
+@export var bob_height: float = 0.08          ## how high the camera bounces each step
+@export var bob_sway: float = 0.035           ## side-to-side sway
+@export var bob_return_speed: float = 8.0     ## how fast the camera settles when you stop
+
+@export_group("Footsteps")
+@export var footstep_volume_db: float = 12.0   ## the footstep recording is quiet, so this boosts it
+@export var footstep_sounds: Array[AudioStream] = []   ## leave empty to use assets/audio/generic_footstep.mp3
 @onready var camera: Camera3D = $Camera3D
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 @onready var hold_point: Node3D = $Camera3D/HoldPoint
 
 var _spawn_yaw: float
 var _spawn_pitch: float
+
+var _camera_base: Vector3
+var _step_phase: float = 0.0
+var _footstep_player: AudioStreamPlayer
+var _was_on_floor := true
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -22,6 +38,28 @@ func _ready() -> void:
 	floor_constant_speed = true             # same speed going up and down slopes
 	floor_stop_on_slope = true              # don't slide down when standing still
 	floor_block_on_wall = true
+
+	_camera_base = camera.position
+	_setup_footsteps()
+
+func _setup_footsteps() -> void:
+	var sounds := footstep_sounds.duplicate()
+	if sounds.is_empty():
+		var path := "res://assets/audio/generic_footstep.mp3"
+		if ResourceLoader.exists(path):
+			sounds.append(load(path))
+	if sounds.is_empty():
+		return
+	var randomizer := AudioStreamRandomizer.new()
+	randomizer.random_pitch = 1.12
+	randomizer.random_volume_offset_db = 2.0
+	for s in sounds:
+		randomizer.add_stream(-1, s)
+	_footstep_player = AudioStreamPlayer.new()
+	_footstep_player.stream = randomizer
+	_footstep_player.volume_db = footstep_volume_db
+	_footstep_player.max_polyphony = 2   # let a step ring out while the next one starts
+	add_child(_footstep_player)
 
 func reset_view() -> void:
 	rotation.y = _spawn_yaw
@@ -55,7 +93,35 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_floor():
 		velocity.y = 0.0
+		if Input.is_action_just_pressed("move_up"):   # Space
+			velocity.y = jump_velocity
 	else:
 		velocity += get_gravity() * delta
 
 	move_and_slide()
+
+	# A soft footstep when landing from a jump or a drop.
+	if is_on_floor() and not _was_on_floor and _footstep_player:
+		_footstep_player.play()
+	_was_on_floor = is_on_floor()
+	_update_walk_bob(delta)
+
+func _update_walk_bob(delta: float) -> void:
+	var speed := Vector2(velocity.x, velocity.z).length()
+	var target := _camera_base
+
+	if is_on_floor() and speed > 0.1:
+		var before := floori(_step_phase / PI)
+		_step_phase += delta * PI * steps_per_second * clampf(speed / move_speed, 0.5, 1.5)
+		# One footstep each time the bounce touches down.
+		if floori(_step_phase / PI) != before and _footstep_player:
+			_footstep_player.play()
+		target += Vector3(
+			sin(_step_phase) * bob_sway,
+			absf(sin(_step_phase)) * bob_height,
+			0.0)
+	else:
+		# Finish on a touch-down so the next walk starts with a fresh step.
+		_step_phase = 0.0
+
+	camera.position = camera.position.lerp(target, clampf(delta * bob_return_speed * 2.0, 0.0, 1.0))

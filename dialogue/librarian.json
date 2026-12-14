@@ -1,0 +1,209 @@
+{
+  "character": "Librarian",
+  "first_entry": "greeting",
+  "repeat_entry": "greeting",
+  "post_child_entry": "post_child_question",
+  "post_ending_entries": {
+    "free_child": "after_free",
+    "leave": "after_leave",
+    "stay": "after_stay"
+  },
+  "post_ending_repeat_entries": {
+    "free_child": "after_free_again",
+    "leave": "after_leave_again",
+    "stay": "after_stay_again"
+  },
+  "nodes": {
+	"greeting": {
+	  "speaker": "Librarian",
+	  "text": "Hi! I'm surprised you stopped by the library on a festival day.",
+	  "choices": [
+		{
+		  "text": "Just saying hi.",
+		  "next": "good_to_see_you"
+		},
+		{
+		  "text": "I've been hearing whispers around town...",
+		  "next": "about_what"
+		}
+	  ]
+	},
+	"good_to_see_you": {
+	  "speaker": "Librarian",
+	  "text": "Good to see you then!",
+	  "end": true
+	},
+	"about_what": {
+	  "speaker": "Librarian",
+	  "text": "About what?",
+	  "next": "a_child"
+	},
+	"a_child": {
+	  "speaker": "Player",
+	  "text": "A child.",
+	  "next": "old_enough"
+	},
+	"old_enough": {
+	  "speaker": "Librarian",
+	  "text": "Oh. I suppose you're old enough then. If you want to know...",
+	  "choices": [
+		{
+		  "text": "No.",
+		  "next": "enjoy_the_festival"
+		},
+		{
+		  "text": "Yes.",
+		  "next": "find_the_child"
+		}
+	  ]
+	},
+	"enjoy_the_festival": {
+	  "speaker": "Librarian",
+	  "text": "Enjoy the festival then!",
+	  "end": true
+	},
+	"find_the_child": {
+	  "speaker": "Librarian",
+	  "text": "In that room over there. You'll find a child.",
+	  "next": "whose_child"
+	},
+	"whose_child": {
+	  "speaker": "Librarian",
+	  "text": "To be honest, we don't really know whose any more. All of ours. None of ours.",
+	  "next": "child_kept_alive"
+	},
+	"child_kept_alive": {
+	  "speaker": "Librarian",
+	  "text": "It's fed scraps—just enough to survive. Other than that, we don't engage with it.",
+	  "next": "prosperity_rests"
+	},
+	"prosperity_rests": {
+	  "speaker": "Librarian",
+	  "text": "On its captivity, all of our prosperity rests.",
+	  "next": "town_will_fall"
+	},
+	"town_will_fall": {
+	  "speaker": "Librarian",
+	  "text": "If it is ever freed, shown a kind gesture, or even spoken to, our town will fall.",
+	  "next": "not_spoken_of"
+	},
+	"not_spoken_of": {
+	  "speaker": "Librarian",
+	  "text": "So we don't speak of it often. Not at the festival, not at supper. It's better that way.",
+	  "next": "greater_good"
+	},
+	"greater_good": {
+	  "speaker": "Librarian",
+	  "text": "It must stay down there. It's for the greater good, and the good of everyone you love.",
+	  "next": "lose_paradise"
+	},
+	"lose_paradise": {
+	  "speaker": "Librarian",
+	  "text": "We will lose our small little slice of paradise.",
+	  "next": "find_a_new_child"
+	},
+	"find_a_new_child": {
+	  "speaker": "Librarian",
+	  "text": "Every few years we must find a new one. When the old, well, you know...",
+	  "next": "choice_to_make"
+	},
+	"choice_to_make": {
+	  "speaker": "Librarian",
+	  "text": "Now that you know. You have a choice to make.",
+	  "next": "visit_the_child"
+	},
+	"visit_the_child": {
+	  "speaker": "Librarian",
+	  "text": "Go visit it then. Let me know.",
+	  "end": true
+	},
+	"after_free": {
+	  "speaker": "Librarian",
+	  "text": "You let it out. Can you feel it? The whole town is going grey.",
+	  "next": "after_free_2"
+	},
+	"after_free_2": {
+	  "speaker": "Librarian",
+	  "text": "Everything we had was paid for down there. Now nobody will pay it.",
+	  "end": true
+	},
+	"after_free_again": {
+	  "speaker": "Librarian",
+	  "text": "There's nothing left to guard. Go home, child.",
+	  "end": true
+	},
+	"after_leave": {
+	  "speaker": "Librarian",
+	  "text": "So you'll walk away. Some do. I never found the courage.",
+	  "next": "after_leave_2"
+	},
+	"after_leave_2": {
+	  "speaker": "Librarian",
+	  "text": "Don't look back at the gate. It only makes it harder.",
+	  "end": true
+	},
+	"after_leave_again": {
+	  "speaker": "Librarian",
+	  "text": "Still here? The road won't wait forever.",
+	  "end": true
+	},
+	"after_stay": {
+	  "speaker": "Librarian",
+	  "text": "You've seen it, and you're staying. That's what the rest of us did too.",
+	  "next": "after_stay_2"
+	},
+	"after_stay_2": {
+	  "speaker": "Librarian",
+	  "text": "Try not to think about it too often. Go and enjoy the festival.",
+	  "end": true
+	},
+	"after_stay_again": {
+	  "speaker": "Librarian",
+	  "text": "We don't speak of it. Remember?",
+	  "end": true
+	},
+	"post_child_question": {
+	  "speaker": "Librarian",
+	  "text": "Do you have thoughts?",
+	  "choices": [
+		{
+		  "text": "It's inhuman and terrible. I'm freeing her.",
+		  "next": "free_child_response"
+		},
+		{
+		  "text": "I- I can't believe this. We can't do this!",
+		  "next": "leave_response"
+		},
+		{
+		  "text": "It's... it is just what we need to do.",
+		  "next": "stay_outcome"
+		}
+	  ]
+	},
+	"free_child_response": {
+	  "speaker": "Librarian",
+	  "text": "On all our heads be it.",
+	  "next": "free_child_outcome"
+	},
+	"free_child_outcome": {
+	  "end": true,
+	  "ending_choice": "free_child",
+	  "lock_character_dialogue": true
+	},
+	"leave_response": {
+	  "speaker": "Librarian",
+	  "text": "If you choose—you won't be the first who's left.",
+	  "next": "leave_outcome"
+	},
+	"leave_outcome": {
+	  "end": true,
+	  "ending_choice": "leave",
+	  "lock_character_dialogue": true
+	},
+	"stay_outcome": {
+	  "end": true,
+	  "ending_choice": "stay",
+	  "lock_character_dialogue": true
+	}
+  }
+}

@@ -1,0 +1,294 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://d13611vnm234x" path="res://FantasyProps/Exports/GLB/Bed_Twin1.glb" id="bed1"]
+[ext_resource type="PackedScene" uid="uid://cxx3vnxnedok0" path="res://FantasyProps/Exports/GLB/Bed_Twin2.glb" id="bed2"]
+[ext_resource type="PackedScene" uid="uid://bajpcqo712te0" path="res://FantasyProps/Exports/GLB/Nightstand_Shelf.glb" id="night"]
+[ext_resource type="PackedScene" uid="uid://b4wa6s6flrprs" path="res://FantasyProps/Exports/GLB/Bookcase_2.glb" id="bookcase"]
+[ext_resource type="PackedScene" uid="uid://w3x3rtha1ai6" path="res://FantasyProps/Exports/GLB/Chest_Wood.glb" id="chest"]
+[ext_resource type="PackedScene" uid="uid://jl52kk724fvi" path="res://FantasyProps/Exports/GLB/Chair_1.glb" id="chair"]
+[ext_resource type="PackedScene" uid="uid://fyjl8hrbm8ew" path="res://FantasyProps/Exports/GLB/Table_Large.glb" id="table"]
+[ext_resource type="PackedScene" uid="uid://b16w2ips6ck7u" path="res://FantasyProps/Exports/GLB/Cabinet.glb" id="cabinet"]
+[ext_resource type="PackedScene" uid="uid://xcdwesnywigu" path="res://FantasyProps/Exports/GLB/Shelf_Simple.glb" id="shelf"]
+[ext_resource type="PackedScene" uid="uid://cakhqo5vimmqr" path="res://FantasyProps/Exports/GLB/CandleStick.glb" id="candle"]
+[ext_resource type="PackedScene" uid="uid://c4dq1elpiboku" path="res://FantasyProps/Exports/GLB/Book_Stack_1.glb" id="books"]
+[ext_resource type="PackedScene" uid="uid://cgr0mimxwcgnt" path="res://FantasyProps/Exports/GLB/BookGroup_Small_1.glb" id="bookgroup"]
+[ext_resource type="PackedScene" uid="uid://cm3nbm63qrof0" path="res://FantasyProps/Exports/GLB/Book_5.glb" id="book"]
+[ext_resource type="PackedScene" uid="uid://c7h2wmiqclflq" path="res://FantasyProps/Exports/GLB/Stool.glb" id="stool"]
+[ext_resource type="PackedScene" uid="uid://fbrx10vjryov" path="res://addons/quaternius/medievalvillagemegakit/Wall/Floor_WoodDark.gltf" id="floor"]
+[ext_resource type="PackedScene" uid="uid://byd0v5rwwry7p" path="res://assets/characters/base_child_1.glb" id="child"]
+[ext_resource type="PackedScene" uid="uid://cjonihq11nfrd" path="res://dialogue/dialogue_trigger.tscn" id="trigger"]
+[ext_resource type="Script" path="res://rooms/bedroom/sibling.gd" id="sibscript"]
+
+[sub_resource type="StandardMaterial3D" id="RugMat"]
+albedo_color = Color(0.56, 0.36, 0.32, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="RugMesh"]
+material = SubResource("RugMat")
+size = Vector2(2.4, 1.6)
+
+[sub_resource type="BoxShape3D" id="Box_Floor"]
+size = Vector3(7.98, 0.2, 5.98)
+
+[sub_resource type="BoxShape3D" id="Box_WallBack"]
+size = Vector3(7.98, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box_WallWest"]
+size = Vector3(0.3, 3, 5.98)
+
+[sub_resource type="BoxShape3D" id="Box_WallEast"]
+size = Vector3(0.3, 3, 5.98)
+
+[sub_resource type="BoxShape3D" id="Box_WallFrontLeft"]
+size = Vector3(4.34, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box_WallFrontRight"]
+size = Vector3(2.34, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box_DoorLintel"]
+size = Vector3(1.3, 0.5, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box_PlayerBedBox"]
+size = Vector3(1.5, 0.55, 1.93)
+
+[sub_resource type="BoxShape3D" id="Box_SiblingBedBox"]
+size = Vector3(1.5, 0.55, 1.93)
+
+[sub_resource type="BoxShape3D" id="Box_NightstandBox"]
+size = Vector3(0.69, 1.2, 0.39)
+
+[sub_resource type="BoxShape3D" id="Box_ChestBox"]
+size = Vector3(1.02, 0.55, 0.61)
+
+[sub_resource type="BoxShape3D" id="Box_BookcaseBox"]
+size = Vector3(0.43, 2.5, 1.46)
+
+[sub_resource type="BoxShape3D" id="Box_DeskBox"]
+size = Vector3(0.66, 0.73, 1.42)
+
+[sub_resource type="BoxShape3D" id="Box_DresserBox"]
+size = Vector3(0.36, 1, 1.36)
+
+[sub_resource type="CylinderShape3D" id="SiblingShape"]
+height = 1.1
+radius = 0.25
+
+[sub_resource type="BoxShape3D" id="TalkZone"]
+size = Vector3(2.4, 2, 2.4)
+
+[node name="Bedroom" type="Node3D" unique_id=710007919]
+
+[node name="Floor" type="Node3D" parent="." unique_id=710015838]
+
+[node name="Ceiling" type="Node3D" parent="." unique_id=710023757]
+
+[node name="FloorTile1" parent="Floor" unique_id=710031676 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.12, -2)
+
+[node name="CeilingTile1" parent="Ceiling" unique_id=710039595 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -3, 2.97, -2)
+
+[node name="FloorTile2" parent="Floor" unique_id=710047514 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.12, 0)
+
+[node name="CeilingTile2" parent="Ceiling" unique_id=710055433 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -3, 2.97, 0)
+
+[node name="FloorTile3" parent="Floor" unique_id=710063352 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.12, 2)
+
+[node name="CeilingTile3" parent="Ceiling" unique_id=710071271 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -3, 2.97, 2)
+
+[node name="FloorTile4" parent="Floor" unique_id=710079190 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.12, -2)
+
+[node name="CeilingTile4" parent="Ceiling" unique_id=710087109 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -1, 2.97, -2)
+
+[node name="FloorTile5" parent="Floor" unique_id=710095028 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.12, 0)
+
+[node name="CeilingTile5" parent="Ceiling" unique_id=710102947 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -1, 2.97, 0)
+
+[node name="FloorTile6" parent="Floor" unique_id=710110866 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.12, 2)
+
+[node name="CeilingTile6" parent="Ceiling" unique_id=710118785 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -1, 2.97, 2)
+
+[node name="FloorTile7" parent="Floor" unique_id=710126704 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.12, -2)
+
+[node name="CeilingTile7" parent="Ceiling" unique_id=710134623 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 1, 2.97, -2)
+
+[node name="FloorTile8" parent="Floor" unique_id=710142542 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.12, 0)
+
+[node name="CeilingTile8" parent="Ceiling" unique_id=710150461 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 1, 2.97, 0)
+
+[node name="FloorTile9" parent="Floor" unique_id=710158380 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.12, 2)
+
+[node name="CeilingTile9" parent="Ceiling" unique_id=710166299 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 1, 2.97, 2)
+
+[node name="FloorTile10" parent="Floor" unique_id=710174218 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.12, -2)
+
+[node name="CeilingTile10" parent="Ceiling" unique_id=710182137 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 3, 2.97, -2)
+
+[node name="FloorTile11" parent="Floor" unique_id=710190056 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.12, 0)
+
+[node name="CeilingTile11" parent="Ceiling" unique_id=710197975 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 3, 2.97, 0)
+
+[node name="FloorTile12" parent="Floor" unique_id=710205894 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.12, 2)
+
+[node name="CeilingTile12" parent="Ceiling" unique_id=710213813 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 3, 2.97, 2)
+
+[node name="Furniture" type="Node3D" parent="." unique_id=710221732]
+
+[node name="PlayerBed" parent="Furniture" unique_id=710229651 instance=ExtResource("bed1")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.55, 0.12, -1.71)
+
+[node name="SiblingBed" parent="Furniture" unique_id=710237570 instance=ExtResource("bed2")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.12, -1.71)
+
+[node name="Nightstand" parent="Furniture" unique_id=710245489 instance=ExtResource("night")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28, 0.12, -2.47)
+
+[node name="Candle" parent="Furniture" unique_id=710253408 instance=ExtResource("candle")]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -1.2, 1.33, -2.45)
+
+[node name="Chest" parent="Furniture" unique_id=710261327 instance=ExtResource("chest")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.55, 0.12, -0.38)
+
+[node name="Bookcase" parent="Furniture" unique_id=710269246 instance=ExtResource("bookcase")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.47, 0.12, 1.35)
+
+[node name="Desk" parent="Furniture" unique_id=710277165 instance=ExtResource("table")]
+transform = Transform3D(0, 0, 0.6, 0, 0.9, 0, -0.5, 0, 0, 3.35, 0.12, 1.95)
+
+[node name="DeskBook" parent="Furniture" unique_id=710285084 instance=ExtResource("book")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 3.3, 0.88, 1.55)
+
+[node name="DeskChair" parent="Furniture" unique_id=710293003 instance=ExtResource("chair")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.65, 0.12, 1.95)
+
+[node name="Dresser" parent="Furniture" unique_id=710300922 instance=ExtResource("cabinet")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.5, 0.12, -1.5)
+
+[node name="WallShelf" parent="Furniture" unique_id=710308841 instance=ExtResource("shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.67, -2.73)
+
+[node name="ShelfBooks" parent="Furniture" unique_id=710316760 instance=ExtResource("books")]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, -0.3, 1.78, -2.53)
+
+[node name="ShelfBookGroup" parent="Furniture" unique_id=710324679 instance=ExtResource("bookgroup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.78, -2.53)
+
+[node name="Stool" parent="Furniture" unique_id=710332598 instance=ExtResource("stool")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.95, 0.12, -2.35)
+
+[node name="Rug" type="MeshInstance3D" parent="Furniture" unique_id=710340517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.126, 0.7)
+mesh = SubResource("RugMesh")
+
+[node name="RoomLight" type="OmniLight3D" parent="." unique_id=710348436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0.2)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 6.5
+
+[node name="RoomCollision" type="StaticBody3D" parent="." unique_id=710356355]
+
+[node name="Floor" type="CollisionShape3D" parent="RoomCollision" unique_id=710364274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("Box_Floor")
+
+[node name="WallBack" type="CollisionShape3D" parent="RoomCollision" unique_id=710372193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.84)
+shape = SubResource("Box_WallBack")
+
+[node name="WallWest" type="CollisionShape3D" parent="RoomCollision" unique_id=710380112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.84, 1.5, 0)
+shape = SubResource("Box_WallWest")
+
+[node name="WallEast" type="CollisionShape3D" parent="RoomCollision" unique_id=710388031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.84, 1.5, 0)
+shape = SubResource("Box_WallEast")
+
+[node name="WallFrontLeft" type="CollisionShape3D" parent="RoomCollision" unique_id=710395950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.82, 1.5, 2.84)
+shape = SubResource("Box_WallFrontLeft")
+
+[node name="WallFrontRight" type="CollisionShape3D" parent="RoomCollision" unique_id=710403869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.82, 1.5, 2.84)
+shape = SubResource("Box_WallFrontRight")
+
+[node name="DoorLintel" type="CollisionShape3D" parent="RoomCollision" unique_id=710411788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.75, 2.84)
+shape = SubResource("Box_DoorLintel")
+
+[node name="PlayerBedBox" type="CollisionShape3D" parent="RoomCollision" unique_id=710419707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.395, -1.71)
+shape = SubResource("Box_PlayerBedBox")
+
+[node name="SiblingBedBox" type="CollisionShape3D" parent="RoomCollision" unique_id=710427626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.395, -1.71)
+shape = SubResource("Box_SiblingBedBox")
+
+[node name="NightstandBox" type="CollisionShape3D" parent="RoomCollision" unique_id=710435545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28, 0.72, -2.47)
+shape = SubResource("Box_NightstandBox")
+
+[node name="ChestBox" type="CollisionShape3D" parent="RoomCollision" unique_id=710443464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.395, -0.38)
+shape = SubResource("Box_ChestBox")
+
+[node name="BookcaseBox" type="CollisionShape3D" parent="RoomCollision" unique_id=710451383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, 1.37, 1.35)
+shape = SubResource("Box_BookcaseBox")
+
+[node name="DeskBox" type="CollisionShape3D" parent="RoomCollision" unique_id=710459302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0.485, 1.95)
+shape = SubResource("Box_DeskBox")
+
+[node name="DresserBox" type="CollisionShape3D" parent="RoomCollision" unique_id=710467221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.62, -1.5)
+shape = SubResource("Box_DresserBox")
+
+[node name="WakeSpawn" type="Marker3D" parent="." unique_id=710475140]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.3, 0.12, -0.45)
+
+[node name="Sibling" type="Node3D" parent="." unique_id=710483059]
+transform = Transform3D(0.390731, 0, 0.920505, 0, 1, 0, -0.920505, 0, 0.390731, 1.25, 0.12, -0.15)
+script = ExtResource("sibscript")
+
+[node name="Model" parent="Sibling" unique_id=710490978 instance=ExtResource("child")]
+transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="Sibling" unique_id=710498897]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sibling/Body" unique_id=710506816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("SiblingShape")
+
+[node name="SiblingTalk" parent="." unique_id=710514735 instance=ExtResource("trigger")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.12, -0.15)
+dialogue_data_path = "res://dialogue/sibling.json"
+speaker = NodePath("../Sibling")
+
+[node name="CollisionShape3D" parent="SiblingTalk/trigger" index="0"]
+shape = SubResource("TalkZone")
+
+[editable path="SiblingTalk"]

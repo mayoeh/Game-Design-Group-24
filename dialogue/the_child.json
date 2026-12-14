@@ -1,0 +1,134 @@
+{
+  "character": "The Child",
+  "first_entry": "greeting",
+  "repeat_entry": "back_again",
+  "post_ending_state_key": "child_talk",
+  "post_ending_entries": {
+    "free_child": "empty_cell",
+    "leave": "after_leave",
+    "stay": "after_stay"
+  },
+  "nodes": {
+    "greeting": {
+      "speaker": "Player",
+      "text": "(The smell reaches you before your eyes adjust. There's a child in the corner, sitting in the dirt. It flinches away from the light.)",
+      "style": "thought",
+      "next": "child_speaks"
+    },
+    "child_speaks": {
+      "speaker": "The Child",
+      "text": "...Are you going to let me out? I'll be good. I promise I'll be good.",
+      "next": "player_knows"
+    },
+    "player_knows": {
+      "speaker": "Player",
+      "text": "(Annie. Your sister. The baker, the farmer, the mayor. Every happy thing in Omelas rests on this room.)",
+      "style": "thought",
+      "next": "the_choice"
+    },
+    "back_again": {
+      "speaker": "The Child",
+      "text": "You came back. ...I'll be good.",
+      "next": "the_choice"
+    },
+    "the_choice": {
+      "speaker": "Player",
+      "text": "(What do you do?)",
+      "style": "thought",
+      "choices": [
+        { "text": "Open the door.", "next": "free_1" },
+        { "text": "Turn around. Leave Omelas.", "next": "leave_1" },
+        { "text": "Close the door. Go back to the festival.", "next": "stay_1" },
+        { "text": "I... need a minute.", "next": "not_yet" }
+      ]
+    },
+    "not_yet": {
+      "speaker": "Player",
+      "text": "(You step back. It doesn't watch you go. It's used to people going.)",
+      "style": "thought",
+      "complete_first_conversation": true,
+      "end": true
+    },
+
+    "free_1": {
+      "speaker": "Player",
+      "text": "(The bolt is stiff. It hasn't been opened in a long time. Somewhere above you, the music stops.)",
+      "style": "thought",
+      "next": "free_2"
+    },
+    "free_2": {
+      "speaker": "The Child",
+      "text": "...Outside?",
+      "next": "free_3"
+    },
+    "free_3": {
+      "speaker": "Player",
+      "text": "Yes. Go. Don't look back.",
+      "next": "free_4"
+    },
+    "free_4": {
+      "speaker": "Player",
+      "text": "(It stares at you for a long moment. Then it runs, past you and up the stairs, faster than you'd think it could.)",
+      "style": "thought",
+      "ending_choice": "free_child",
+      "end": true
+    },
+
+    "leave_1": {
+      "speaker": "The Child",
+      "text": "...Are you going? Everyone goes.",
+      "next": "leave_2"
+    },
+    "leave_2": {
+      "speaker": "Player",
+      "text": "(You can't open the door. You can't stay and be happy above it either. There's only one other way.)",
+      "style": "thought",
+      "next": "leave_3"
+    },
+    "leave_3": {
+      "speaker": "Player",
+      "text": "(You'll need your things. And you'll need to say goodbye.)",
+      "style": "thought",
+      "ending_choice": "leave",
+      "end": true
+    },
+
+    "stay_1": {
+      "speaker": "Player",
+      "text": "(You close the door. The bolt slides home. It sounds so ordinary.)",
+      "style": "thought",
+      "next": "stay_2"
+    },
+    "stay_2": {
+      "speaker": "The Child",
+      "text": "...I'll be good...",
+      "next": "stay_3"
+    },
+    "stay_3": {
+      "speaker": "Player",
+      "text": "(Upstairs, someone is laughing. You go up and join them.)",
+      "style": "thought",
+      "ending_choice": "stay",
+      "end": true
+    },
+
+    "empty_cell": {
+      "speaker": "Player",
+      "text": "(The cell is empty. The door hangs open. It smells of dirt and nothing else now.)",
+      "style": "thought",
+      "end": true
+    },
+    "after_leave": {
+      "speaker": "Player",
+      "text": "(It doesn't look up. You can't do anything more for it here.)",
+      "style": "thought",
+      "end": true
+    },
+    "after_stay": {
+      "speaker": "Player",
+      "text": "(You can't make yourself look at it. You go back up the stairs.)",
+      "style": "thought",
+      "end": true
+    }
+  }
+}

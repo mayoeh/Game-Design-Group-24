@@ -1,0 +1,313 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="PackedScene" path="res://library/full/LibraryFull.gltf" id="1_full"]
+[ext_resource type="PackedScene" path="res://library/library_extras.glb" id="2_extras"]
+[ext_resource type="PackedScene" path="res://addons/quaternius/medievalvillagemegakit/Wall/Wall_UnevenBrick_Straight.gltf" id="3_wallstone"]
+[ext_resource type="PackedScene" path="res://library/the_kid_sitting.tscn" id="4_kid"]
+[ext_resource type="PackedScene" path="res://addons/quaternius/medievalvillagemegakit/Window-Door/Door_1_Round.gltf" id="5_door"]
+[ext_resource type="Script" path="res://library/library_lock.gd" id="6_lock"]
+[ext_resource type="Script" path="res://library/library_collision.gd" id="7_autocol"]
+[ext_resource type="Script" path="res://library/dungeon_gate.gd" id="8_gate"]
+[ext_resource type="Script" path="res://library/librarian.gd" id="9_librarian"]
+[ext_resource type="Script" path="res://library/cell_view.gd" id="12_cellview"]
+[ext_resource type="PackedScene" path="res://assets/characters/teacher_male_1.glb" id="10_teacher"]
+[ext_resource type="PackedScene" path="res://dialogue/dialogue_trigger.tscn" id="11_trigger"]
+
+[sub_resource type="BoxShape3D" id="Box_0"]
+size = Vector3(8, 0.15, 10.66)
+
+[sub_resource type="BoxShape3D" id="Box_1"]
+size = Vector3(5.603, 0.15, 1.77)
+
+[sub_resource type="BoxShape3D" id="Box_2"]
+size = Vector3(2.35, 1.33, 1.77)
+
+[sub_resource type="BoxShape3D" id="Box_3"]
+size = Vector3(5.611, 0.15, 1.77)
+
+[sub_resource type="BoxShape3D" id="Box_4"]
+size = Vector3(2.36, 1.33, 1.77)
+
+[sub_resource type="BoxShape3D" id="Box_5"]
+size = Vector3(6.829, 0.15, 1.99)
+
+[sub_resource type="BoxShape3D" id="Box_6"]
+size = Vector3(0.32, 2.73, 1.5)
+
+[sub_resource type="BoxShape3D" id="Box_7"]
+size = Vector3(1.3, 1.08, 1.3)
+
+[sub_resource type="BoxShape3D" id="Box_lock"]
+size = Vector3(5.8, 3.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box_porchzone"]
+size = Vector3(7, 2.4, 2.8)
+
+[sub_resource type="BoxShape3D" id="Box_gate"]
+size = Vector3(0.5, 2.6, 1.7)
+
+[sub_resource type="BoxShape3D" id="Box_gatezone"]
+size = Vector3(1.4, 2.2, 2.2)
+
+[node name="Library" type="Node3D"]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="LibraryFull" parent="Models" instance=ExtResource("1_full")]
+
+[node name="Extras" parent="Models" instance=ExtResource("2_extras")]
+
+[node name="Skirt" type="Node3D" parent="Models"]
+
+[node name="Skirt_Wall_UnevenBrick_Straight_032" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -30.746, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_040" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -31.532, -2.18, -150.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_038" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -31.532, -2.18, -148.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_036" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -31.532, -2.18, -146.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_034" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -31.532, -2.18, -144.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_031" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -30.746, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_030" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28.793, -2.18, -151.72)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_029" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28.793, -2.18, -143.92)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_028" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26.793, -2.18, -151.72)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_027" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26.793, -2.18, -143.92)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_015" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_016" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.809, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_017" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -20.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_018" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -20.809, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_019" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -22.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_020" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -22.809, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_021" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -24.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_022" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -24.809, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_007" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_039" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -9.816, -2.18, -150.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_037" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -9.816, -2.18, -148.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_035" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -9.816, -2.18, -146.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_033" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -9.816, -2.18, -144.939)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_008" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.809, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_009" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_010" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.809, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_011" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_012" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.809, -2.18, -151.746)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_013" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.809, -2.18, -143.946)
+
+[node name="Skirt_Wall_UnevenBrick_Straight_014" parent="Models/Skirt" instance=ExtResource("3_wallstone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.809, -2.18, -151.746)
+
+[node name="AutoCollision" type="Node" parent="."]
+script = ExtResource("7_autocol")
+
+[node name="Kid" type="Node3D" parent="."]
+
+[node name="TheKid" parent="Kid" instance=ExtResource("4_kid")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -14.8, 0.97, -147.9)
+
+[node name="Librarian" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.4, 4.07, -146.3)
+
+[node name="Model" parent="Librarian" instance=ExtResource("10_teacher")]
+transform = Transform3D(1.1328e-16, 0, -1.85, 0, 1.85, 0, 1.85, 0, 1.1328e-16, 0, 0, 0)
+script = ExtResource("9_librarian")
+
+[node name="LibrarianTalk" parent="Librarian" instance=ExtResource("11_trigger")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+dialogue_data_path = "res://dialogue/librarian.json"
+
+[node name="CellView" type="Node3D" parent="."]
+script = ExtResource("12_cellview")
+
+[node name="Camera3D" type="Camera3D" parent="CellView"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.1, 2.9, -146.4)
+fov = 70.0
+
+[node name="DungeonGate" type="Node3D" parent="."]
+script = ExtResource("8_gate")
+
+[node name="Blocker" type="StaticBody3D" parent="DungeonGate"]
+
+[node name="Shape" type="CollisionShape3D" parent="DungeonGate/Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.7, 5.37, -147.9)
+shape = SubResource("Box_gate")
+
+[node name="NoteZone" type="Area3D" parent="DungeonGate"]
+
+[node name="Shape" type="CollisionShape3D" parent="DungeonGate/NoteZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.9, 5.2, -147.9)
+shape = SubResource("Box_gatezone")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="BasementDarkness" type="ReflectionProbe" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 2.0, -147.95)
+update_mode = 0
+intensity = 0.25
+blend_distance = 0.05
+size = Vector3(22.2, 4.0, 8.2)
+interior = true
+ambient_mode = 2
+ambient_color = Color(0.03, 0.03, 0.035, 1)
+ambient_color_energy = 1.0
+
+[node name="DungeonLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 3.3, -146.6)
+light_color = Color(0.9, 0.9, 0.9, 1)
+light_energy = 0.16
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="CorridorLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5, 3.3, -147.9)
+light_color = Color(0.9, 0.9, 0.9, 1)
+light_energy = 0.1
+shadow_enabled = true
+omni_range = 5.0
+
+[node name="GroundLightWest" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 6.6, -148)
+light_color = Color(0.9, 0.9, 0.9, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="GroundLightEast" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6.6, -148)
+light_color = Color(0.9, 0.9, 0.9, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="UpperLightWest" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 9.6, -148)
+light_color = Color(0.9, 0.9, 0.9, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 9.0
+
+[node name="UpperLightMid" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 9.6, -148)
+light_color = Color(0.9, 0.9, 0.9, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 9.0
+
+[node name="UpperLightEast" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 9.6, -148)
+light_color = Color(0.9, 0.9, 0.9, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 9.0
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="EntranceRamp" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, -0.89611, 0.443832, 0, -0.443832, -0.89611, -17.9, 1.63779, -139.208)
+shape = SubResource("Box_0")
+
+[node name="StairUpEastRamp" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(0.838851, -0.544361, 0, 0.544361, 0.838851, 0, 0, 0, 1, -13.5092, 5.53209, -150.685)
+shape = SubResource("Box_1")
+
+[node name="StairUpEastUnder" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.375, 4.735, -150.685)
+shape = SubResource("Box_2")
+
+[node name="StairUpWestRamp" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(-0.839379, -0.543547, 0, 0.543547, -0.839379, 0, 0, 0, 1, -21.5958, 5.53205, -150.685)
+shape = SubResource("Box_3")
+
+[node name="StairUpWestUnder" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.73, 4.735, -150.685)
+shape = SubResource("Box_4")
+
+[node name="BasementStairRamp" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(0.893253, 0.449555, 0, -0.449555, 0.893253, 0, 0, 0, 1, -26.8837, 2.46801, -147.945)
+shape = SubResource("Box_5")
+
+[node name="DungeonDoorLeaf" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.76, 2.335, -147.95)
+shape = SubResource("Box_6")
+
+[node name="TheKid" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 1.51, -147.9)
+shape = SubResource("Box_7")
+
+[node name="EntranceLock" type="Node3D" parent="."]
+script = ExtResource("6_lock")
+
+[node name="Doors" type="Node3D" parent="EntranceLock"]
+
+[node name="FrontDoor1" parent="EntranceLock/Doors" instance=ExtResource("5_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.36, 4.06, -144)
+
+[node name="FrontDoor2" parent="EntranceLock/Doors" instance=ExtResource("5_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.36, 4.06, -144)
+
+[node name="FrontDoor3" parent="EntranceLock/Doors" instance=ExtResource("5_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.36, 4.06, -144)
+
+[node name="Blocker" type="StaticBody3D" parent="EntranceLock"]
+
+[node name="Shape" type="CollisionShape3D" parent="EntranceLock/Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, 5.6, -144)
+shape = SubResource("Box_lock")
+
+[node name="PorchZone" type="Area3D" parent="EntranceLock"]
+
+[node name="Shape" type="CollisionShape3D" parent="EntranceLock/PorchZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 5.2, -142.6)
+shape = SubResource("Box_porchzone")

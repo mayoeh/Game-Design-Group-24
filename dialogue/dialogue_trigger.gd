@@ -11,10 +11,30 @@ extends Node3D
 @export var character_flag: int = 0
 @export var first_conversation_complete: bool = false
 
+# change by alyssa (in case of bugs for rollback)
+@export var auto_start_on_load: bool = false
+@export var flower_minigame_manager: Node
+var _flowers_collected: int = 0
+var _total_flowers: int = 0
+var _game_over_entry: String = "game_over_check"
+# end of change
+
 var _dialogue_ui
 var _nodes: Dictionary = {}
 var _first_entry: String = "greeting"
 var _repeat_entry: String = "repeat_check"
+var _post_ending_entry: String = ""
+var _post_ending_repeat_entry: String = ""
+var _post_ending_outcomes: Array = []
+var _post_ending_state_key: String = ""
+var _post_ending_agreed: bool = false
+var _post_ending_locked: bool = false
+# Ending choices (Endings autoload): a different conversation per outcome, e.g.
+#   "post_ending_entries": {"free_child": "free_greeting"},
+#   "post_ending_repeat_entries": {"free_child": "free_repeat"}
+var _post_ending_entries: Dictionary = {}
+var _post_ending_repeat_entries: Dictionary = {}
+var _outcome_talk: String = ""
 var _current_node_id: String = ""
 var _current_node: Dictionary = {}
 var _dialogue_active: bool = false
@@ -37,17 +57,77 @@ func _ready() -> void:
 		_dialogue_ui.visible = false
 	if dialogue_data_path != "":
 		_load_dialogue_graph()
+	# change by alyssa
+	if flower_minigame_manager:
+		flower_minigame_manager.game_finished.connect(
+		_on_flower_minigame_finished
+	)
+	if auto_start_on_load:
+		call_deferred("start_opening_dialogue")
+	# end of change
 
+# change by alyssa
+func _on_flower_minigame_finished(count: int):
+	_flowers_collected = count
+	_total_flowers = flower_minigame_manager.get_total_flowers()
+	
+	# Start Annie's ending dialogue
+	start_game_over_dialogue()
+
+func start_game_over_dialogue():
+	if _dialogue_ui == null:
+		push_warning("No dialogue_ui node was found.")
+		return
+	
+	_dialogue_active = true
+	_playing_first_conversation = false
+	_using_legacy = false
+	
+	_previous_mouse_mode = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	if is_instance_valid(player):
+		_player_was_physics_processing = player.is_physics_processing()
+		player.set_physics_process(false)
+	
+	_show_graph_node(_game_over_entry)
+	
+func start_opening_dialogue():
+	if _dialogue_active:
+		return
+	if _dialogue_ui == null:
+		push_warning("No dialogue_ui node was found.")
+		return
+	
+	_dialogue_active = true
+	_playing_first_conversation = false
+	_using_legacy = false
+	
+	_previous_mouse_mode = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	if is_instance_valid(player):
+		_player_was_physics_processing = player.is_physics_processing()
+		player.set_physics_process(false)
+	
+	_dialogue_ui.show_opening_background()
+	_show_graph_node(_first_entry)
+# end of change
 
 func start_dialogue(body: Node3D) -> void:
 	if _dialogue_active or body != player:
+		return
+	var use_post_ending := _should_use_post_ending_dialogue()
+	if use_post_ending:
+		_load_post_ending_progress()
+	if use_post_ending and _post_ending_locked:
 		return
 	if _dialogue_ui == null:
 		push_warning("No dialogue_ui node was found in the current scene.")
 		return
 
 	_dialogue_active = true
-	_playing_first_conversation = not first_conversation_complete
+	_playing_first_conversation = not first_conversation_complete and not use_post_ending
 	_previous_mouse_mode = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if is_instance_valid(player):
@@ -56,7 +136,14 @@ func start_dialogue(body: Node3D) -> void:
 
 	if not _nodes.is_empty():
 		_using_legacy = false
-		_current_node_id = _first_entry if _playing_first_conversation else _repeat_entry
+		var outcome_entry := _outcome_entry()
+		if outcome_entry != "":
+			_outcome_talk = _current_outcome()
+			_current_node_id = outcome_entry
+		elif use_post_ending:
+			_current_node_id = _post_ending_repeat_entry if _post_ending_agreed else _post_ending_entry
+		else:
+			_current_node_id = _first_entry if _playing_first_conversation else _repeat_entry
 		_show_graph_node(_current_node_id)
 	else:
 		_using_legacy = true
@@ -67,9 +154,13 @@ func start_dialogue(body: Node3D) -> void:
 func end_dialogue() -> void:
 	if _playing_first_conversation:
 		first_conversation_complete = true
+	if _outcome_talk != "":
+		_set_state_flag(_outcome_talked_key(_outcome_talk))
+		_outcome_talk = ""
 	_dialogue_active = false
 	if _dialogue_ui:
 		_dialogue_ui.visible = false
+		_dialogue_ui.hide_opening_background()
 	if is_instance_valid(player):
 		player.set_physics_process(_player_was_physics_processing)
 	Input.set_mouse_mode(_previous_mouse_mode)
@@ -86,6 +177,86 @@ func _load_dialogue_graph() -> void:
 	_nodes = parsed["nodes"]
 	_first_entry = str(parsed.get("first_entry", "greeting"))
 	_repeat_entry = str(parsed.get("repeat_entry", "repeat_check"))
+	_post_ending_entry = str(parsed.get("post_ending_entry", ""))
+	_post_ending_repeat_entry = str(parsed.get("post_ending_repeat_entry", ""))
+	_post_ending_outcomes = parsed.get("post_ending_outcomes", [])
+	_post_ending_state_key = str(parsed.get("post_ending_state_key", ""))
+	_post_ending_entries = parsed.get("post_ending_entries", {})
+	_post_ending_repeat_entries = parsed.get("post_ending_repeat_entries", {})
+	# change by alyssa
+	_game_over_entry = str(parsed.get("game_over_entry", "game_over_check"))
+	# end of change
+
+
+func _should_use_post_ending_dialogue() -> bool:
+	if _outcome_entry() != "":
+		return true
+	if _post_ending_entry == "" or _post_ending_outcomes.is_empty():
+		return false
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state == null:
+		return false
+	return _post_ending_outcomes.has(str(omelas_state.get("ending_choice")))
+
+
+func _load_post_ending_progress() -> void:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state == null or _post_ending_state_key == "":
+		return
+	_post_ending_agreed = bool(omelas_state.get_dialogue_flag(_post_ending_state_key + "_agreed"))
+	_post_ending_locked = bool(omelas_state.get_dialogue_flag(_post_ending_state_key + "_locked"))
+
+
+func _save_post_ending_flag(suffix: String) -> void:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state != null and _post_ending_state_key != "":
+		omelas_state.set_dialogue_flag(_post_ending_state_key + suffix)
+
+
+# --- Ending choices -------------------------------------------------------------------------
+
+func _current_outcome() -> String:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	return str(omelas_state.get("ending_choice")) if omelas_state else ""
+
+
+func _outcome_talked_key(outcome: String) -> String:
+	var key := _post_ending_state_key if _post_ending_state_key != "" else dialogue_data_path.get_file()
+	return "%s_%s_talked" % [key, outcome]
+
+
+func _outcome_entry() -> String:
+	var outcome := _current_outcome()
+	if not _post_ending_entries.has(outcome):
+		return ""
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if _post_ending_repeat_entries.has(outcome) and omelas_state \
+			and omelas_state.get_dialogue_flag(_outcome_talked_key(outcome)):
+		return str(_post_ending_repeat_entries[outcome])
+	return str(_post_ending_entries[outcome])
+
+
+func _set_state_flag(flag_name: String) -> void:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state:
+		omelas_state.set_dialogue_flag(flag_name)
+
+
+## Keys on a dialogue node that reach the Endings autoload:
+##   "ending_choice": "free_child" | "leave" | "stay",  "do": "<action>",  "recruit": "<name>"
+func _apply_ending_keys(node: Dictionary) -> void:
+	var endings := get_node_or_null("/root/Endings")
+	if node.has("ending_choice"):
+		if endings:
+			endings.choose(str(node["ending_choice"]))
+		else:
+			var omelas_state := get_node_or_null("/root/OmelasState")
+			if omelas_state:
+				omelas_state.set_ending_choice(str(node["ending_choice"]))
+	if node.has("recruit") and endings:
+		endings.recruit(str(node["recruit"]), self)
+	if node.has("do") and endings:
+		endings.do_action(str(node["do"]), self)
 
 
 func _show_graph_node(node_id: String) -> void:
@@ -98,6 +269,9 @@ func _show_graph_node(node_id: String) -> void:
 			return
 		_current_node_id = node_id
 		_current_node = _nodes[node_id]
+		if _current_node.get("lock_post_ending", false):
+			_post_ending_locked = true
+			_save_post_ending_flag("_locked")
 
 		if _current_node.has("branches"):
 			var branch_target := _resolve_branch(_current_node["branches"])
@@ -107,12 +281,29 @@ func _show_graph_node(node_id: String) -> void:
 				return
 			node_id = branch_target
 			continue
+		
+		# change by alyssa
+		character_flag += int(_current_node.get("flag_delta", 0))
+		# end of change
+		_apply_ending_keys(_current_node)
 
 		if _current_node.get("complete_first_conversation", false):
 			first_conversation_complete = true
+		#if _current_node.get("end", false) and not _current_node.has("text"):
+			#end_dialogue()  # updated (kept in case of issues)
+			#return
+		#change by alyssa
+		#check for an action node
+		if _current_node.has("action"):
+			var action = str(_current_node["action"])
+			if _current_node.get("end", false):
+				end_dialogue()
+			_run_dialogue_action(action)
+			return
 		if _current_node.get("end", false) and not _current_node.has("text"):
 			end_dialogue()
 			return
+		#end of change
 
 		_dialogue_ui.visible = true
 		_dialogue_ui.show_line(
@@ -127,16 +318,32 @@ func _show_graph_node(node_id: String) -> void:
 	push_warning("Dialogue graph followed too many automatic branches.")
 	end_dialogue()
 
+#change by alyssa
+func _run_dialogue_action(action: String):
+	match action:
+		"start_flower_minigame":
+			if flower_minigame_manager:
+				flower_minigame_manager.start_minigame()
+			else:
+				push_warning("flower minigame manager not assigned")
+#end of change
+
 
 func _resolve_branch(branches: Array) -> String:
 	for branch in branches:
 		if _condition_matches(str(branch.get("when", ""))):
+			var chance := clampf(float(branch.get("chance", 1.0)), 0.0, 1.0)
+			if chance < 1.0 and randf() >= chance:
+				continue
 			return str(branch.get("next", ""))
 	return ""
 
 
 func _condition_matches(condition: String) -> bool:
 	var normalized := condition.replace(" ", "")
+	if normalized.begins_with("endings:"):
+		var endings := get_node_or_null("/root/Endings")
+		return endings != null and endings.check(normalized.trim_prefix("endings:"))
 	if normalized == "character_flag>0":
 		return character_flag > 0
 	if normalized == "character_flag<1":
@@ -147,6 +354,12 @@ func _condition_matches(condition: String) -> bool:
 		return character_flag < 0
 	if normalized == "character_flag<=0":
 		return character_flag <= 0
+	# change by alyssa
+	if normalized == "flowers_collected_more_than_half":
+		return _flowers_collected > _total_flowers / 2.0
+	if normalized == "flowers_collected_half_or_less":
+		return _flowers_collected <= _total_flowers / 2.0
+	# end of change
 	return false
 
 
@@ -154,6 +367,9 @@ func _on_choice_selected(choice: Dictionary) -> void:
 	if not _dialogue_active:
 		return
 	character_flag += int(choice.get("flag_delta", 0))
+	if choice.get("mark_post_ending_agreed", false):
+		_post_ending_agreed = true
+		_save_post_ending_flag("_agreed")
 	var next_id := str(choice.get("next", ""))
 	if next_id == "":
 		end_dialogue()

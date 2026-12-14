@@ -1,0 +1,162 @@
+newmtl Lib_2f2d74502f
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/lib_2f2d74502f.png
+
+newmtl Lib_eb9c8f1943
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/lib_eb9c8f1943.png
+
+newmtl Lib_d4fd658c64
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/lib_d4fd658c64.png
+
+newmtl Lib_14b8edd34c
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/lib_14b8edd34c.png
+
+newmtl Plain_a3a2a5
+Ka 0 0 0
+Kd 0.6392 0.6353 0.6471
+Ks 0 0 0
+d 1.000
+illum 1
+
+newmtl Lib_afd7b11f5c
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/lib_afd7b11f5c.png
+
+newmtl Lib_067d0f64b0
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/lib_067d0f64b0.png
+
+newmtl LibDoorWood_292929
+Ka 0 0 0
+Kd 0.1608 0.1608 0.1608
+Ks 0 0 0
+d 1.000
+illum 1
+
+newmtl LibSoffit_4c4c4c
+Ka 0 0 0
+Kd 0.2980 0.2980 0.2980
+Ks 0 0 0
+d 1.000
+illum 1
+
+newmtl LibStone_6b6b6b
+Ka 0 0 0
+Kd 0.4196 0.4196 0.4196
+Ks 0 0 0
+d 1.000
+illum 1
+
+newmtl MI_UnevenBrick
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_UnevenBrick_BaseColor.png
+
+newmtl MI_WoodTrim
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_WoodTrim_BaseColor.png
+
+newmtl MI_Plaster
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_Plaster_BaseColor.png
+
+newmtl MI_Brick
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_Brick_BaseColor.png
+
+newmtl MI_WoodTrim_Wear
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_WoodTrim_BaseColor.png
+
+newmtl MI_WindowGlass_cccccc
+Ka 0 0 0
+Kd 0.8000 0.8000 0.8000
+Ks 0 0 0
+d 0.094
+illum 1
+
+newmtl MI_RockTrim
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_RockTrim_BaseColor.png
+
+newmtl MI_RoundTiles
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_RoundTiles_BaseColor.png
+
+newmtl MI_Trim_Furniture
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_Trim_Furniture_BaseColor.png
+
+newmtl MI_Trim_Metal
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_Trim_Metal_BaseColor.png
+
+newmtl MI_Trim_Props_Vertex
+Ka 0 0 0
+Kd 1.0000 1.0000 1.0000
+Ks 0 0 0
+d 1.000
+illum 1
+map_Kd textures/T_Trim_Props_BaseColor.png
