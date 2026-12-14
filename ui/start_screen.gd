@@ -17,10 +17,11 @@ const Credits := preload("res://ui/credits_data.gd")
 @export var orbit_height := 30.0
 @export var orbit_seconds := 260.0     ## one full turn around the town
 @export var start_angle_degrees := 35.0
-## The town is bright and hazy: the title camera gets its own copy of the town's Environment,
-## with less fog and lower brightness, so the menu text reads clearly without any box behind
-## it (darker still on the credits page). The game itself is untouched.
-@export var menu_exposure := 0.62
+## The title camera gets its own copy of the town's Environment with less haze, so the town
+## looks bright and colourful behind the menu (the outlined text stays readable on its own).
+## The credits page is darker so the long text reads easily. The game itself is untouched.
+@export var menu_exposure := 1.0
+@export var menu_saturation := 1.15   ## a little extra colour behind the title
 @export var credits_exposure := 0.4
 @export var title_fog_density := 0.004
 
@@ -66,6 +67,7 @@ func _load_town() -> void:
 		_title_env = world_env[0].environment.duplicate()
 		_title_env.adjustment_enabled = true
 		_title_env.adjustment_brightness = credits_exposure if _credits.visible else menu_exposure
+		_title_env.adjustment_saturation = menu_saturation
 		_title_env.volumetric_fog_density = minf(_title_env.volumetric_fog_density, title_fog_density)
 		_camera.environment = _title_env
 	add_child(_camera)

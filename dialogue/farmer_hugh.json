@@ -65,10 +65,24 @@
 		  "next": "repeat_unfriendly"
 		},
 		{
+		  "when": "!progress:maze",
+		  "next": "repeat_waiting"
+		},
+		{
 		  "when": "character_flag > 0",
 		  "next": "repeat_thanks"
 		}
 	  ]
+	},
+	"repeat_waiting": {
+	  "speaker": "Farmer Hugh",
+	  "text": "Any sign of her yet? She went in this morning to admire the hedges and never came back out.",
+	  "next": "repeat_waiting_tip"
+	},
+	"repeat_waiting_tip": {
+	  "speaker": "Farmer Hugh",
+	  "text": "My pa always said keep one hand on the wall and you'll get anywhere. Never worked for me, mind you.",
+	  "end": true
 	},
 	"repeat_unfriendly": {
 	  "speaker": "Farmer Hugh",

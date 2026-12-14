@@ -176,10 +176,12 @@ volumetric_fog_sky_affect = 0.765
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3gysh"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3gysh"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_annie"]
+radius = 0.3
+height = 1.35
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jjhhy"]
-size = Vector3(2.5009766, 1, 2.4326172)
+size = Vector3(3, 1.5, 3)
 
 [node name="Node3D" type="Node3D" unique_id=454291549]
 
@@ -3207,8 +3209,8 @@ transform = Transform3D(0.46992204, 0, 1.5503464, 0, 1.6200002, 0, -1.5503464, 0
 script = ExtResource("140_relaxarms")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Annie" unique_id=843672114]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1825008, 2.9765205, -0.9714565)
-shape = SubResource("BoxShape3D_3gysh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 2.81, -4.54)
+shape = SubResource("CapsuleShape3D_annie")
 
 [node name="InteractionArea" type="Area3D" parent="Annie" unique_id=90026448 node_paths=PackedStringArray("flower_minigame_manager")]
 script = ExtResource("130_omdqa")
@@ -3216,7 +3218,7 @@ dialogue_data_path = "res://dialogue/annie.json"
 flower_minigame_manager = NodePath("../../FlowerMinigame/MinigameManager")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Annie/InteractionArea" unique_id=934951968]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.473158, 2.7529883, -1.9367771)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 2.75, -4.54)
 shape = SubResource("BoxShape3D_jjhhy")
 
 [node name="OpeningDialogue" type="Node3D" parent="." unique_id=1544098104 node_paths=PackedStringArray("player")]

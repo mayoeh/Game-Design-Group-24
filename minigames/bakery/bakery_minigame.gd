@@ -148,6 +148,7 @@ var _brief_button: Button
 var _brief_pages: Array = []
 var _brief_index := 0
 var _brief_then: Callable
+var _brief_last_button := "Start"
 var _step_label: Label
 var _hint_label: Label
 var _timer_bar: ProgressBar
@@ -281,8 +282,9 @@ func _begin_run() -> void:
 
 ## The Baker explains the next step in a dialogue box. Nothing is timed until the player
 ## clicks Start on the last page.
-func _brief(title: String, pages: Array, then: Callable) -> void:
+func _brief(title: String, pages: Array, then: Callable, last_button := "Start") -> void:
 	step = Step.BRIEF
+	_brief_last_button = last_button
 	_set_step(title, "")
 	_top.visible = false
 	_speech.visible = false
@@ -298,7 +300,7 @@ func _brief(title: String, pages: Array, then: Callable) -> void:
 func _show_brief_page() -> void:
 	_brief_text.text = UIStyle.italicise_actions(str(_brief_pages[_brief_index]))
 	var last := _brief_index >= _brief_pages.size() - 1
-	_brief_button.text = "Start" if last else "Next"
+	_brief_button.text = _brief_last_button if last else "Next"
 	if last:
 		UIStyle.make_accent(_brief_button)
 	else:
@@ -403,8 +405,13 @@ func _win() -> void:
 	_run_id += 1
 	step = Step.RESULT
 	_success = true
-	_say("Golden as the festival bells! Every table in the city will have a slice. Thank you, little one.")
-	_show_result("Festival bread baked!", "%s is proud of you." % baker_name, true)
+	# The Baker says well done in a dialogue box; its Finish button ends the minigame.
+	_timer_bar.visible = false
+	_meter.visible = false
+	_brief("Festival bread baked!", [
+		"Good job, little one! Golden as the festival bells.",
+		"Every table in the city will have a slice, and it's all thanks to you.",
+	], finish, "Finish")
 
 
 func _show_result(title: String, text: String, won: bool) -> void:

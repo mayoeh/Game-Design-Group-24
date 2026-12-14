@@ -83,10 +83,27 @@ func is_player_busy() -> bool:
 	return false
 
 
+## Once you've spoken to the librarian the task list goes away for good (this run).
+const LIBRARIAN_TALK := ^"Library/Librarian/LibrarianTalk"
+var _talked_scene: Node = null   # the scene in which the librarian was talked to
+
+
+func _librarian_talked(scene: Node) -> bool:
+	if _talked_scene == scene:
+		return true
+	var talk := scene.get_node_or_null(LIBRARIAN_TALK)
+	if talk and bool(talk.get("_dialogue_active")):
+		_talked_scene = scene
+		return true
+	return false
+
+
 func _should_show() -> bool:
 	if on_title or not _blockers.is_empty():
 		return false
 	var scene := get_tree().current_scene
+	if scene and _librarian_talked(scene):
+		return false
 	if scene == null or scene.get_node_or_null("Player") == null:
 		return false
 	if not get_tree().get_nodes_in_group("hides_task_hud").is_empty():

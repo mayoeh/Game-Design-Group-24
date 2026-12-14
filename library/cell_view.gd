@@ -12,6 +12,7 @@ extends Node3D
 @onready var _camera: Camera3D = $Camera3D
 
 var _previous_camera: Camera3D
+var _hidden_hud: CanvasLayer   # the player's crosshair, hidden while we look through this camera
 var _door_opened := false
 
 
@@ -29,10 +30,25 @@ func _process(_delta: float) -> void:
 	if talking and not _camera.current:
 		_previous_camera = get_viewport().get_camera_3d()
 		_camera.make_current()
+		_set_crosshair(false)
 	elif not talking and _camera.current:
 		_camera.clear_current(false)
 		if is_instance_valid(_previous_camera):
 			_previous_camera.make_current()
+		_set_crosshair(true)
+
+
+## The "+" sits right over the child in this view, so hide it while the cell camera is on.
+func _set_crosshair(show: bool) -> void:
+	if not show:
+		var player := get_tree().get_first_node_in_group("player")
+		var hud := player.get_node_or_null("InteractionUI") as CanvasLayer if player else null
+		if hud and hud.visible:
+			hud.visible = false
+			_hidden_hud = hud
+	elif is_instance_valid(_hidden_hud):
+		_hidden_hud.visible = true
+		_hidden_hud = null
 
 
 func _on_choice(choice: String) -> void:
