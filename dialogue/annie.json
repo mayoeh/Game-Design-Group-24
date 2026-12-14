@@ -3,6 +3,10 @@
   "first_entry": "greeting",
   "repeat_entry": "repeat_check",
   "game_over_entry": "game_over_check",
+  "post_ending_entry": "post_ending_greeting",
+  "post_ending_repeat_entry": "post_ending_repeat_agreed",
+  "post_ending_outcomes": ["leave", "stay"],
+  "post_ending_state_key": "annie_ending_talk",
   "nodes": {
 	"greeting": {
 	  "speaker": "Annie",
@@ -97,7 +101,7 @@
 	},
 	"rude_again_warning": {
 	  "speaker": "Annie",
-	  "text": "You better not ask me for a flower crown later, rude kids don’t get prizes!",
+	  "text": "You better not ask me for a flower crown later, 'cause you won't be getting one!",
 	  "next": "first_conversation_end"
 	},
 	"confusion": {
@@ -161,6 +165,102 @@
 	  "speaker": "Annie",
 	  "text": "Oh. Hey.",
 	  "end": true
+	},
+	"post_ending_greeting": {
+	  "speaker": "Annie",
+	  "text": "Hey... I guess you know now, huh?",
+	  "next": "annie_knew_truth"
+	},
+	"annie_knew_truth": {
+	  "speaker": "Player",
+	  "text": "You knew about the girl this whole time?",
+	  "next": "annie_confession"
+	},
+	"annie_confession": {
+	  "speaker": "Annie",
+	  "text": "I did. I've known for a long time. I wanted to tell you, I really did. But I was scared. Everyone here is so happy, and I didn't know what would happen if I said anything.",
+	  "next": "annie_feels_guilty"
+	},
+	"annie_feels_guilty": {
+	  "speaker": "Annie",
+	  "text": "I kept telling myself that it wasn't my fault. That there was nothing I could do. But I knew it wasn't right... and I still stayed.",
+	  "next": "player_decides"
+	},
+	"annie_feels_guilty": {
+	  "speaker": "Annie",
+	  "text": "I kept telling myself that it wasn't my fault. That there was nothing I could do. But I knew it wasn't right... and I still stayed.",
+	  "choices": [
+		{
+		  "text": "I don't think I can leave Omelas either. It's my home, too.",
+		  "next": "player_decides_stay",
+		  "mark_post_ending_agreed": true
+		},
+		{
+		  "text": "I understand if you can't come with me, but I can't stay here anymore",
+		  "next": "annie_join_chance"
+		}
+	  ]
+	},
+	"player_decides_stay": {
+	  "speaker": "Player",
+	  "text": "I don't think I can leave Omelas. It's my home, too.",
+	  "next": "annie_relieved"
+	},
+	"annie_relieved": {
+	  "speaker": "Annie",
+	  "text": "Really? ...I'm glad. I don't know what I'd do if you left. I just wish things could be different.",
+	  "next": "annie_staying_together"
+	},
+	"annie_staying_together": {
+	  "speaker": "Player",
+	  "text": "Maybe we can just try to make things better here.",
+	  "next": "annie_paradise"
+	},
+	"annie_paradise": {
+	  "speaker": "Annie",
+	  "text": "Yeah... maybe we can. I hope you're right, friend.",
+	  "end": true,
+	  "lock_post_ending": true
+	},
+	"post_ending_repeat_agreed": {
+	  "speaker": "Annie",
+	  "text": "Hey, bud! It's nice having you around. I hope things stay this way.",
+	  "end": true
+	},
+	"annie_join_chance": {
+	  "branches": [
+		{
+		  "when": "character_flag > 0",
+		  "chance": 0.65,
+		  "next": "annie_comes"
+		},
+		{
+		  "when": "character_flag > 0",
+		  "next": "annie_stays"
+		},
+		{
+		  "when": "character_flag <= 0",
+		  "chance": 0.25,
+		  "next": "annie_comes"
+		},
+		{
+		  "when": "character_flag <= 0",
+		  "next": "annie_stays"
+		}
+	  ]
+	},
+	"annie_comes": {
+	  "speaker": "Annie",
+	  "text": "Okay. I'm scared, but... I think I need to see what life is like outside of here. I don't want to keep pretending anymore. Let's go together.",
+	  "end": true,
+	  "lock_post_ending": true
+	},
+	"annie_stays": {
+	  "speaker": "Annie",
+	  "text": "I... I don't think I can. Omelas is the only home I've ever known. I'm sorry. I hope you understand.",
+	  "end": true,
+	  "lock_post_ending": true
 	}
+
   }
 }
