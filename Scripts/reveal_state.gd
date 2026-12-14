@@ -85,6 +85,19 @@ func set_revealed(value: bool, duration: float = -1.0) -> void:
 	reveal_changed.emit(value)
 
 
+## Sets how drained the world is directly (0 = normal, 1 = fully drained), with no tween.
+## The free-the-child ending calls this every frame as you walk home.
+func set_amount(t: float) -> void:
+	_pulsing = false
+	if _tween:
+		_tween.kill()
+	var was := revealed
+	revealed = t > 0.0
+	_apply(clampf(t, 0.0, 1.0))
+	if revealed != was:
+		reveal_changed.emit(revealed)
+
+
 ## A short dip toward the drained look that comes back on its own (the "stay" ending uses it
 ## so the child is never quite gone). Leaves the music alone apart from a brief muffle.
 func pulse(peak: float = 0.35, seconds: float = 3.0) -> void:

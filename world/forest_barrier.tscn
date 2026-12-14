@@ -1,0 +1,1137 @@
+[gd_scene format=3]
+
+; Invisible wall along the forest edge so the player cannot walk in between the trees.
+; Generated from the tree positions in naturekit/Environment.gltf (as placed in WholeMap):
+; every 2 m grid cell within 5 m of a tree that borders the town clearing gets a tall box.
+; The walk-away road north of the exit zone (x -7..27, z 26..50) is kept open on purpose.
+; If the trees or the Environment node move, this needs regenerating. Boxes can be deleted
+; or moved by hand in the editor (they are plain CollisionShape3D nodes).
+
+[sub_resource type="BoxShape3D" id="Box_0"]
+size = Vector3(2, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_1"]
+size = Vector3(4, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_2"]
+size = Vector3(6, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_3"]
+size = Vector3(8, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_4"]
+size = Vector3(10, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_5"]
+size = Vector3(12, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_6"]
+size = Vector3(14, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_7"]
+size = Vector3(16, 80, 2)
+
+[sub_resource type="BoxShape3D" id="Box_8"]
+size = Vector3(40, 80, 2)
+
+[node name="ForestBarrier" type="StaticBody3D"]
+
+[node name="Wall000" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 10, -123)
+shape = SubResource("Box_2")
+
+[node name="Wall001" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 10, -121)
+shape = SubResource("Box_0")
+
+[node name="Wall002" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 10, -121)
+shape = SubResource("Box_2")
+
+[node name="Wall003" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 10, -119)
+shape = SubResource("Box_3")
+
+[node name="Wall004" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 10, -119)
+shape = SubResource("Box_1")
+
+[node name="Wall005" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 10, -117)
+shape = SubResource("Box_0")
+
+[node name="Wall006" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 10, -117)
+shape = SubResource("Box_4")
+
+[node name="Wall007" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 10, -115)
+shape = SubResource("Box_1")
+
+[node name="Wall008" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 10, -115)
+shape = SubResource("Box_0")
+
+[node name="Wall009" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 10, -113)
+shape = SubResource("Box_0")
+
+[node name="Wall010" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 10, -113)
+shape = SubResource("Box_3")
+
+[node name="Wall011" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 10, -113)
+shape = SubResource("Box_1")
+
+[node name="Wall012" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 10, -111)
+shape = SubResource("Box_1")
+
+[node name="Wall013" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 10, -111)
+shape = SubResource("Box_0")
+
+[node name="Wall014" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 10, -111)
+shape = SubResource("Box_1")
+
+[node name="Wall015" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 10, -111)
+shape = SubResource("Box_0")
+
+[node name="Wall016" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 10, -109)
+shape = SubResource("Box_2")
+
+[node name="Wall017" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 10, -109)
+shape = SubResource("Box_3")
+
+[node name="Wall018" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 10, -109)
+shape = SubResource("Box_0")
+
+[node name="Wall019" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 10, -109)
+shape = SubResource("Box_1")
+
+[node name="Wall020" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 10, -109)
+shape = SubResource("Box_0")
+
+[node name="Wall021" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, 10, -107)
+shape = SubResource("Box_2")
+
+[node name="Wall022" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 10, -107)
+shape = SubResource("Box_6")
+
+[node name="Wall023" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 10, -107)
+shape = SubResource("Box_3")
+
+[node name="Wall024" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 10, -107)
+shape = SubResource("Box_0")
+
+[node name="Wall025" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 10, -105)
+shape = SubResource("Box_0")
+
+[node name="Wall026" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 10, -105)
+shape = SubResource("Box_1")
+
+[node name="Wall027" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 10, -105)
+shape = SubResource("Box_0")
+
+[node name="Wall028" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 10, -105)
+shape = SubResource("Box_0")
+
+[node name="Wall029" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, 10, -103)
+shape = SubResource("Box_2")
+
+[node name="Wall030" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 10, -103)
+shape = SubResource("Box_1")
+
+[node name="Wall031" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 10, -103)
+shape = SubResource("Box_0")
+
+[node name="Wall032" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10, -103)
+shape = SubResource("Box_2")
+
+[node name="Wall033" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 10, -101)
+shape = SubResource("Box_0")
+
+[node name="Wall034" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 10, -101)
+shape = SubResource("Box_3")
+
+[node name="Wall035" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 10, -101)
+shape = SubResource("Box_2")
+
+[node name="Wall036" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 10, -101)
+shape = SubResource("Box_0")
+
+[node name="Wall037" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10, -101)
+shape = SubResource("Box_0")
+
+[node name="Wall038" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 10, -99)
+shape = SubResource("Box_1")
+
+[node name="Wall039" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 10, -99)
+shape = SubResource("Box_0")
+
+[node name="Wall040" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 10, -99)
+shape = SubResource("Box_1")
+
+[node name="Wall041" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, -99)
+shape = SubResource("Box_0")
+
+[node name="Wall042" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 10, -99)
+shape = SubResource("Box_0")
+
+[node name="Wall043" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -99)
+shape = SubResource("Box_1")
+
+[node name="Wall044" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, -97)
+shape = SubResource("Box_1")
+
+[node name="Wall045" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 10, -97)
+shape = SubResource("Box_0")
+
+[node name="Wall046" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 10, -97)
+shape = SubResource("Box_1")
+
+[node name="Wall047" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 10, -97)
+shape = SubResource("Box_1")
+
+[node name="Wall048" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 10, -97)
+shape = SubResource("Box_0")
+
+[node name="Wall049" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 10, -97)
+shape = SubResource("Box_0")
+
+[node name="Wall050" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 10, -95)
+shape = SubResource("Box_0")
+
+[node name="Wall051" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 10, -95)
+shape = SubResource("Box_3")
+
+[node name="Wall052" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, -95)
+shape = SubResource("Box_3")
+
+[node name="Wall053" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -95)
+shape = SubResource("Box_1")
+
+[node name="Wall054" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 10, -93)
+shape = SubResource("Box_0")
+
+[node name="Wall055" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, -93)
+shape = SubResource("Box_1")
+
+[node name="Wall056" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10, -93)
+shape = SubResource("Box_0")
+
+[node name="Wall057" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 10, -91)
+shape = SubResource("Box_0")
+
+[node name="Wall058" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10, -91)
+shape = SubResource("Box_0")
+
+[node name="Wall059" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63, 10, -89)
+shape = SubResource("Box_2")
+
+[node name="Wall060" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 10, -89)
+shape = SubResource("Box_1")
+
+[node name="Wall061" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 10, -87)
+shape = SubResource("Box_1")
+
+[node name="Wall062" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10, -87)
+shape = SubResource("Box_0")
+
+[node name="Wall063" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, 10, -85)
+shape = SubResource("Box_1")
+
+[node name="Wall064" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10, -85)
+shape = SubResource("Box_0")
+
+[node name="Wall065" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 10, -83)
+shape = SubResource("Box_3")
+
+[node name="Wall066" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 10, -83)
+shape = SubResource("Box_1")
+
+[node name="Wall067" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76, 10, -81)
+shape = SubResource("Box_1")
+
+[node name="Wall068" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -81)
+shape = SubResource("Box_1")
+
+[node name="Wall069" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 10, -79)
+shape = SubResource("Box_0")
+
+[node name="Wall070" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 10, -79)
+shape = SubResource("Box_0")
+
+[node name="Wall071" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76, 10, -77)
+shape = SubResource("Box_1")
+
+[node name="Wall072" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 10, -77)
+shape = SubResource("Box_0")
+
+[node name="Wall073" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 10, -75)
+shape = SubResource("Box_0")
+
+[node name="Wall074" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 10, -75)
+shape = SubResource("Box_0")
+
+[node name="Wall075" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 10, -73)
+shape = SubResource("Box_2")
+
+[node name="Wall076" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 10, -73)
+shape = SubResource("Box_0")
+
+[node name="Wall077" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 10, -73)
+shape = SubResource("Box_0")
+
+[node name="Wall078" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79, 10, -71)
+shape = SubResource("Box_0")
+
+[node name="Wall079" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, 10, -71)
+shape = SubResource("Box_3")
+
+[node name="Wall080" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -71)
+shape = SubResource("Box_1")
+
+[node name="Wall081" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 10, -69)
+shape = SubResource("Box_1")
+
+[node name="Wall082" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71, 10, -69)
+shape = SubResource("Box_0")
+
+[node name="Wall083" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 10, -69)
+shape = SubResource("Box_1")
+
+[node name="Wall084" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10, -69)
+shape = SubResource("Box_0")
+
+[node name="Wall085" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 10, -69)
+shape = SubResource("Box_3")
+
+[node name="Wall086" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 10, -69)
+shape = SubResource("Box_3")
+
+[node name="Wall087" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 10, -67)
+shape = SubResource("Box_0")
+
+[node name="Wall088" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71, 10, -67)
+shape = SubResource("Box_0")
+
+[node name="Wall089" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 10, -67)
+shape = SubResource("Box_1")
+
+[node name="Wall090" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -67)
+shape = SubResource("Box_1")
+
+[node name="Wall091" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 10, -67)
+shape = SubResource("Box_0")
+
+[node name="Wall092" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 10, -67)
+shape = SubResource("Box_2")
+
+[node name="Wall093" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 10, -67)
+shape = SubResource("Box_0")
+
+[node name="Wall094" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -67)
+shape = SubResource("Box_0")
+
+[node name="Wall095" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 10, -65)
+shape = SubResource("Box_1")
+
+[node name="Wall096" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71, 10, -65)
+shape = SubResource("Box_0")
+
+[node name="Wall097" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 10, -65)
+shape = SubResource("Box_1")
+
+[node name="Wall098" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 10, -65)
+shape = SubResource("Box_2")
+
+[node name="Wall099" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 10, -65)
+shape = SubResource("Box_0")
+
+[node name="Wall100" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 10, -65)
+shape = SubResource("Box_1")
+
+[node name="Wall101" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -65)
+shape = SubResource("Box_0")
+
+[node name="Wall102" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 10, -63)
+shape = SubResource("Box_1")
+
+[node name="Wall103" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 10, -63)
+shape = SubResource("Box_1")
+
+[node name="Wall104" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 10, -63)
+shape = SubResource("Box_0")
+
+[node name="Wall105" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 10, -63)
+shape = SubResource("Box_1")
+
+[node name="Wall106" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 10, -63)
+shape = SubResource("Box_0")
+
+[node name="Wall107" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -63)
+shape = SubResource("Box_0")
+
+[node name="Wall108" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 10, -61)
+shape = SubResource("Box_2")
+
+[node name="Wall109" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, 10, -61)
+shape = SubResource("Box_1")
+
+[node name="Wall110" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 10, -61)
+shape = SubResource("Box_0")
+
+[node name="Wall111" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 10, -61)
+shape = SubResource("Box_0")
+
+[node name="Wall112" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 10, -61)
+shape = SubResource("Box_1")
+
+[node name="Wall113" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -61)
+shape = SubResource("Box_0")
+
+[node name="Wall114" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, 10, -59)
+shape = SubResource("Box_2")
+
+[node name="Wall115" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76, 10, -59)
+shape = SubResource("Box_1")
+
+[node name="Wall116" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 10, -59)
+shape = SubResource("Box_0")
+
+[node name="Wall117" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 10, -59)
+shape = SubResource("Box_2")
+
+[node name="Wall118" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -59)
+shape = SubResource("Box_0")
+
+[node name="Wall119" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89, 10, -57)
+shape = SubResource("Box_0")
+
+[node name="Wall120" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 10, -57)
+shape = SubResource("Box_1")
+
+[node name="Wall121" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 10, -57)
+shape = SubResource("Box_0")
+
+[node name="Wall122" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 10, -57)
+shape = SubResource("Box_2")
+
+[node name="Wall123" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -57)
+shape = SubResource("Box_0")
+
+[node name="Wall124" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, 10, -55)
+shape = SubResource("Box_2")
+
+[node name="Wall125" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 10, -55)
+shape = SubResource("Box_1")
+
+[node name="Wall126" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 10, -55)
+shape = SubResource("Box_0")
+
+[node name="Wall127" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, -55)
+shape = SubResource("Box_1")
+
+[node name="Wall128" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 10, -55)
+shape = SubResource("Box_1")
+
+[node name="Wall129" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -55)
+shape = SubResource("Box_0")
+
+[node name="Wall130" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 10, -53)
+shape = SubResource("Box_2")
+
+[node name="Wall131" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 10, -53)
+shape = SubResource("Box_1")
+
+[node name="Wall132" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 10, -53)
+shape = SubResource("Box_0")
+
+[node name="Wall133" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 10, -53)
+shape = SubResource("Box_0")
+
+[node name="Wall134" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, -53)
+shape = SubResource("Box_0")
+
+[node name="Wall135" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 10, -51)
+shape = SubResource("Box_1")
+
+[node name="Wall136" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 10, -51)
+shape = SubResource("Box_1")
+
+[node name="Wall137" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 10, -51)
+shape = SubResource("Box_1")
+
+[node name="Wall138" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 10, -51)
+shape = SubResource("Box_1")
+
+[node name="Wall139" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 10, -49)
+shape = SubResource("Box_3")
+
+[node name="Wall140" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 10, -49)
+shape = SubResource("Box_2")
+
+[node name="Wall141" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 10, -49)
+shape = SubResource("Box_0")
+
+[node name="Wall142" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73, 10, -47)
+shape = SubResource("Box_0")
+
+[node name="Wall143" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 10, -47)
+shape = SubResource("Box_0")
+
+[node name="Wall144" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73, 10, -45)
+shape = SubResource("Box_0")
+
+[node name="Wall145" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 10, -45)
+shape = SubResource("Box_0")
+
+[node name="Wall146" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73, 10, -43)
+shape = SubResource("Box_0")
+
+[node name="Wall147" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 10, -43)
+shape = SubResource("Box_1")
+
+[node name="Wall148" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 10, -41)
+shape = SubResource("Box_1")
+
+[node name="Wall149" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 10, -41)
+shape = SubResource("Box_2")
+
+[node name="Wall150" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 10, -41)
+shape = SubResource("Box_2")
+
+[node name="Wall151" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 10, -39)
+shape = SubResource("Box_4")
+
+[node name="Wall152" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 10, -39)
+shape = SubResource("Box_1")
+
+[node name="Wall153" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 10, -39)
+shape = SubResource("Box_0")
+
+[node name="Wall154" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 10, -39)
+shape = SubResource("Box_0")
+
+[node name="Wall155" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63, 10, -37)
+shape = SubResource("Box_0")
+
+[node name="Wall156" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 10, -37)
+shape = SubResource("Box_0")
+
+[node name="Wall157" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 10, -37)
+shape = SubResource("Box_1")
+
+[node name="Wall158" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 10, -37)
+shape = SubResource("Box_1")
+
+[node name="Wall159" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 10, -35)
+shape = SubResource("Box_2")
+
+[node name="Wall160" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 10, -35)
+shape = SubResource("Box_0")
+
+[node name="Wall161" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 10, -35)
+shape = SubResource("Box_4")
+
+[node name="Wall162" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 10, -35)
+shape = SubResource("Box_1")
+
+[node name="Wall163" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 10, -35)
+shape = SubResource("Box_1")
+
+[node name="Wall164" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 10, -33)
+shape = SubResource("Box_5")
+
+[node name="Wall165" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10, -33)
+shape = SubResource("Box_0")
+
+[node name="Wall166" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 10, -33)
+shape = SubResource("Box_1")
+
+[node name="Wall167" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 10, -33)
+shape = SubResource("Box_0")
+
+[node name="Wall168" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49, 10, -31)
+shape = SubResource("Box_0")
+
+[node name="Wall169" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10, -31)
+shape = SubResource("Box_0")
+
+[node name="Wall170" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 10, -31)
+shape = SubResource("Box_0")
+
+[node name="Wall171" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 10, -31)
+shape = SubResource("Box_0")
+
+[node name="Wall172" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49, 10, -29)
+shape = SubResource("Box_0")
+
+[node name="Wall173" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10, -29)
+shape = SubResource("Box_0")
+
+[node name="Wall174" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 10, -29)
+shape = SubResource("Box_1")
+
+[node name="Wall175" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 10, -29)
+shape = SubResource("Box_0")
+
+[node name="Wall176" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 10, -27)
+shape = SubResource("Box_1")
+
+[node name="Wall177" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 10, -27)
+shape = SubResource("Box_3")
+
+[node name="Wall178" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 10, -27)
+shape = SubResource("Box_0")
+
+[node name="Wall179" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 10, -25)
+shape = SubResource("Box_0")
+
+[node name="Wall180" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10, -25)
+shape = SubResource("Box_2")
+
+[node name="Wall181" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 10, -25)
+shape = SubResource("Box_1")
+
+[node name="Wall182" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 10, -23)
+shape = SubResource("Box_2")
+
+[node name="Wall183" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 10, -23)
+shape = SubResource("Box_1")
+
+[node name="Wall184" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 10, -23)
+shape = SubResource("Box_1")
+
+[node name="Wall185" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 10, -23)
+shape = SubResource("Box_2")
+
+[node name="Wall186" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 10, -21)
+shape = SubResource("Box_0")
+
+[node name="Wall187" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 10, -21)
+shape = SubResource("Box_0")
+
+[node name="Wall188" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 10, -21)
+shape = SubResource("Box_0")
+
+[node name="Wall189" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 10, -21)
+shape = SubResource("Box_0")
+
+[node name="Wall190" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 10, -19)
+shape = SubResource("Box_0")
+
+[node name="Wall191" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 10, -19)
+shape = SubResource("Box_1")
+
+[node name="Wall192" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 10, -19)
+shape = SubResource("Box_1")
+
+[node name="Wall193" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 10, -19)
+shape = SubResource("Box_0")
+
+[node name="Wall194" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 10, -17)
+shape = SubResource("Box_1")
+
+[node name="Wall195" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 10, -17)
+shape = SubResource("Box_2")
+
+[node name="Wall196" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 10, -17)
+shape = SubResource("Box_0")
+
+[node name="Wall197" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 10, -15)
+shape = SubResource("Box_0")
+
+[node name="Wall198" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 10, -15)
+shape = SubResource("Box_0")
+
+[node name="Wall199" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 10, -13)
+shape = SubResource("Box_1")
+
+[node name="Wall200" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 10, -13)
+shape = SubResource("Box_1")
+
+[node name="Wall201" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 10, -11)
+shape = SubResource("Box_1")
+
+[node name="Wall202" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 10, -11)
+shape = SubResource("Box_1")
+
+[node name="Wall203" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 10, -9)
+shape = SubResource("Box_0")
+
+[node name="Wall204" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 10, -9)
+shape = SubResource("Box_1")
+
+[node name="Wall205" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 10, -7)
+shape = SubResource("Box_0")
+
+[node name="Wall206" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 10, -7)
+shape = SubResource("Box_1")
+
+[node name="Wall207" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 10, -5)
+shape = SubResource("Box_0")
+
+[node name="Wall208" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 10, -5)
+shape = SubResource("Box_0")
+
+[node name="Wall209" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 10, -3)
+shape = SubResource("Box_1")
+
+[node name="Wall210" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 10, -3)
+shape = SubResource("Box_0")
+
+[node name="Wall211" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 10, -1)
+shape = SubResource("Box_0")
+
+[node name="Wall212" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 10, -1)
+shape = SubResource("Box_2")
+
+[node name="Wall213" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 10, 1)
+shape = SubResource("Box_1")
+
+[node name="Wall214" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 10, 1)
+shape = SubResource("Box_0")
+
+[node name="Wall215" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 10, 3)
+shape = SubResource("Box_0")
+
+[node name="Wall216" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 10, 3)
+shape = SubResource("Box_1")
+
+[node name="Wall217" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 10, 5)
+shape = SubResource("Box_2")
+
+[node name="Wall218" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 10, 5)
+shape = SubResource("Box_2")
+
+[node name="Wall219" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 10, 7)
+shape = SubResource("Box_1")
+
+[node name="Wall220" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 10, 7)
+shape = SubResource("Box_4")
+
+[node name="Wall221" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 10, 9)
+shape = SubResource("Box_0")
+
+[node name="Wall222" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 10, 9)
+shape = SubResource("Box_2")
+
+[node name="Wall223" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 10, 9)
+shape = SubResource("Box_1")
+
+[node name="Wall224" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 10, 9)
+shape = SubResource("Box_0")
+
+[node name="Wall225" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 10, 11)
+shape = SubResource("Box_2")
+
+[node name="Wall226" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 10, 11)
+shape = SubResource("Box_1")
+
+[node name="Wall227" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 10, 11)
+shape = SubResource("Box_2")
+
+[node name="Wall228" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 10, 11)
+shape = SubResource("Box_0")
+
+[node name="Wall229" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 10, 13)
+shape = SubResource("Box_5")
+
+[node name="Wall230" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 10, 13)
+shape = SubResource("Box_0")
+
+[node name="Wall231" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 10, 13)
+shape = SubResource("Box_1")
+
+[node name="Wall232" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 10, 13)
+shape = SubResource("Box_0")
+
+[node name="Wall233" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, 15)
+shape = SubResource("Box_1")
+
+[node name="Wall234" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 10, 15)
+shape = SubResource("Box_1")
+
+[node name="Wall235" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 10, 15)
+shape = SubResource("Box_0")
+
+[node name="Wall236" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 10, 15)
+shape = SubResource("Box_0")
+
+[node name="Wall237" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10, 17)
+shape = SubResource("Box_0")
+
+[node name="Wall238" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 10, 17)
+shape = SubResource("Box_0")
+
+[node name="Wall239" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 10, 17)
+shape = SubResource("Box_1")
+
+[node name="Wall240" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 10, 17)
+shape = SubResource("Box_1")
+
+[node name="Wall241" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10, 19)
+shape = SubResource("Box_0")
+
+[node name="Wall242" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 10, 19)
+shape = SubResource("Box_2")
+
+[node name="Wall243" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 10, 19)
+shape = SubResource("Box_1")
+
+[node name="Wall244" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 10, 21)
+shape = SubResource("Box_2")
+
+[node name="Wall245" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 10, 21)
+shape = SubResource("Box_0")
+
+[node name="Wall246" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 10, 23)
+shape = SubResource("Box_1")
+
+[node name="Wall247" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 10, 23)
+shape = SubResource("Box_1")
+
+[node name="Wall248" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 10, 25)
+shape = SubResource("Box_7")
+
+[node name="Wall249" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 10, 25)
+shape = SubResource("Box_1")
+
+[node name="Wall250" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 27)
+shape = SubResource("Box_0")
+
+[node name="Wall251" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 10, 27)
+shape = SubResource("Box_1")
+
+[node name="Wall252" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 29)
+shape = SubResource("Box_0")
+
+[node name="Wall253" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 10, 29)
+shape = SubResource("Box_0")
+
+[node name="Wall254" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 31)
+shape = SubResource("Box_0")
+
+[node name="Wall255" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 10, 31)
+shape = SubResource("Box_0")
+
+[node name="Wall256" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 33)
+shape = SubResource("Box_0")
+
+[node name="Wall257" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 10, 33)
+shape = SubResource("Box_0")
+
+[node name="Wall258" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 35)
+shape = SubResource("Box_0")
+
+[node name="Wall259" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 10, 35)
+shape = SubResource("Box_1")
+
+[node name="Wall260" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 37)
+shape = SubResource("Box_0")
+
+[node name="Wall261" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 10, 37)
+shape = SubResource("Box_1")
+
+[node name="Wall262" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 39)
+shape = SubResource("Box_0")
+
+[node name="Wall263" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 10, 39)
+shape = SubResource("Box_3")
+
+[node name="Wall264" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 41)
+shape = SubResource("Box_0")
+
+[node name="Wall265" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 10, 41)
+shape = SubResource("Box_1")
+
+[node name="Wall266" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 43)
+shape = SubResource("Box_0")
+
+[node name="Wall267" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 10, 43)
+shape = SubResource("Box_1")
+
+[node name="Wall268" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 45)
+shape = SubResource("Box_0")
+
+[node name="Wall269" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, 45)
+shape = SubResource("Box_0")
+
+[node name="Wall270" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 47)
+shape = SubResource("Box_0")
+
+[node name="Wall271" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, 47)
+shape = SubResource("Box_0")
+
+[node name="Wall272" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 10, 49)
+shape = SubResource("Box_0")
+
+[node name="Wall273" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 10, 49)
+shape = SubResource("Box_0")
+
+[node name="Wall274" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 10, 51)
+shape = SubResource("Box_8")

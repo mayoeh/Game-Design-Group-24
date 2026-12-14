@@ -58,7 +58,13 @@ var town_exit_outward := Vector3(0.0, 0.0, 1.0)
 var finale_wall_distance := 16.0
 
 # --- Feel -----------------------------------------------------------------------------------
-var finale_speed_scale := 0.5        ## walking speed during the closing cutscene
+var finale_speed_scale := 0.5        ## walking speed during the closing cutscene (on top of the one below)
+var ending_walk_scale := 0.7         ## walking speed from the moment you make the choice (1 = normal)
+## Freeing the child: the world drains as you walk home. How drained it is when you reach your
+## sister (it finishes during the closing cutscene), and the slowest it ever goes if you wander.
+var free_drain_at_sister := 0.9
+var free_drain_max_seconds := 150.0
+var free_drain_sister_radius := 3.0  ## metres from the sister that count as "reached her"
 var finale_line_seconds := 4.5       ## how long each closing line stays up
 var stay_pulse_peak := 0.6           ## how far the colour dips (0..1 of the drained look)
 var stay_pulse_seconds := 3.0
@@ -90,6 +96,10 @@ var _idle_pulse_left := 0.0
 var _whisper_index := 0
 var _card_shown := false
 var _waiting_after_dialogue: Array[Callable] = []
+var _free_draining := false
+var _drain := 0.0
+var _drain_start_dist := 1.0
+var _sister: Node3D
 
 var _ui: CanvasLayer
 var _objective: Label
@@ -115,6 +125,8 @@ func _process(delta: float) -> void:
 	if scene != _scene:
 		_scene = scene
 		call_deferred("_bind_scene", scene)
+	if _free_draining and not finale_running:
+		_update_free_drain(delta)
 	if choice == STAY and not finale_running:
 		_idle_pulse_left -= delta
 		if _idle_pulse_left <= 0.0:
@@ -182,13 +194,16 @@ func check(condition: String) -> bool:
 # ============================================================================================
 
 func _begin_choice() -> void:
+	if _player and "move_speed" in _player:
+		_player.move_speed *= ending_walk_scale
 	match choice:
 		FREE:
 			_fade_blink(_free_the_child)
 			_set_objective("Something has gone wrong in Omelas.\nGo home to your sister when you're ready.")
 		LEAVE:
-			_set_objective("Go home and pack your things.")
-			_make_pack_zone()
+			# No packing step any more (Emma): straight to saying goodbye to your sister.
+			packed = true
+			_set_objective("Say goodbye to your sister. Ask anyone who might come with you.\nWhen you're ready, take the road out of town.")
 			_make_exit_zone()
 		STAY:
 			_set_objective("Go back to the festival.\nGo home to your sister when you're ready.")
@@ -205,9 +220,36 @@ func _free_the_child() -> void:
 			var shape := library.get_node_or_null(p) as CollisionShape3D
 			if shape:
 				shape.set_deferred("disabled", true)
+	# The world drains while you walk home: by the time you reach your sister it is almost gone.
+	var bedroom := _scene.get_node_or_null(bedroom_path) if _scene else null
+	_sister = bedroom.get_node_or_null("Sibling") as Node3D if bedroom else null
+	_drain = 0.0
+	_drain_start_dist = maxf(_dist_to_sister() - free_drain_sister_radius, 1.0) if _sister and _player else 1.0
+	_free_draining = true
+
+
+func _dist_to_sister() -> float:
+	if _sister == null or _player == null:
+		return 0.0
+	return _player.global_position.distance_to(_sister.global_position)
+
+
+func _update_free_drain(delta: float) -> void:
 	var reveal := get_node_or_null("/root/Reveal")
-	if reveal:
+	if reveal == null:
+		return
+	# Never goes back. Grows with how close you've got to your sister, and slowly with time
+	# so it still happens if you wander off.
+	var target := _drain + free_drain_at_sister * delta / free_drain_max_seconds
+	if _sister and _player:
+		var closer := 1.0 - (_dist_to_sister() - free_drain_sister_radius) / _drain_start_dist
+		target = maxf(target, free_drain_at_sister * clampf(closer, 0.0, 1.0))
+	_drain = minf(maxf(_drain, target), free_drain_at_sister)
+	if reveal.has_method("set_amount"):
+		reveal.set_amount(_drain)
+	else:
 		reveal.set_revealed(true)
+		_free_draining = false
 
 
 func _stay_pulse() -> void:
@@ -236,6 +278,11 @@ func start_finale() -> void:
 		return
 	finale_running = true
 	finale_started.emit(choice)
+	if _free_draining:
+		_free_draining = false
+		var reveal := get_node_or_null("/root/Reveal")
+		if reveal:
+			reveal.set_revealed(true, 4.0 / maxf(1.0 - _drain, 0.05))  # last bit over ~4 s
 	_set_objective("")
 	if _player and "move_speed" in _player:
 		_player.move_speed *= finale_speed_scale
@@ -334,6 +381,7 @@ func restart() -> void:
 	said_goodbye = false
 	recruits.clear()
 	finale_running = false
+	_free_draining = false
 	_card_shown = false
 	_card.visible = false
 	_fade.modulate.a = 0.0
@@ -378,7 +426,7 @@ func _bind_scene(scene: Node) -> void:
 		_make_zone(library, "ChildChoiceZone", child_zone_center, child_zone_size,
 				func() -> void: _child_talker.start_dialogue(_player))
 	if choice == LEAVE:
-		_make_pack_zone()
+		packed = true
 		_make_exit_zone()
 
 

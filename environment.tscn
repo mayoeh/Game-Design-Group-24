@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c4ml7b2r5862a"]
+
+[ext_resource type="PackedScene" uid="uid://c4566j5wtj4py" path="res://addons/quaternius/naturekit/Environment.gltf" id="1_0dwx2"]
+
+[node name="Environment" unique_id=819941490 instance=ExtResource("1_0dwx2")]

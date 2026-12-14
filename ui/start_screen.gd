@@ -198,13 +198,12 @@ func _build_menu() -> Control:
 	column.add_theme_constant_override("separation", 10)
 	menu.add_child(column)
 
-	var title := UIStyle.label(Credits.GAME_TITLE, 88)
+	# Just the game's name here; the story and author credit is on the Credits page.
+	var title := UIStyle.label(Credits.GAME_TITLE_LINES, 76)
 	UIStyle.strong(title, 14)
+	title.add_theme_constant_override("line_spacing", -8)
 	column.add_child(title)
-	var subtitle := UIStyle.label("after “%s”\nby %s" % [Credits.STORY_TITLE, Credits.STORY_AUTHOR], 24, UIStyle.TEXT, true)
-	UIStyle.strong(subtitle, 9)
-	column.add_child(subtitle)
-	column.add_child(_gap(30))
+	column.add_child(_gap(36))
 
 	# Plain text buttons (no boxes): white, orange on hover; Play is orange.
 	for entry in [["Play", _on_play, true], ["Credits", _on_credits, false], ["Quit", _on_quit, false]]:

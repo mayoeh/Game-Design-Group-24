@@ -92,8 +92,8 @@ func _should_show() -> bool:
 	if not get_tree().get_nodes_in_group("hides_task_hud").is_empty():
 		return false
 	var endings := get_node_or_null("/root/Endings")
-	if endings and endings.get("finale_running"):
-		return false
+	if endings and (endings.get("finale_running") or str(endings.get("choice")) != ""):
+		return false  # once an ending has been chosen the task list goes away
 	return true
 
 

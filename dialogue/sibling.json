@@ -168,7 +168,7 @@
     },
     "leave_bag": {
       "speaker": "Sister",
-      "text": "Why is your bag all full? ...Are we going on a trip?",
+      "text": "You're back! ...Why are you looking at me like that? Are we going somewhere?",
       "choices": [
         {
           "text": "Not we. Just me.",

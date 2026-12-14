@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+; Invisible block around Houses A (and its front stairs) so the player can't walk up to it.
+; Local to the "Houses A" node, so it moves with it.
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(28.8, 30, 17.5)
+
+[node name="NoEntry" type="StaticBody3D"]
+
+[node name="Block" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 10, 1.55)
+shape = SubResource("Box")

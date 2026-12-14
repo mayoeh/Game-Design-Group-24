@@ -1,4 +1,4 @@
-# Omelas
+# The Ones Who Walk Away from Omelas
 
 CS 4730 Game Project - Team 24
 
