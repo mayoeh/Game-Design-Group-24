@@ -1,0 +1,42 @@
+{
+  "character": "Packing",
+  "first_entry": "open_chest",
+  "repeat_entry": "open_chest",
+  "nodes": {
+    "open_chest": {
+      "speaker": "Player",
+      "text": "(Your chest. Everything you own fits inside it. What do you take, when you're never coming back?)",
+      "style": "thought",
+      "choices": [
+        { "text": "The book from your desk.", "next": "took_book" },
+        { "text": "The blanket Mom knitted.", "next": "took_blanket" },
+        { "text": "The drawing your sister made of you.", "next": "took_drawing" }
+      ]
+    },
+    "took_book": {
+      "speaker": "Player",
+      "text": "(You've read it a hundred times. You'll read it a hundred more, somewhere else.)",
+      "style": "thought",
+      "next": "packed"
+    },
+    "took_blanket": {
+      "speaker": "Player",
+      "text": "(It still smells like home. That will fade. You take it anyway.)",
+      "style": "thought",
+      "next": "packed"
+    },
+    "took_drawing": {
+      "speaker": "Player",
+      "text": "(Two stick figures holding hands under a yellow sun. She drew you taller than you are.)",
+      "style": "thought",
+      "next": "packed"
+    },
+    "packed": {
+      "speaker": "Player",
+      "text": "(A change of clothes, some bread. That's everything. Your sister is watching you from her bed.)",
+      "style": "thought",
+      "do": "packed",
+      "end": true
+    }
+  }
+}

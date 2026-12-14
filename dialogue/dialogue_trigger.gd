@@ -29,6 +29,12 @@ var _post_ending_outcomes: Array = []
 var _post_ending_state_key: String = ""
 var _post_ending_agreed: bool = false
 var _post_ending_locked: bool = false
+# Ending choices (Endings autoload): a different conversation per outcome, e.g.
+#   "post_ending_entries": {"free_child": "free_greeting"},
+#   "post_ending_repeat_entries": {"free_child": "free_repeat"}
+var _post_ending_entries: Dictionary = {}
+var _post_ending_repeat_entries: Dictionary = {}
+var _outcome_talk: String = ""
 var _current_node_id: String = ""
 var _current_node: Dictionary = {}
 var _dialogue_active: bool = false
@@ -130,7 +136,11 @@ func start_dialogue(body: Node3D) -> void:
 
 	if not _nodes.is_empty():
 		_using_legacy = false
-		if use_post_ending:
+		var outcome_entry := _outcome_entry()
+		if outcome_entry != "":
+			_outcome_talk = _current_outcome()
+			_current_node_id = outcome_entry
+		elif use_post_ending:
 			_current_node_id = _post_ending_repeat_entry if _post_ending_agreed else _post_ending_entry
 		else:
 			_current_node_id = _first_entry if _playing_first_conversation else _repeat_entry
@@ -144,6 +154,9 @@ func start_dialogue(body: Node3D) -> void:
 func end_dialogue() -> void:
 	if _playing_first_conversation:
 		first_conversation_complete = true
+	if _outcome_talk != "":
+		_set_state_flag(_outcome_talked_key(_outcome_talk))
+		_outcome_talk = ""
 	_dialogue_active = false
 	if _dialogue_ui:
 		_dialogue_ui.visible = false
@@ -168,12 +181,16 @@ func _load_dialogue_graph() -> void:
 	_post_ending_repeat_entry = str(parsed.get("post_ending_repeat_entry", ""))
 	_post_ending_outcomes = parsed.get("post_ending_outcomes", [])
 	_post_ending_state_key = str(parsed.get("post_ending_state_key", ""))
+	_post_ending_entries = parsed.get("post_ending_entries", {})
+	_post_ending_repeat_entries = parsed.get("post_ending_repeat_entries", {})
 	# change by alyssa
 	_game_over_entry = str(parsed.get("game_over_entry", "game_over_check"))
 	# end of change
 
 
 func _should_use_post_ending_dialogue() -> bool:
+	if _outcome_entry() != "":
+		return true
 	if _post_ending_entry == "" or _post_ending_outcomes.is_empty():
 		return false
 	var omelas_state := get_node_or_null("/root/OmelasState")
@@ -194,6 +211,52 @@ func _save_post_ending_flag(suffix: String) -> void:
 	var omelas_state := get_node_or_null("/root/OmelasState")
 	if omelas_state != null and _post_ending_state_key != "":
 		omelas_state.set_dialogue_flag(_post_ending_state_key + suffix)
+
+
+# --- Ending choices -------------------------------------------------------------------------
+
+func _current_outcome() -> String:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	return str(omelas_state.get("ending_choice")) if omelas_state else ""
+
+
+func _outcome_talked_key(outcome: String) -> String:
+	var key := _post_ending_state_key if _post_ending_state_key != "" else dialogue_data_path.get_file()
+	return "%s_%s_talked" % [key, outcome]
+
+
+func _outcome_entry() -> String:
+	var outcome := _current_outcome()
+	if not _post_ending_entries.has(outcome):
+		return ""
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if _post_ending_repeat_entries.has(outcome) and omelas_state \
+			and omelas_state.get_dialogue_flag(_outcome_talked_key(outcome)):
+		return str(_post_ending_repeat_entries[outcome])
+	return str(_post_ending_entries[outcome])
+
+
+func _set_state_flag(flag_name: String) -> void:
+	var omelas_state := get_node_or_null("/root/OmelasState")
+	if omelas_state:
+		omelas_state.set_dialogue_flag(flag_name)
+
+
+## Keys on a dialogue node that reach the Endings autoload:
+##   "ending_choice": "free_child" | "leave" | "stay",  "do": "<action>",  "recruit": "<name>"
+func _apply_ending_keys(node: Dictionary) -> void:
+	var endings := get_node_or_null("/root/Endings")
+	if node.has("ending_choice"):
+		if endings:
+			endings.choose(str(node["ending_choice"]))
+		else:
+			var omelas_state := get_node_or_null("/root/OmelasState")
+			if omelas_state:
+				omelas_state.set_ending_choice(str(node["ending_choice"]))
+	if node.has("recruit") and endings:
+		endings.recruit(str(node["recruit"]), self)
+	if node.has("do") and endings:
+		endings.do_action(str(node["do"]), self)
 
 
 func _show_graph_node(node_id: String) -> void:
@@ -222,6 +285,7 @@ func _show_graph_node(node_id: String) -> void:
 		# change by alyssa
 		character_flag += int(_current_node.get("flag_delta", 0))
 		# end of change
+		_apply_ending_keys(_current_node)
 
 		if _current_node.get("complete_first_conversation", false):
 			first_conversation_complete = true
@@ -277,6 +341,9 @@ func _resolve_branch(branches: Array) -> String:
 
 func _condition_matches(condition: String) -> bool:
 	var normalized := condition.replace(" ", "")
+	if normalized.begins_with("endings:"):
+		var endings := get_node_or_null("/root/Endings")
+		return endings != null and endings.check(normalized.trim_prefix("endings:"))
 	if normalized == "character_flag>0":
 		return character_flag > 0
 	if normalized == "character_flag<1":

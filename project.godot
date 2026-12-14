@@ -20,7 +20,10 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
+Reveal="*res://Scripts/reveal_state.gd"
+Progress="*res://Scripts/progress.gd"
 OmelasState="*res://Scripts/omelas_state.gd"
+Endings="*res://endings/endings.gd"
 
 [editor_plugins]
 

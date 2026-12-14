@@ -76,6 +76,7 @@ offset_right = 264.0
 offset_bottom = 492.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Speaker Name"
+scroll_active = false
 
 [node name="text" type="RichTextLabel" parent="canvas" unique_id=1576771457]
 offset_left = 29.0

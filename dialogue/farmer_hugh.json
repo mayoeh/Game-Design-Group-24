@@ -6,6 +6,8 @@
   "post_ending_repeat_entry": "hugh_ending_repeat",
   "post_ending_outcomes": ["leave", "stay"],
   "post_ending_state_key": "hugh_ending_talk",
+  "post_ending_entries": {"free_child": "hugh_free_greeting"},
+  "post_ending_repeat_entries": {"free_child": "hugh_free_repeat"},
   "nodes": {
 	"greeting": {
 	  "speaker": "Farmer Hugh",
@@ -163,7 +165,13 @@
 	  "speaker": "Farmer Hugh",
 	  "text": "Well I can't let you go alone. I'm coming.",
 	  "end": true,
+	  "recruit": "Farmer Hugh",
 	  "lock_post_ending": true
-	}
+	},
+	"hugh_free_greeting": {"speaker": "Farmer Hugh", "text": "The whole maze went brown in an hour. Never seen anything like it. Crops too.", "next": "hugh_free_door"},
+	"hugh_free_door": {"speaker": "Farmer Hugh", "text": "Someone opened that door, didn't they.", "choices": [{"text": "She deserved to see the sun.", "next": "hugh_free_sun"}, {"text": "I don't know anything about it.", "next": "hugh_free_dunno"}]},
+	"hugh_free_sun": {"speaker": "Farmer Hugh", "text": "...Maybe she did. But who's going to feed all of us now?", "end": true},
+	"hugh_free_dunno": {"speaker": "Farmer Hugh", "text": "Course you don't. Nobody does. Go home, kid.", "end": true},
+	"hugh_free_repeat": {"speaker": "Farmer Hugh", "text": "Go home, kid. Nothing to see here anymore.", "end": true}
   }
 }

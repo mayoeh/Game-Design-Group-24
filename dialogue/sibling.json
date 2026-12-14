@@ -1,0 +1,380 @@
+{
+  "character": "Sister",
+  "first_entry": "greeting",
+  "repeat_entry": "repeat_check",
+  "nodes": {
+    "greeting": {
+      "speaker": "Sister",
+      "text": "You're awake! Finally! You slept through the bells, and the festival's already starting!",
+      "choices": [
+        {
+          "text": "Morning to you too. What did I miss?",
+          "next": "what_missed"
+        },
+        {
+          "text": "Go away, I'm still sleeping.",
+          "next": "grumpy",
+          "flag_delta": -1
+        }
+      ]
+    },
+    "what_missed": {
+      "speaker": "Sister",
+      "text": "Everybody's out already! The baker's making honey bread, and the farmer finished the big hedge maze by the ramp!",
+      "next": "lucky"
+    },
+    "lucky": {
+      "speaker": "Sister",
+      "text": "Mom says Omelas is the luckiest town in the whole world. Is that true?",
+      "choices": [
+        {
+          "text": "Of course it is.",
+          "next": "quiet"
+        },
+        {
+          "text": "Why wouldn't it be?",
+          "next": "quiet"
+        }
+      ]
+    },
+    "quiet": {
+      "speaker": "Sister",
+      "text": "...I don't know. Grown-ups get all quiet when I ask about the library.",
+      "next": "player_thought"
+    },
+    "player_thought": {
+      "speaker": "Player",
+      "text": "(The library?)",
+      "style": "thought",
+      "next": "crown_ask"
+    },
+    "crown_ask": {
+      "speaker": "Sister",
+      "text": "Anyway! Annie's making flower crowns. Will you get me one? Pleeease?",
+      "choices": [
+        {
+          "text": "I'll bring you the best one.",
+          "next": "promise",
+          "flag_delta": 1
+        },
+        {
+          "text": "Maybe, if you're good.",
+          "next": "maybe"
+        }
+      ]
+    },
+    "promise": {
+      "speaker": "Sister",
+      "text": "Yay! I'll wait right here and be extra good. Pinky promise you'll come back?",
+      "next": "player_promise"
+    },
+    "player_promise": {
+      "speaker": "Player",
+      "text": "Pinky promise.",
+      "next": "first_conversation_end"
+    },
+    "maybe": {
+      "speaker": "Sister",
+      "text": "I'm ALWAYS good! ...Mostly. Go on, you're gonna miss everything!",
+      "next": "first_conversation_end"
+    },
+    "grumpy": {
+      "speaker": "Sister",
+      "text": "Hmph. Fine. I'm telling Mom you were grumpy on festival day.",
+      "choices": [
+        {
+          "text": "Wait, sorry. What's going on?",
+          "next": "what_missed",
+          "flag_delta": 1
+        },
+        {
+          "text": "Go ahead and tell her.",
+          "next": "first_conversation_end"
+        }
+      ]
+    },
+    "first_conversation_end": {
+      "complete_first_conversation": true,
+      "end": true
+    },
+    "repeat_check": {
+      "branches": [
+        {
+          "when": "character_flag > 0",
+          "next": "repeat_positive"
+        },
+        {
+          "when": "character_flag <= 0",
+          "next": "repeat_negative"
+        }
+      ]
+    },
+    "repeat_positive": {
+      "speaker": "Sister",
+      "text": "Don't forget my flower crown! You pinky promised!",
+      "end": true
+    },
+    "repeat_negative": {
+      "speaker": "Sister",
+      "text": "I'm playing. Go away.",
+      "end": true
+    },
+    "leave_check": {
+      "branches": [
+        {
+          "when": "endings:packed",
+          "next": "leave_bag"
+        },
+        {
+          "when": "character_flag >= 0",
+          "next": "leave_not_packed"
+        },
+        {
+          "when": "character_flag < 0",
+          "next": "leave_not_packed"
+        }
+      ]
+    },
+    "leave_not_packed": {
+      "speaker": "Sister",
+      "text": "You're back! Did you see the library? Did you get my flower crown?",
+      "next": "leave_not_packed_thought"
+    },
+    "leave_not_packed_thought": {
+      "speaker": "Player",
+      "text": "(You can't tell her. Not yet. Your things first.)",
+      "style": "thought",
+      "end": true
+    },
+    "leave_repeat_check": {
+      "branches": [
+        {
+          "when": "endings:said_goodbye",
+          "next": "leave_after_goodbye"
+        },
+        {
+          "when": "endings:packed",
+          "next": "leave_bag"
+        },
+        {
+          "when": "character_flag >= 0",
+          "next": "leave_not_packed"
+        },
+        {
+          "when": "character_flag < 0",
+          "next": "leave_not_packed"
+        }
+      ]
+    },
+    "leave_bag": {
+      "speaker": "Sister",
+      "text": "Why is your bag all full? ...Are we going on a trip?",
+      "choices": [
+        {
+          "text": "Not we. Just me.",
+          "next": "leave_just_me"
+        },
+        {
+          "text": "Yeah. A long one.",
+          "next": "leave_long_trip"
+        }
+      ]
+    },
+    "leave_just_me": {
+      "speaker": "Sister",
+      "text": "Just you? Where? For how long?",
+      "next": "leave_where"
+    },
+    "leave_long_trip": {
+      "speaker": "Sister",
+      "text": "How long? Longer than the summer?",
+      "next": "leave_where"
+    },
+    "leave_where": {
+      "speaker": "Player",
+      "text": "I don't know where. I'm not coming back.",
+      "next": "leave_library"
+    },
+    "leave_library": {
+      "speaker": "Sister",
+      "text": "...Is it because of the library? Because of what the grown-ups get quiet about?",
+      "next": "leave_yes"
+    },
+    "leave_yes": {
+      "speaker": "Player",
+      "text": "Something like that.",
+      "next": "leave_promise_check"
+    },
+    "leave_promise_check": {
+      "branches": [
+        {
+          "when": "character_flag > 0",
+          "next": "leave_pinky"
+        },
+        {
+          "when": "character_flag <= 0",
+          "next": "leave_sad"
+        }
+      ]
+    },
+    "leave_pinky": {
+      "speaker": "Sister",
+      "text": "But you pinky promised. You said you'd come back.",
+      "next": "leave_sad"
+    },
+    "leave_sad": {
+      "speaker": "Sister",
+      "text": "Mom's going to be so sad. ...I'm going to be so sad.",
+      "choices": [
+        {
+          "text": "Come with me.",
+          "next": "leave_come"
+        },
+        {
+          "text": "Look after Mom for me.",
+          "next": "leave_look_after"
+        }
+      ]
+    },
+    "leave_come": {
+      "speaker": "Sister",
+      "text": "I can't! I'm too little. And who would sit with Mom at dinner?",
+      "next": "leave_write"
+    },
+    "leave_look_after": {
+      "speaker": "Sister",
+      "text": "...I'll try. She makes the bread too hard when she's sad.",
+      "next": "leave_write"
+    },
+    "leave_write": {
+      "speaker": "Sister",
+      "text": "Will you write to me? Every day?",
+      "next": "leave_every_day"
+    },
+    "leave_every_day": {
+      "speaker": "Player",
+      "text": "Every day.",
+      "next": "leave_ribbon"
+    },
+    "leave_ribbon": {
+      "speaker": "Sister",
+      "text": "Here. Take my lucky ribbon so you don't get lost.",
+      "next": "leave_ribbon_thought"
+    },
+    "leave_ribbon_thought": {
+      "speaker": "Player",
+      "text": "(She ties it around your wrist. Her hands are shaking. So are yours.)",
+      "style": "thought",
+      "next": "leave_go"
+    },
+    "leave_go": {
+      "speaker": "Sister",
+      "text": "Go now. Before I start crying and Mom hears.",
+      "do": "said_goodbye",
+      "end": true
+    },
+    "leave_after_goodbye": {
+      "speaker": "Sister",
+      "text": "You're still here? ...Go. Please. It's worse if you keep coming back.",
+      "end": true
+    },
+    "free_home": {
+      "speaker": "Sister",
+      "text": "Everything went grey. The bells stopped and Mom won't stop crying. Is the world broken?",
+      "choices": [
+        {
+          "text": "I let someone out.",
+          "next": "free_let_out"
+        },
+        {
+          "text": "I don't know.",
+          "next": "free_dont_know"
+        }
+      ]
+    },
+    "free_let_out": {
+      "speaker": "Sister",
+      "text": "Out of where? ...The library?",
+      "next": "free_was_someone"
+    },
+    "free_dont_know": {
+      "speaker": "Sister",
+      "text": "You do know. You have your guilty face on.",
+      "next": "free_was_someone"
+    },
+    "free_was_someone": {
+      "speaker": "Player",
+      "text": "There was a child down there. Locked up, in the dark, the whole time we were happy.",
+      "next": "free_forever"
+    },
+    "free_forever": {
+      "speaker": "Sister",
+      "text": "...Is it going to be like this forever? Grey?",
+      "next": "free_maybe"
+    },
+    "free_maybe": {
+      "speaker": "Player",
+      "text": "Maybe. But she's not in the dark anymore.",
+      "next": "free_hold"
+    },
+    "free_hold": {
+      "speaker": "Player",
+      "text": "(Outside, someone is shouting. Someone else is crying. Your sister holds your hand and doesn't let go.)",
+      "style": "thought",
+      "do": "finale",
+      "end": true
+    },
+    "free_home_repeat": {
+      "speaker": "Sister",
+      "text": "Don't go out there again. Stay with me.",
+      "end": true
+    },
+    "stay_home": {
+      "speaker": "Sister",
+      "text": "You're back! Was the library fun? What's down there?",
+      "choices": [
+        {
+          "text": "It's just books.",
+          "next": "stay_just_books"
+        },
+        {
+          "text": "...Nothing. It's nothing.",
+          "next": "stay_just_books"
+        }
+      ]
+    },
+    "stay_just_books": {
+      "speaker": "Sister",
+      "text": "Grown-ups always say that. Can I come next time?",
+      "next": "stay_not_yet"
+    },
+    "stay_not_yet": {
+      "speaker": "Player",
+      "text": "(Not yet. Not for years. Not until she's old enough to keep the secret too.)",
+      "style": "thought",
+      "next": "stay_sleep"
+    },
+    "stay_sleep": {
+      "speaker": "Player",
+      "text": "Go to sleep. It's late.",
+      "next": "stay_lie"
+    },
+    "stay_lie": {
+      "speaker": "Player",
+      "text": "(She falls asleep smiling. You lie awake for a long time.)",
+      "style": "thought",
+      "do": "finale",
+      "end": true
+    }
+  },
+  "post_ending_state_key": "sister_talk",
+  "post_ending_entries": {
+    "leave": "leave_check",
+    "free_child": "free_home",
+    "stay": "stay_home"
+  },
+  "post_ending_repeat_entries": {
+    "leave": "leave_repeat_check",
+    "free_child": "free_home_repeat"
+  }
+}

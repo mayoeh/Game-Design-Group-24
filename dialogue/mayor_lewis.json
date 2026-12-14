@@ -6,6 +6,8 @@
   "post_ending_repeat_entry": "post_ending_repeat_agreed",
   "post_ending_outcomes": ["leave", "stay"],
   "post_ending_state_key": "mayor_ending_talk",
+  "post_ending_entries": {"free_child": "mayor_free_greeting"},
+  "post_ending_repeat_entries": {"free_child": "mayor_free_repeat"},
   "nodes": {
 	"greeting": {
 	  "speaker": "Mayor Lewis",
@@ -187,11 +189,18 @@
 	  "speaker": "Mayor Lewis",
 	  "text": "Hm. I think I should. Your bravery inspires me.",
 	  "end": true,
+	  "recruit": "Mayor Lewis",
 	  "lock_post_ending": true
 	},
 	"lock_post_ending_dialogue": {
 	  "lock_post_ending": true,
 	  "end": true
-	}
+	},
+	"mayor_free_greeting": {"speaker": "Mayor Lewis", "text": "This is a catastrophe. A catastrophe! Do you have any idea what's been done today?", "choices": [{"text": "Someone let a child out of a cellar.", "next": "mayor_free_child"}, {"text": "Find another one, then.", "next": "mayor_free_another"}]},
+	"mayor_free_child": {"speaker": "Mayor Lewis", "text": "Someone let our whole world out of that cellar. We'll have to find another one. We'll have to.", "next": "mayor_free_never"},
+	"mayor_free_never": {"speaker": "Player", "text": "No. Never again.", "next": "mayor_free_forgive"},
+	"mayor_free_forgive": {"speaker": "Mayor Lewis", "text": "Then may Omelas forgive you, child. I can't.", "end": true},
+	"mayor_free_another": {"speaker": "Mayor Lewis", "text": "...Don't you dare say that like it's easy. Get out of my sight.", "end": true},
+	"mayor_free_repeat": {"speaker": "Mayor Lewis", "text": "I have nothing to say to you.", "end": true}
   }
 }

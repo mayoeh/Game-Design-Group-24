@@ -3,6 +3,16 @@
   "first_entry": "greeting",
   "repeat_entry": "greeting",
   "post_child_entry": "post_child_question",
+  "post_ending_entries": {
+    "free_child": "after_free",
+    "leave": "after_leave",
+    "stay": "after_stay"
+  },
+  "post_ending_repeat_entries": {
+    "free_child": "after_free_again",
+    "leave": "after_leave_again",
+    "stay": "after_stay_again"
+  },
   "nodes": {
 	"greeting": {
 	  "speaker": "Librarian",
@@ -75,6 +85,16 @@
 	"town_will_fall": {
 	  "speaker": "Librarian",
 	  "text": "If it is ever freed, shown a kind gesture, or even spoken to, our town will fall.",
+	  "next": "not_spoken_of"
+	},
+	"not_spoken_of": {
+	  "speaker": "Librarian",
+	  "text": "So we don't speak of it often. Not at the festival, not at supper. It's better that way.",
+	  "next": "greater_good"
+	},
+	"greater_good": {
+	  "speaker": "Librarian",
+	  "text": "It must stay down there. It's for the greater good, and the good of everyone you love.",
 	  "next": "lose_paradise"
 	},
 	"lose_paradise": {
@@ -95,6 +115,51 @@
 	"visit_the_child": {
 	  "speaker": "Librarian",
 	  "text": "Go visit it then. Let me know.",
+	  "end": true
+	},
+	"after_free": {
+	  "speaker": "Librarian",
+	  "text": "You let it out. Can you feel it? The whole town is going grey.",
+	  "next": "after_free_2"
+	},
+	"after_free_2": {
+	  "speaker": "Librarian",
+	  "text": "Everything we had was paid for down there. Now nobody will pay it.",
+	  "end": true
+	},
+	"after_free_again": {
+	  "speaker": "Librarian",
+	  "text": "There's nothing left to guard. Go home, child.",
+	  "end": true
+	},
+	"after_leave": {
+	  "speaker": "Librarian",
+	  "text": "So you'll walk away. Some do. I never found the courage.",
+	  "next": "after_leave_2"
+	},
+	"after_leave_2": {
+	  "speaker": "Librarian",
+	  "text": "Don't look back at the gate. It only makes it harder.",
+	  "end": true
+	},
+	"after_leave_again": {
+	  "speaker": "Librarian",
+	  "text": "Still here? The road won't wait forever.",
+	  "end": true
+	},
+	"after_stay": {
+	  "speaker": "Librarian",
+	  "text": "You've seen it, and you're staying. That's what the rest of us did too.",
+	  "next": "after_stay_2"
+	},
+	"after_stay_2": {
+	  "speaker": "Librarian",
+	  "text": "Try not to think about it too often. Go and enjoy the festival.",
+	  "end": true
+	},
+	"after_stay_again": {
+	  "speaker": "Librarian",
+	  "text": "We don't speak of it. Remember?",
 	  "end": true
 	},
 	"post_child_question": {

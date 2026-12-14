@@ -7,6 +7,8 @@
   "post_ending_repeat_entry": "post_ending_repeat_agreed",
   "post_ending_outcomes": ["leave", "stay"],
   "post_ending_state_key": "annie_ending_talk",
+  "post_ending_entries": {"free_child": "free_greeting"},
+  "post_ending_repeat_entries": {"free_child": "free_repeat"},
   "nodes": {
 	"greeting": {
 	  "speaker": "Annie",
@@ -253,6 +255,7 @@
 	  "speaker": "Annie",
 	  "text": "Okay. I'm scared, but... I think I need to see what life is like outside of here. I don't want to keep pretending anymore. Let's go together.",
 	  "end": true,
+	  "recruit": "Annie",
 	  "lock_post_ending": true
 	},
 	"annie_stays": {
@@ -260,7 +263,11 @@
 	  "text": "I... I don't think I can. Omelas is the only home I've ever known. I'm sorry. I hope you understand.",
 	  "end": true,
 	  "lock_post_ending": true
-	}
-
+	},
+	"free_greeting": {"speaker": "Annie", "text": "Did you hear? Someone opened the door under the library. The flowers are all closing up, like it's night. ...It was you, wasn't it?", "choices": [{"text": "It was me.", "next": "free_it_was_me"}, {"text": "No.", "next": "free_no"}]},
+	"free_it_was_me": {"speaker": "Annie", "text": "Why? We were happy! We were...", "next": "free_were_we"},
+	"free_were_we": {"speaker": "Annie", "text": "...Were we? I don't even know anymore. I just want my flowers back.", "end": true},
+	"free_no": {"speaker": "Annie", "text": "Everyone keeps saying no. Somebody did it.", "end": true},
+	"free_repeat": {"speaker": "Annie", "text": "I'm just going to sit here a while. Leave me alone, okay?", "end": true}
   }
 }

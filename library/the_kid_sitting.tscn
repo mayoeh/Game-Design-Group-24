@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://library/kid_sit_pose.gd" id="1_pose"]
+[ext_resource type="PackedScene" path="res://addons/characters/the_kid/scene.gltf" id="2_kid"]
+
+[node name="TheKidSitting" type="Node3D"]
+script = ExtResource("1_pose")
+
+[node name="Model" parent="." instance=ExtResource("2_kid")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.465, 0)
