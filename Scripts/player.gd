@@ -1,14 +1,14 @@
 extends CharacterBody3D
 
-@export var move_speed: float = 6.5
+@export var move_speed: float = 2.1
 @export var mouse_sensitivity: float = 0.002
 
 @export var jump_velocity: float = 3.5        ## small hop (about 0.6 m), press Space
 
 @export_group("Walk bob")
-@export var steps_per_second: float = 1.9     ## at full walking speed
-@export var bob_height: float = 0.11          ## how high the camera bounces each step
-@export var bob_sway: float = 0.045           ## side-to-side sway
+@export var steps_per_second: float = 1.8     ## at full walking speed
+@export var bob_height: float = 0.05          ## camera bounce each step
+@export var bob_sway: float = 0.018           ## side-to-side sway
 @export var bob_return_speed: float = 8.0     ## how fast the camera settles when you stop
 
 @export_group("Auto hop")
