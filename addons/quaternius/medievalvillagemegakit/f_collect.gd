@@ -2,8 +2,11 @@ extends Area3D
 
 signal flower_collected(has_bee: bool)
 
-@export var has_bee: bool = false
-var collected: bool = false
+
+# bool flag vars
+@export var has_bee: bool = false # flag for each flower
+var collected: bool = false # flag for each flower
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,6 +21,13 @@ func _on_body_entered(body):
 		flower_collected.emit(has_bee)
 		queue_free()
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+		
+
+	
+	
+	
+	

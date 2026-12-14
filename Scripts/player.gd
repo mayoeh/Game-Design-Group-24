@@ -17,9 +17,11 @@ extends CharacterBody3D
 @onready var camera: Camera3D = $Camera3D
 @onready var interaction_ray: RayCast3D = $Camera3D/InteractionRay
 @onready var hold_point: Node3D = $Camera3D/HoldPoint
+@onready var wall_hit_sound: AudioStreamPlayer = $WallHitSound
 
 var _spawn_yaw: float
 var _spawn_pitch: float
+var _was_pushing_wall: bool = false
 
 var _camera_base: Vector3
 var _step_phase: float = 0.0
@@ -104,6 +106,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not _was_on_floor and _footstep_player:
 		_footstep_player.play()
 	_was_on_floor = is_on_floor()
+	_play_wall_collision_sound(direction, input.length() > 0.1)
 	_update_walk_bob(delta)
 
 func _update_walk_bob(delta: float) -> void:
@@ -125,3 +128,18 @@ func _update_walk_bob(delta: float) -> void:
 		_step_phase = 0.0
 
 	camera.position = camera.position.lerp(target, clampf(delta * bob_return_speed * 2.0, 0.0, 1.0))
+
+
+func _play_wall_collision_sound(move_direction: Vector3, has_movement_input: bool) -> void:
+	var pushing_wall := false
+	if has_movement_input:
+		for index in get_slide_collision_count():
+			var collision := get_slide_collision(index)
+			var normal := collision.get_normal()
+			if absf(normal.y) < 0.65 and move_direction.dot(normal) < -0.1:
+				pushing_wall = true
+				break
+
+	if pushing_wall and not _was_pushing_wall and not wall_hit_sound.playing:
+		wall_hit_sound.play()
+	_was_pushing_wall = pushing_wall

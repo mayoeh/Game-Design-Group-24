@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://vbxytsipqes1"
-path="res://.godot/imported/hedge_maze.glb-a9c8566a34606be01176d980307946d3.scn"
+uid="uid://dfpfbc3sjmde2"
+path="res://.godot/imported/maze_grass_wall_by_cmjs_art.glb-9f586448bab8bee1b868a5ec05cdff58.scn"
 
 [deps]
 
-source_file="res://hedge_maze.glb"
-dest_files=["res://.godot/imported/hedge_maze.glb-a9c8566a34606be01176d980307946d3.scn"]
+source_file="res://assets/maze_grass_wall_by_cmjs_art.glb"
+dest_files=["res://.godot/imported/maze_grass_wall_by_cmjs_art.glb-9f586448bab8bee1b868a5ec05cdff58.scn"]
 
 [params]
 

@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6mv5y11k2w6q"
-path.s3tc="res://.godot/imported/hedge_maze_0.png-146b35e8e1679a67cd9cda2c21cbf0db.s3tc.ctex"
+uid="uid://b02qesmc7f1n5"
+path.s3tc="res://.godot/imported/maze_grass_wall_by_cmjs_art_0.png-7759498deabedefc24b5132660813e1e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "aee47c80d17a6b999149f1d8c593c286"
+"md5": "b9ebad9a898f15bf9cb5c4acb4cc79f0"
 }
 
 [deps]
 
-source_file="res://hedge_maze_0.png"
-dest_files=["res://.godot/imported/hedge_maze_0.png-146b35e8e1679a67cd9cda2c21cbf0db.s3tc.ctex"]
+source_file="res://assets/maze_grass_wall_by_cmjs_art_0.png"
+dest_files=["res://.godot/imported/maze_grass_wall_by_cmjs_art_0.png-7759498deabedefc24b5132660813e1e.s3tc.ctex"]
 
 [params]
 

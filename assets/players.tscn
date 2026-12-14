@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c0fxjph85j1ij"]
 
+[ext_resource type="AudioStream" uid="uid://cl4lxgaio1wqy" path="res://assets/audio/wall_hit.mp3" id="1_wall_hit"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0f7nd"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l0vq2"]
@@ -15,7 +17,7 @@ shape = SubResource("CapsuleShape3D_0f7nd")
 mesh = SubResource("CapsuleMesh_l0vq2")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=18805711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4285486, -0.30352655)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4285486, -0.05)
 current = true
 
 [node name="InteractionRay" type="RayCast3D" parent="Camera3D" unique_id=8161484]
@@ -23,6 +25,10 @@ target_position = Vector3(0, 0, -3)
 
 [node name="HoldPoint" type="Node3D" parent="Camera3D" unique_id=2016497690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -1)
+
+[node name="WallHitSound" type="AudioStreamPlayer" parent="." unique_id=2050023401]
+stream = ExtResource("1_wall_hit")
+volume_db = -4.0
 
 [node name="InteractionUI" type="CanvasLayer" parent="." unique_id=1141309684]
 

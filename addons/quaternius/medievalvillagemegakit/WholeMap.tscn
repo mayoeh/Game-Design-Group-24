@@ -114,7 +114,6 @@
 [ext_resource type="PackedScene" uid="uid://driahomkdr5lo" path="res://addons/quaternius/medievalvillagemegakit/Prop/Stairs_Exterior_Straight_R.gltf" id="114_0w7bb"]
 [ext_resource type="PackedScene" uid="uid://cnht1wklshelc" path="res://addons/quaternius/medievalvillagemegakit/Prop/Stairs_Exterior_SingleSide.gltf" id="115_lxcia"]
 [ext_resource type="AudioStream" uid="uid://b4g4jxw7arcmq" path="res://assets/audio/background_music.mp3" id="118_background_music"]
-[ext_resource type="PackedScene" uid="uid://vbxytsipqes1" path="res://hedge_maze.glb" id="118_sykx6"]
 [ext_resource type="Script" uid="uid://c7xn8r8f6dwpu" path="res://assets/audio/background_music.gd" id="119_background_music_script"]
 [ext_resource type="PackedScene" uid="uid://cc8cf0jrb2rgt" path="res://addons/quaternius/naturekit/glb/Flower_3_Group.glb" id="119_j3rnp"]
 [ext_resource type="PackedScene" uid="uid://c0fxjph85j1ij" path="res://assets/players.tscn" id="119_ns2i8"]
@@ -126,12 +125,14 @@
 [ext_resource type="PackedScene" uid="uid://d25o4urf1r8n3" path="res://dialogue/dialogue_ui.tscn" id="121_dialogue_ui"]
 [ext_resource type="Script" uid="uid://cu1hdk0ichfk6" path="res://addons/quaternius/medievalvillagemegakit/minigame_manager.gd" id="122_b5qfc"]
 [ext_resource type="PackedScene" uid="uid://cjonihq11nfrd" path="res://dialogue/dialogue_trigger.tscn" id="122_dialogue_trigger"]
-[ext_resource type="Script" uid="uid://tno2sy2dexnw" path="res://addons/quaternius/medievalvillagemegakit/ui.gd" id="123_omhcv"]
-[ext_resource type="Script" uid="uid://besd34rpjkyjq" path="res://assets/hedge_maze/hedge_maze_collision.gd" id="124_50yu5"]
+[ext_resource type="PackedScene" uid="uid://dfpfbc3sjmde2" path="res://assets/maze_grass_wall_by_cmjs_art.glb" id="124_omdqa"]
 [ext_resource type="PackedScene" uid="uid://cbw56m1sjk5wf" path="res://minigames/bakery/bakery_minigame.tscn" id="128_4teli"]
 [ext_resource type="PackedScene" path="res://rooms/bedroom/bedroom.tscn" id="129_bedroom"]
 [ext_resource type="PackedScene" path="res://library/library.tscn" id="130_library"]
 [ext_resource type="PackedScene" uid="uid://cl3jtu3iv8mqw" path="res://addons/quaternius/medievalvillagemegakit/Window-Door/Door_1_Round.gltf" id="132_pwqe0"]
+[ext_resource type="PackedScene" uid="uid://r44ol46muhgl" path="res://assets/characters/student_female.glb" id="129_50yu5"]
+[ext_resource type="Script" uid="uid://cxse7gow36gaq" path="res://dialogue/dialogue_trigger.gd" id="130_omdqa"]
+[ext_resource type="Script" uid="uid://hp18tpeaxqxr" path="res://Scripts/maze_collision_builder.gd" id="131_maze_collision"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w46nx"]
 sky_top_color = Color(0.651453, 0.907097, 0.870068, 1)
@@ -166,25 +167,10 @@ volumetric_fog_sky_affect = 0.765
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3gysh"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_mazeplatform"]
-size = Vector3(92, 13.3, 68)
+[sub_resource type="BoxShape3D" id="BoxShape3D_3gysh"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mazeplatform"]
-albedo_color = Color(0.29, 0.42, 0.2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_mazeplatform"]
-material = SubResource("StandardMaterial3D_mazeplatform")
-size = Vector3(92, 13.3, 68)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mazeramp"]
-size = Vector3(6, 0.5, 23.3)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mazeramp"]
-albedo_color = Color(0.45, 0.36, 0.24, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_mazeramp"]
-material = SubResource("StandardMaterial3D_mazeramp")
-size = Vector3(6, 0.5, 23.3)
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjhhy"]
+size = Vector3(2.5009766, 1, 2.4326172)
 
 [node name="Node3D" type="Node3D" unique_id=454291549]
 
@@ -2988,7 +2974,7 @@ transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -2.15994
 
 [node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=195176698]
 stream = ExtResource("118_background_music")
-volume_db = -14.0
+volume_db = -20.0
 script = ExtResource("119_background_music_script")
 
 [node name="Player" parent="." unique_id=1513398283 instance=ExtResource("119_ns2i8")]
@@ -3004,6 +2990,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.054165, 1.5708153, 15.0115
 [node name="FlowerField" type="Node3D" parent="FlowerMinigame" unique_id=1929291867]
 
 [node name="Flower1" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=458142233]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 script = ExtResource("119_t7qcy")
 has_bee = true
 
@@ -3018,7 +3005,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
 
 [node name="Flower2" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1216862827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4829922, 0.19282007, 1.4566965)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.4829922, 0.19282007, 1.4566965)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower2" unique_id=1145751187]
@@ -3029,7 +3016,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower3" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1610005770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.011135, 0.35768938, 3.7095957)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 4.011135, 0.35768938, 3.7095957)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower3" unique_id=771216741]
@@ -3040,7 +3027,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower4" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1131334408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.414194, 0.24710107, 2.1199846)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 6.414194, 0.24710107, 2.1199846)
 script = ExtResource("119_t7qcy")
 has_bee = true
 
@@ -3055,7 +3042,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
 
 [node name="Flower5" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1705776336]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51649094, 0.6923301, 7.9371767)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.51649094, 0.5503535, 7.9371767)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower5" unique_id=1992272359]
@@ -3066,7 +3053,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower6" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1744536604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0787487, 0.8533912, 10.920964)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 5.0787487, 0.82399106, 10.920964)
 script = ExtResource("119_t7qcy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower6" unique_id=953783582]
@@ -3077,7 +3064,7 @@ shape = SubResource("CapsuleShape3D_3gysh")
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="Flower7" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=654283669]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.63065, 0.650192, 7.3319025)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 9.63065, 0.5662446, 7.3319025)
 script = ExtResource("119_t7qcy")
 has_bee = true
 
@@ -3091,58 +3078,85 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 [node name="bee_model" parent="FlowerMinigame/FlowerField/Flower7" unique_id=1921389052 instance=ExtResource("121_b5qfc")]
 transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
 
+[node name="Flower8" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1565434645]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 4.1135674, 0.53952503, 6.7110777)
+script = ExtResource("119_t7qcy")
+has_bee = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower8" unique_id=1353188378]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower8" unique_id=910075215 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="bee_model" parent="FlowerMinigame/FlowerField/Flower8" unique_id=79188604 instance=ExtResource("121_b5qfc")]
+transform = Transform3D(0.07016209, 0, -0.07125504, 0, 0.1, 0, 0.07125504, 0, 0.07016209, 0.017009735, 0.6643677, 0)
+
+[node name="Flower9" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1704517687]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 7.074543, 0.44669557, 5.245986)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower9" unique_id=1006209496]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower9" unique_id=727881340 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower10" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1077047212]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 13.421642, 0.36760592, 4.2135897)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower10" unique_id=2098799769]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower10" unique_id=1492572757 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower11" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1576522343]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.379362, 1.1335177, 14.968455)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower11" unique_id=152775390]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower11" unique_id=968166189 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Flower12" type="Area3D" parent="FlowerMinigame/FlowerField" unique_id=1192622446]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 6.9302464, 1.1335177, 12.943049)
+script = ExtResource("119_t7qcy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlowerMinigame/FlowerField/Flower12" unique_id=1951226888]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.23411989, 0)
+shape = SubResource("CapsuleShape3D_3gysh")
+
+[node name="pink_flowers" parent="FlowerMinigame/FlowerField/Flower12" unique_id=1417321990 instance=ExtResource("119_j3rnp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
 [node name="MinigameManager" type="Node" parent="FlowerMinigame" unique_id=1210495828]
 script = ExtResource("122_b5qfc")
 
-[node name="UI" type="CanvasLayer" parent="FlowerMinigame" unique_id=444696939]
-script = ExtResource("123_omhcv")
-
-[node name="TimerBar" type="ProgressBar" parent="FlowerMinigame/UI" unique_id=693702533]
-offset_right = 4.0
-offset_bottom = 27.0
-max_value = 30.0
-
-[node name="FlowerCounter" type="Label" parent="FlowerMinigame/UI" unique_id=1160293357]
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="Hedge Maze Area" type="Node3D" parent="." unique_id=1730452961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.823, 0)
-script = ExtResource("124_50yu5")
+script = ExtResource("131_maze_collision")
 
-[node name="Maze Platform" type="StaticBody3D" parent="Hedge Maze Area" unique_id=1730452962]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.6, -4.173, -68.6)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedge Maze Area/Maze Platform" unique_id=1730452963]
-shape = SubResource("BoxShape3D_mazeplatform")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedge Maze Area/Maze Platform" unique_id=1730452964]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2710495, 0)
-mesh = SubResource("BoxMesh_mazeplatform")
-
-[node name="Entrance Ramp" type="StaticBody3D" parent="Hedge Maze Area" unique_id=1730452965]
-transform = Transform3D(1, 0, 0, 0, 0.898, -0.4401, 0, 0.4401, 0.898, 18.7, -2.428, -25.16)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedge Maze Area/Entrance Ramp" unique_id=1730452966]
-shape = SubResource("BoxShape3D_mazeramp")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedge Maze Area/Entrance Ramp" unique_id=1730452967]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.850231, 0, 0)
-mesh = SubResource("BoxMesh_mazeramp")
+[node name="Sketchfab_Scene" parent="Hedge Maze Area" unique_id=82365343 instance=ExtResource("124_omdqa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.752422, -10.013891, -80.95076)
 
 [node name="mayor-stand-in" parent="Hedge Maze Area" unique_id=1918381123 instance=ExtResource("120_capsule")]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 36.436794, 3.6686602, -65.461624)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -23.05255, -8.232938, -83.99402)
 
 [node name="mayor_dialogue_trigger" parent="Hedge Maze Area/mayor-stand-in" unique_id=394368097 instance=ExtResource("122_dialogue_trigger")]
 dialogue_data_path = "res://dialogue/mayor_lewis.json"
 
 [node name="Farmer-stand-in" parent="Hedge Maze Area" unique_id=317580360 instance=ExtResource("120_capsule")]
-transform = Transform3D(1.4, 0, 0, 0, 1.3869115, 0.19098757, 0, -0.19098757, 1.3869115, 18.65528, 3.5040438, -35.535088)
+transform = Transform3D(1.4, 0, 0, 0, 1.3869115, 0.19098757, 0, -0.19098757, 1.3869115, -28.583527, -8.927198, -61.53631)
 
 [node name="farmer_dialogue_trigger" parent="Hedge Maze Area/Farmer-stand-in" unique_id=1109030290 instance=ExtResource("122_dialogue_trigger")]
-
-[node name="Sketchfab_Scene" parent="Hedge Maze Area" unique_id=1085431932 instance=ExtResource("118_sykx6")]
-transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 56.379402, 2.4770737, -63.36773)
 
 [node name="dialogue_ui" parent="." unique_id=1628362105 instance=ExtResource("121_dialogue_ui")]
 
@@ -3157,3 +3171,30 @@ transform = Transform3D(0.7217624, 0, -0.69214094, 0, 1, 0, 0.69214094, 0, 0.721
 
 [node name="Door_1_Round2" parent="." unique_id=1498860395 instance=ExtResource("132_pwqe0")]
 transform = Transform3D(0.9176403, 0, 0.39741185, 0, 1, 0, -0.39741185, 0, 0.9176403, 16.289764, -2.3249536, -7.5328054)
+
+[node name="Annie" type="CharacterBody3D" parent="." unique_id=251007872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.963993, 0, 26.43543)
+
+[node name="AnnieModel" parent="Annie" unique_id=1182025365 instance=ExtResource("129_50yu5")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -1.1669292, 2.3147764, -1.0291157)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Annie" unique_id=843672114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1825008, 2.9765205, -0.9714565)
+shape = SubResource("BoxShape3D_3gysh")
+
+[node name="InteractionArea" type="Area3D" parent="Annie" unique_id=90026448 node_paths=PackedStringArray("flower_minigame_manager")]
+script = ExtResource("130_omdqa")
+dialogue_data_path = "res://dialogue/annie.json"
+flower_minigame_manager = NodePath("../../FlowerMinigame/MinigameManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Annie/InteractionArea" unique_id=934951968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.473158, 2.7529883, -1.9367771)
+shape = SubResource("BoxShape3D_jjhhy")
+
+[node name="OpeningDialogue" type="Node3D" parent="." unique_id=1544098104 node_paths=PackedStringArray("player")]
+script = ExtResource("130_omdqa")
+dialogue_data_path = "res://dialogue/opening_mom.json"
+player = NodePath("../Player")
+auto_start_on_load = true
+
+[connection signal="body_entered" from="Annie/InteractionArea" to="Annie/InteractionArea" method="start_dialogue"]
